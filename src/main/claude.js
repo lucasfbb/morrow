@@ -83,7 +83,7 @@ function followRoot() {
     const legacy = claudeAccess.legacyLogFiles(app.getPath('userData'));
     if (claudeAccess.migrate(ctx.root, ctx.config, legacy)) saveConfigNow();
   } catch (e) { console.error('claude migrate', e); }
-  if (SMOKE || process.env.NOTAS_USERDATA || following || registered() !== 'folder') return;
+  if (SMOKE || following || registered() !== 'folder') return;
   following = connectCode().catch(e => console.error('claude follow folder', e)).finally(() => { following = null; });
 }
 
