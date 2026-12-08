@@ -16,6 +16,7 @@ import { toggleSidebar } from './layout.js';
 import { cal } from '../views/calendar.js';
 import { ICO_SKILL } from '../views/skills.js';
 import { ICO_BOARD } from '../views/board.js';
+import { ICO_ARTIFACT, openArtifactsHome } from '../views/artifacts.js';
 import { setView } from '../views/view.js';
 
 for (const b of document.querySelectorAll('#modes button')) {
@@ -57,6 +58,8 @@ $('#nav-csessions .ico').innerHTML = svg(ICO_SESSION, 15);
 $('#nav-csessions').onclick = () => sessionsDialog();
 $('#nav-skills .ico').innerHTML = svg(ICO_SKILL, 15);
 $('#nav-skills').onclick = () => { if (S.root) setView('skills'); };
+$('#nav-artifacts .ico').innerHTML = svg(ICO_ARTIFACT, 15);
+$('#nav-artifacts').onclick = () => { if (S.root) openArtifactsHome(); };
 $('#nav-board .ico').innerHTML = svg(ICO_BOARD, 15);
 $('#nav-board').onclick = () => { if (S.root) setView('board'); };
 $('#ai-dock').onclick = () => aiDialog();

@@ -5,10 +5,11 @@ import { areaOf } from '../areas/areas.js';
 import { view } from './editor.js';
 import { hideFrontmatter, md } from './markdown.js';
 import { $, api, errMsg, toast } from '../lib/dom.js';
-import { basename, dirname, isNote, relPath, resolvePath, stripExt, toFileUrl, tryDecode } from '../lib/paths.js';
+import { basename, dirname, isInside, isNote, relPath, resolvePath, stripExt, toFileUrl, tryDecode } from '../lib/paths.js';
 import { S } from '../lib/state.js';
 import { gotoLine, openAnyFile, openFile } from '../notes/open.js';
 import { flatFiles, refreshTree } from '../views/tree.js';
+import { isArtifact, openArtifact } from '../views/artifacts.js';
 
 // ---------------------------------------------------------------- leitura
 export let previewTimer = null;
@@ -155,8 +156,10 @@ $('#preview').addEventListener('click', e => {
   }
   const path = tryDecode(href.split('#')[0]);
   if (!path || !S.file) return;
-  const target = /^[a-z]:[\\/]/i.test(path) ? path : resolvePath(dirname(S.file), path);
+  // "/x" starts at the notes folder (the link "Copiar link para nota" gives for an artifact)
+  const target = /^[a-z]:[\\/]/i.test(path) ? path : /^[\\/]/.test(path) && S.root ? resolvePath(S.root, path) : resolvePath(dirname(S.file), path);
   if (isNote(target)) openAnyFile(target);
+  else if (isArtifact(target) && S.root && isInside(target, S.root)) openArtifact(target);
   else api.openPath(target).catch(err => toast(errMsg(err)));
 });
 $('#preview').addEventListener('dblclick', e => {

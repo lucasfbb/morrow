@@ -6,7 +6,8 @@ import { areaDialog } from '../dialogs/area.js';
 import { md } from '../editor/markdown.js';
 import { save } from '../editor/save.js';
 import { $, api, errMsg, esc, toast } from '../lib/dom.js';
-import { I } from '../lib/icons.js';
+import { I, svg } from '../lib/icons.js';
+import { ICO_ARTIFACT, artifactLink, openArtifact } from './artifacts.js';
 import { basename, dirname, isInside, samePath, stripExt } from '../lib/paths.js';
 import { S } from '../lib/state.js';
 import { newFolder, newNote, renamePath, trashPath } from '../notes/actions.js';
@@ -16,7 +17,7 @@ import { openFile, rememberLastFile, updateTitle } from '../notes/open.js';
 export function flatFiles(nodes = S.tree, out = []) {
   for (const n of nodes) {
     if (n.type === 'dir') flatFiles(n.children, out);
-    else out.push(n.path);
+    else if (!n.artifact) out.push(n.path); // notes only: artifacts open in their own viewer
   }
   return out;
 }
@@ -61,6 +62,7 @@ export function renderTree() {
       row.className = 'row ' + n.type;
       row.dataset.path = n.path;
       row.dataset.type = n.type;
+      if (n.artifact) row.dataset.artifact = n.artifact;
       row.draggable = true;
       row.style.paddingLeft = 8 + depth * 14 + 'px';
       if (n.type === 'dir') {
@@ -78,8 +80,9 @@ export function renderTree() {
         if (open) walk(n.children, depth + 1);
       } else {
         const ext = /\.(md|markdown|mdx)$/i.test(n.name) ? '' : n.name.slice(n.name.lastIndexOf('.'));
-        row.innerHTML = `<span class="chev"></span><span class="ico">${I.file}</span><span class="name"></span>${ext ? `<span class="ext">${esc(ext)}</span>` : ''}`;
+        row.innerHTML = `<span class="chev"></span><span class="ico">${n.artifact ? svg(ICO_ARTIFACT, 15) : I.file}</span><span class="name"></span>${ext ? `<span class="ext">${esc(ext)}</span>` : ''}`;
         row.querySelector('.name').textContent = ext ? n.name.slice(0, -ext.length) : stripExt(n.name);
+        if (n.artifact) row.classList.add('artifact');
         if (samePath(n.path, S.file) && S.view === 'notes') row.classList.add('active');
         frag.appendChild(row);
       }
@@ -106,6 +109,8 @@ tree.addEventListener('click', e => {
     if (S.expanded.has(k)) S.expanded.delete(k); else S.expanded.add(k);
     saveExpanded();
     renderTree();
+  } else if (row.dataset.artifact) {
+    openArtifact(row.dataset.path);
   } else {
     openFile(row.dataset.path);
   }
@@ -146,7 +151,7 @@ tree.addEventListener('contextmenu', async e => {
       { id: 'dup', label: t('Duplicar') },
       { id: 'trash', label: t('Mover para a Lixeira') },
       '-',
-      { id: 'copylink', label: t('Copiar link [[ ]]') },
+      row.dataset.artifact ? { id: 'artlink', label: t('Copiar link para nota') } : { id: 'copylink', label: t('Copiar link [[ ]]') },
       { id: 'reveal', label: t('Mostrar no Explorer') },
     ];
   const a = await api.contextMenu(items);
@@ -156,13 +161,14 @@ tree.addEventListener('contextmenu', async e => {
   if (a === 'rename') renamePath(p, isDir);
   if (a === 'trash') trashPath(p, isDir);
   if (a === 'reveal') api.reveal(p);
+  if (a === 'artlink') { navigator.clipboard.writeText(artifactLink(p)); toast(t('Link copiado')); }
   if (a === 'copylink') { navigator.clipboard.writeText(`[[${stripExt(basename(p))}]]`); toast(t('Link copiado')); }
   if (a === 'dup') {
     try {
       await save();
       const np = await api.duplicate(p);
       await refreshTree();
-      openFile(np);
+      if (row.dataset.artifact) openArtifact(np); else openFile(np);
     } catch (err) { toast(errMsg(err)); }
   }
 });

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data: https: http:; media-src 'self' file: https:; font-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data: https: http: morrow-art:; media-src 'self' file: https:; frame-src morrow-art:; font-src 'self' data:">
 <title>Morrow</title>
 <!-- every relative URL (dist/, assets/, src/) resolves from the app folder, two levels up -->
 <base href="../../">
@@ -25,6 +25,7 @@
       <button class="nav-item" id="nav-today" title="Ctrl+Shift+H"><span class="ico"></span>Hoje<span class="cnt" id="cnt-today"></span></button>
       <button class="nav-item" id="nav-cal" title="Ctrl+Shift+C"><span class="ico"></span>Calendário</button>
       <button class="nav-item" id="nav-board" title="Quadro das áreas de conteúdo e de projeto" hidden><span class="ico"></span>Quadro</button>
+      <button class="nav-item" id="nav-artifacts" title="Páginas, diagramas e imagens que o Claude gerou, guardados nas notas"><span class="ico"></span>Artefatos</button>
       <button class="nav-item" id="nav-office" title="Ctrl+Shift+O"><span class="ico"></span>Escritório</button>
       <button class="nav-item" id="nav-skills" title="Crie skills para o Claude Code e o Codex com o seu plano do ChatGPT"><span class="ico"></span>Fábrica de skills</button>
       <button class="nav-item" id="nav-csessions" title="O que as sessões do Claude Code e do Codex deste computador estão fazendo, por cliente"><span class="ico"></span>Sessões dos agentes<span class="cnt" id="cnt-csessions"></span></button>
@@ -71,6 +72,7 @@
       <section id="agents"></section>
       <section id="skills"></section>
       <section id="board"></section>
+      <section id="artifacts"></section>
       <div id="empty">
         <div class="empty-card">
           <img class="brand-mark brand-dark" src="assets/brand/symbol-dark.png" alt="">

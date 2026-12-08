@@ -75,6 +75,12 @@ function createWindow() {
 
   const wc = win.webContents;
   wc.on('will-navigate', e => e.preventDefault());
+  // an artifact page (sandboxed frame) stays on its own files: a link to the web opens in the browser
+  wc.on('will-frame-navigate', e => {
+    if (e.isMainFrame || /^morrow-art:/i.test(e.url) || /^about:/i.test(e.url)) return;
+    e.preventDefault();
+    if (/^https?:/i.test(e.url)) shell.openExternal(e.url);
+  });
   wc.setWindowOpenHandler(({ url }) => {
     if (/^https?:/i.test(url)) shell.openExternal(url);
     return { action: 'deny' };
