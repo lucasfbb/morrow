@@ -26,6 +26,7 @@ const { createTray } = require('./tray');
 const { buildAppMenu } = require('./menu');
 // modules that only register IPC handlers
 require('./files');
+require('./artifacts');
 require('./areas');
 require('./claude');
 require('./skills');

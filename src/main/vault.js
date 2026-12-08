@@ -8,6 +8,7 @@ const { ctx, send } = require('./context');
 const { saveConfig } = require('./config');
 const { t } = require('../core/i18n');
 const { NOTE_EXT, isHidden, isNotePath, isInside, cleanName, uniquePath, collectFiles } = require('../core/vault-files');
+const { isArtifactPath, kindOf } = require('../core/artifacts');
 
 const BLOCKED_OPEN = new Set(['.exe', '.bat', '.cmd', '.com', '.ps1', '.vbs', '.js', '.jse', '.wsf', '.msi', '.lnk', '.scr', '.reg', '.hta']);
 // ---------- paths ----------
@@ -20,7 +21,8 @@ function guard(p) {
 }
 const byName = (a, b) => a.name.localeCompare(b.name, 'pt-BR', { numeric: true, sensitivity: 'base' });
 
-// Pastas sem nenhuma nota mas com outros arquivos (imagens, anexos) ficam fora da árvore.
+// Pastas sem nenhuma nota nem artefato, mas com outros arquivos (anexos), ficam fora da árvore.
+// Artefatos (páginas, SVG, imagens, PDF) aparecem junto das notas e abrem no visualizador.
 // Pastas totalmente vazias aparecem, porque acabaram de ser criadas para receber notas.
 async function readTree(dir) {
   const entries = await fsp.readdir(dir, { withFileTypes: true });
@@ -35,6 +37,8 @@ async function readTree(dir) {
       dirs.push({ type: 'dir', name: e.name, path: full, children });
     } else if (e.isFile() && isNotePath(e.name)) {
       files.push({ type: 'file', name: e.name, path: full });
+    } else if (e.isFile() && isArtifactPath(e.name)) {
+      files.push({ type: 'file', artifact: kindOf(e.name), name: e.name, path: full });
     }
   }
   const out = [...dirs.sort(byName), ...files.sort(byName)];

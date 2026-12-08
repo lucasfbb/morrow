@@ -1,7 +1,7 @@
 'use strict';
 // What Claude can read and change in the notes folder, through the MCP server (src/mcp/index.js).
 // Runs outside the app (works with Morrow closed). Every path is checked: inside the notes folder,
-// not hidden, a note, and in an area the person shared (<notes folder>/.morrow/claude.json, off by default).
+// not hidden, a note (or an artifact page, in save_artifact), and in an area the person shared (<notes folder>/.morrow/claude.json, off by default).
 // It never deletes, moves or renames anything.
 const path = require('path');
 const fs = require('fs');
@@ -10,12 +10,14 @@ const core = require('../core/reminders/parse');
 const { t, setLang, resolveLang, locale } = require('../core/i18n');
 const { NOTE_EXT, isHidden, isNotePath, isInside, cleanName, collectFiles, readAreas, areaOfFile } = require('../core/vault-files');
 const access = require('../core/claude-access');
+const { ARTIFACTS_DIR, listArtifacts } = require('../core/artifacts');
 
 const GERAL = '__geral__'; // notes outside every area (same key the window uses)
 const REMINDERS_FILE = 'Lembretes.md'; // data paths, the same in every language
 const DIARY = 'Diário';
 const DAY = 24 * 3600e3;
 const MAX_TEXT = 60000;
+const MAX_ARTIFACT = 2000000; // a self-contained page can be big (inline styles, data, an SVG)
 const PAGE = 30000;
 
 const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -342,6 +344,46 @@ class Vault {
       const lines = cur.split('\n');
       lines[it.line] = it.raw.replace(/\[[ /]\]/, '[x]');
       return { text: lines.join('\n'), before: it.raw };
+    });
+  }
+
+  // ---------- artifacts: pages and diagrams Claude made, kept in <area>/Artefatos/ ----------
+  async listArtifacts({ area, limit }) {
+    const g = area ? this.group(area) : null;
+    const ok = new Set(this.shared().map(x => x.key));
+    const all = await listArtifacts(this.root, this.areas);
+    const mine = all.filter(x => { const k = this.groupOf(x.path).key; return g ? k === g.key : ok.has(k); });
+    return {
+      artifacts: mine.slice(0, limit || 50).map(x => ({ title: x.title || x.name, kind: x.kind, area: this.groupOf(x.path).name, path: x.rel, changed: (d => `${core.ymd(d)} ${core.pad(d.getHours())}:${core.pad(d.getMinutes())}`)(new Date(x.mtime)) })),
+      total: mine.length,
+    };
+  }
+
+  async saveArtifact({ area, title, content, kind, replace }) {
+    const g = this.group(area, true);
+    const ext = kind === 'svg' ? '.svg' : '.html';
+    const body = String(content == null ? '' : content);
+    if (!body.trim()) fail('content is empty');
+    if (body.length > MAX_ARTIFACT) fail(`content is too long (max ${MAX_ARTIFACT} characters)`);
+    if (ext === '.svg' && !/<svg[\s>]/i.test(body)) fail('kind is svg but content has no <svg> element');
+    let name = cleanName(title).replace(/\.(html?|svg)$/i, '').slice(0, 120).trim();
+    if (!name) fail('title is empty');
+    const dir = this.real(path.join(g.dir, ARTIFACTS_DIR));
+    const abs = path.join(dir, name + ext);
+    if (!isInside(abs, this.root) || this.rel(abs).split('/').some(isHidden) || this.groupOf(abs).key !== g.key) fail(NOT_SHARED);
+    const exists = fs.existsSync(abs);
+    if (exists && !replace) fail(`This artifact already exists: ${this.rel(abs)}. Pass replace: true to save a new version over it, or use another title.`);
+    // a page without a <title> gets one, so Morrow's gallery shows a name
+    let out = body;
+    if (ext === '.html' && !/<title[\s>]/i.test(out)) {
+      const tag = `<title>${name.replace(/[<&>]/g, c => ({ '<': '&lt;', '&': '&amp;', '>': '&gt;' }[c]))}</title>`;
+      out = /<head[^>]*>/i.test(out) ? out.replace(/<head[^>]*>/i, m => m + tag) : `<!DOCTYPE html>\n<html><head><meta charset="utf-8">${tag}</head><body>\n${out}\n</body></html>\n`;
+    }
+    return this.locked(async () => {
+      await fsp.mkdir(dir, { recursive: true });
+      await fsp.writeFile(abs, out, { encoding: 'utf8', flag: exists ? 'w' : 'wx' });
+      this.log({ tool: 'save_artifact', area: g.key, path: this.rel(abs), summary: name + (exists ? ' (replaced)' : '') });
+      return { ok: true, area: g.name, path: this.rel(abs), replaced: exists, note_link: `[${name}](</${this.rel(abs)}>)` };
     });
   }
 

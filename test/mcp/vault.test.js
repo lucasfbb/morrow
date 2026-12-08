@@ -200,3 +200,25 @@ test('an unreadable claude.json shares nothing, even with the old config still t
   fs.writeFileSync(path.join(s.root, '.morrow', 'claude.json'), '{"areas": {');
   assert.deepEqual((await s.open().listAreas()).areas, []);
 });
+
+test('save_artifact keeps a page in the area Artefatos folder, and list_artifacts finds it', async () => {
+  const s = setup({ Acme: 'write', Beta: 'read' });
+  const r = await s.open().saveArtifact({ area: 'Ácme Corp', title: 'Fluxo: v1', content: '<h1>Oi</h1>' });
+  assert.equal(r.path, 'Acme/Artefatos/Fluxo- v1.html');
+  assert.match(r.note_link, /^\[Fluxo- v1\]\(<\/Acme\/Artefatos\/Fluxo- v1\.html>\)$/);
+  // a page without <title> gets one, so the gallery has a name
+  assert.match(s.read('Acme/Artefatos/Fluxo- v1.html'), /<title>Fluxo- v1<\/title>[\s\S]*<h1>Oi<\/h1>/);
+  await assert.rejects(s.open().saveArtifact({ area: 'Acme', title: 'Fluxo: v1', content: '<p>2</p>' }), /already exists/);
+  const again = await s.open().saveArtifact({ area: 'Acme', title: 'Fluxo: v1', content: '<html><head><title>Novo</title></head><body>2</body></html>', replace: true });
+  assert.equal(again.replaced, true);
+  await s.open().saveArtifact({ area: 'Acme', title: 'Diagrama', kind: 'svg', content: '<svg viewBox="0 0 1 1"></svg>' });
+  await assert.rejects(s.open().saveArtifact({ area: 'Acme', title: 'Ruim', kind: 'svg', content: '<p>no svg</p>' }), /svg/);
+  await assert.rejects(s.open().saveArtifact({ area: 'Beta', title: 'x', content: '<p>x</p>' }), /read-only/);
+  await assert.rejects(s.open().saveArtifact({ area: 'Acme', title: '../../fora', content: '<p>x</p>' }), /shared/);
+  fs.mkdirSync(path.join(s.root, 'Beta', 'Artefatos'), { recursive: true });
+  fs.writeFileSync(path.join(s.root, 'Beta', 'Artefatos', 'b.html'), '<title>Beta page</title>');
+  const list = await s.open().listArtifacts({});
+  assert.deepEqual(list.artifacts.map(a => a.title).sort(), ['Beta page', 'Diagrama', 'Novo']);
+  assert.deepEqual((await s.open().listArtifacts({ area: 'Acme' })).artifacts.map(a => a.kind).sort(), ['html', 'svg']);
+  assert.ok(s.log().some(e => e.tool === 'save_artifact' && e.path === 'Acme/Artefatos/Diagrama.svg'));
+});
