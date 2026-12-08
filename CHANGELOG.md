@@ -6,6 +6,24 @@ dialog shows the part in the app's language, and apps up to 0.14 show everything
 Portuguese heading on. The notes of each GitHub release come from here. Entries up to 0.14.1 are
 only in Portuguese.
 
+## 0.27.0 · December 8, 2026
+
+### New
+- **Artifacts: Claude's pages and diagrams, kept and viewed in Morrow.** A new "Artifacts" page in the sidebar lists the HTML pages, SVG diagrams, images and PDFs in your notes. They are kept in each area's "Artefatos" folder, next to the notes. Click one to open it in Morrow's own viewer.
+  - Ask Claude "save this artifact in Morrow": through the Morrow connection it saves the page in the right area. It won't overwrite an existing page unless you ask.
+  - When Claude rewrites a page, the open viewer reloads on its own.
+  - Artifacts also show in the file tree. Right-click one and choose "Copy link for a note": the link, pasted into a note, opens the artifact in the viewer.
+  - "Add file" keeps an HTML page or image you got elsewhere.
+  - A page runs walled off: its scripts work and it can load libraries from the web, but it can't reach Morrow, your notes or the rest of your disk.
+
+### Novidades
+- **Artefatos: as páginas e os diagramas do Claude, guardados e vistos no Morrow.** Uma página nova, "Artefatos", no menu lateral lista as páginas HTML, os diagramas SVG, as imagens e os PDFs das suas notas. Eles ficam na pasta "Artefatos" de cada área, junto das notas. Clique num deles para abrir no visualizador do próprio Morrow.
+  - Peça ao Claude "salva esse artefato no Morrow": pela conexão com o Morrow ele grava a página na área certa. Ele não sobrescreve uma página que já existe, a menos que você peça.
+  - Quando o Claude reescreve uma página, o visualizador aberto recarrega sozinho.
+  - Os artefatos também aparecem na árvore de arquivos. Clique com o botão direito num deles e escolha "Copiar link para nota": o link, colado numa nota, abre o artefato no visualizador.
+  - "Adicionar arquivo" guarda uma página HTML ou imagem que você pegou em outro lugar.
+  - A página roda isolada: os scripts dela funcionam e ela pode carregar bibliotecas da internet, mas não alcança o Morrow, as suas notas nem o resto do disco.
+
 ## 0.26.1 · December 8, 2026
 
 ### Fixes
