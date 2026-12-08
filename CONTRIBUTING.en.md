@@ -57,11 +57,12 @@ The full map, file by file, is in [docs/architecture.md](docs/architecture.md). 
 npm run build
 npm test          # tests for src/core and src/mcp
 npm run check     # no missing translations, no name without an import
+npm run smoke     # opens the real app on a temporary folder, in Portuguese and English
 ```
 
 - Try the change in the app, **in Portuguese and in English** (Theme and language, in the sidebar footer).
 - Changed the UI? Try it in Morrow dark and light, with keyboard focus, and add screenshots to the PR.
-- CI runs these same checks on every PR; a PR is only merged with green CI.
+- CI runs these same checks on every PR, as separate checks: **Código** (code), **Testes** (tests, on Windows and Linux), **App e instalador** (opens the app and builds the PR's installer, kept under Artifacts so you can try it) and **Dependências** (a new dependency with a serious security issue or a GPL license). The `build` check only turns green when all of them pass, and a PR is only merged with it green.
 
 ## Commits and PRs
 

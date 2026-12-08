@@ -14,10 +14,67 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # the job name "build" is the required status check on main
-  build:
+  # bundle, syntax of the files loaded as they are, translations and imports
+  code:
+    name: Código
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      - name: Bundle (esbuild)
+        run: npm run build
+      - name: Syntax of the main-process and core files (not bundled, loaded as they are)
+        run: for f in $(find src/main src/core src/mcp -name '*.js' 2>/dev/null); do node --check "$f"; done
+      - name: Every UI string has an English translation, every renderer name is imported
+        run: npm run check
+
+  # the whole suite on Windows (where the app runs) and on Linux (contributors on other systems)
+  tests:
+    name: Testes (${{ matrix.os == 'windows-latest' && 'Windows' || 'Linux' }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      - name: Tests, with coverage
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test --experimental-test-coverage "test/**/*.test.js" 2>&1 | tee test-output.txt
+      - name: Summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "### Testes no ${{ runner.os }}"
+            grep -E '^# (tests|pass|fail|skipped|duration_ms)' test-output.txt | sed 's/^# /- /'
+            grep -E '^not ok' test-output.txt | sed 's/^/- ❌ /' || true
+            line=$(grep -E '^# all files' test-output.txt | head -1)
+            if [ -n "$line" ]; then echo "- Cobertura (linhas | ramos | funções): $(echo "$line" | awk -F'|' '{gsub(/ /,""); print $2" % | "$3" % | "$4" %"}')"; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # the real app: opens it on a throwaway notes folder in both languages, then builds the installer
+  app:
+    name: App e instalador
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
@@ -26,10 +83,68 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Syntax of the main-process and core files (not bundled, loaded as they are)
+      - name: Smoke test (opens the app, a note, writes and saves, in pt-BR and en)
         shell: bash
-        run: for f in $(find src/main src/core -name '*.js'); do node --check "$f"; done
-      - name: Every UI string has an English translation, every renderer name is imported
-        run: npm run check
-      - name: Tests (src/core)
-        run: npm test
+        run: |
+          set -o pipefail
+          node scripts/smoke.mjs 2>&1 | tee smoke-output.txt
+      - name: Summary
+        if: always()
+        shell: bash
+        run: |
+          { echo "### App aberto de verdade"; echo '```'; grep -E '^(##|✓|✗)' smoke-output.txt || echo "(sem saída)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telas
+          path: smoke-shots/
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Installer (not published)
+        run: npx electron-builder --win --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      # the installer of this PR, to try it before it goes in (Actions → this run → Artifacts)
+      - name: Upload the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: instalador
+          path: release/*.exe
+          retention-days: 14
+      - name: Installer size
+        shell: bash
+        run: |
+          f=$(ls release/*.exe | head -1)
+          echo "### Instalador" >> "$GITHUB_STEP_SUMMARY"
+          echo "- \`$(basename "$f")\`: $(( $(stat -c %s "$f") / 1048576 )) MB, em Artifacts → instalador" >> "$GITHUB_STEP_SUMMARY"
+
+  # a new or updated dependency with a known vulnerability, or a license that doesn't fit an MIT app
+  dependencies:
+    name: Dependências
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+          deny-licenses: GPL-2.0-only, GPL-3.0-only, GPL-3.0-or-later, AGPL-3.0-only, AGPL-3.0-or-later
+
+  # the job name "build" is the required status check on main: it passes only if every check above passed
+  build:
+    name: build
+    if: always()
+    needs: [code, tests, app, dependencies]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Every check passed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          # dependencies is skipped on pushes to main; anything else must be a success
+          bad=$(echo "$RESULTS" | jq -r 'to_entries[] | select(.value.result != "success" and .value.result != "skipped") | .key')
+          if [ -n "$bad" ]; then echo "Falhou: $bad"; exit 1; fi

@@ -30,6 +30,12 @@ jobs:
         shell: bash
         run: node scripts/release-notes.mjs "${GITHUB_REF_NAME}" > release-notes.md
       - run: npm ci
+      # the same checks as a PR: nothing goes out to users with a red test or an app that doesn't open
+      - run: npm run build
+      - run: npm run check
+      - run: npm test
+      - name: Smoke test (opens the app in pt-BR and en)
+        run: node scripts/smoke.mjs
       - run: npm run dist -- --publish never
       - uses: softprops/action-gh-release@v2
         with:
