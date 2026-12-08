@@ -53,6 +53,8 @@ jobs:
       - run: npm ci
         env:
           ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      # the MCP server over HTTP is tested from its bundle (dist/mcp-http.js)
+      - run: node scripts/build.mjs
       - name: Tests, with coverage
         shell: bash
         run: |

@@ -641,7 +641,7 @@ module.exports = {
   'Desligada': 'Off',
   'Só ler': 'Read only',
   'Ler e escrever': 'Read and write',
-  'O seu Claude consulta as notas e preenche tarefas, lembretes e notas sozinho, nas áreas que você liberar. Funciona mesmo com o Morrow fechado.': 'Your Claude looks things up and fills in tasks, reminders and notes on its own, in the areas you share. It works even with Morrow closed.',
+  'O seu Claude consulta as notas e preenche tarefas, lembretes e notas sozinho, nas áreas que você liberar. Funciona com o Morrow aberto, e ele fica na bandeja.': 'Your Claude looks things up and fills in tasks, reminders and notes on its own, in the areas you share. It works while Morrow is open, and it stays in the tray.',
   'Vale para as próximas conversas do Claude Code. As que já estão abertas precisam ser reiniciadas.': 'Takes effect in new Claude Code conversations. The ones already open need to be restarted.',
   'Para o Claude Desktop, o Cursor e outros apps, copie a configuração e cole no arquivo de servidores MCP do app.': 'For Claude Desktop, Cursor and other apps, copy the configuration and paste it into the app\'s MCP servers file.',
   'Copiar a configuração': 'Copy the configuration',
@@ -1089,4 +1089,10 @@ module.exports = {
   "Copiar link para nota": "Copy link for a note",
   "Páginas, diagramas e imagens que o Claude gerou, guardados nas notas": "Pages, diagrams and images Claude made, kept in the notes",
   "Página": "Page",
+  // ---------- memory ----------
+  "Usar menos memória (sem aceleração de vídeo)": "Use less memory (no graphics acceleration)",
+  "Reiniciar agora": "Restart now",
+  "Depois": "Later",
+  "O Morrow precisa reiniciar para aplicar": "Morrow needs to restart to apply this",
+  "A mudança vale a partir da próxima vez que o Morrow abrir.": "The change takes effect the next time Morrow opens.",
 };

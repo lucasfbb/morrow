@@ -47,10 +47,24 @@ const mcp = await esbuild.context({
   legalComments: 'none',
 });
 
+// o mesmo servidor MCP por HTTP, servido pelo app aberto (um só para todas as sessões do Claude Code)
+const mcpHttp = await esbuild.context({
+  entryPoints: ['src/mcp/http.js'],
+  bundle: true,
+  outfile: 'dist/mcp-http.js',
+  format: 'cjs',
+  platform: 'node',
+  target: 'node22',
+  minify: !watch,
+  logLevel: 'info',
+  legalComments: 'none',
+});
+
 if (watch) {
   await renderer.watch();
   await granola.watch();
   await mcp.watch();
+  await mcpHttp.watch();
 } else {
-  for (const ctx of [renderer, granola, mcp]) { await ctx.rebuild(); await ctx.dispose(); }
+  for (const ctx of [renderer, granola, mcp, mcpHttp]) { await ctx.rebuild(); await ctx.dispose(); }
 }

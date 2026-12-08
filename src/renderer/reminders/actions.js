@@ -61,11 +61,13 @@ export async function reminderSettings() {
     { id: 'login', label: `${s.openAtLogin ? '✓ ' : '    '}${t('Abrir junto com o Windows (para não perder avisos)')}`, enabled: s.packaged },
     { id: 'tray', label: `${s.closeToTray ? '✓ ' : '    '}${t('Fechar a janela deixa o app no ícone perto do relógio')}` },
     { id: 'brief', label: `${s.brief ? '✓ ' : '    '}${t('Resumo do dia às {time} (notificação de bom dia)', { time: s.briefTime })}` },
+    { id: 'lowmem', label: `${s.lowMemory ? '✓ ' : '    '}${t('Usar menos memória (sem aceleração de vídeo)')}` },
     '-',
     { id: 'x', label: t('Atalho de qualquer programa: {key}', { key: s.quickKey }), enabled: false },
   ]);
   if (a === 'login') await api.setSetting('openAtLogin', !s.openAtLogin);
   if (a === 'tray') await api.setSetting('closeToTray', !s.closeToTray);
   if (a === 'brief') await api.setSetting('brief', !s.brief);
+  if (a === 'lowmem') { await api.setSetting('lowMemory', !s.lowMemory); return; }
   if (a === 'login' || a === 'tray' || a === 'brief') toast(t('Pronto'));
 }
