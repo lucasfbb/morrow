@@ -57,11 +57,12 @@ O mapa completo, arquivo por arquivo, está em [docs/architecture.md](docs/archi
 npm run build
 npm test          # testes do src/core e do src/mcp
 npm run check     # traduções completas e nenhum nome sem import
+npm run smoke     # abre o app de verdade numa pasta temporária, em português e inglês
 ```
 
 - Teste a mudança no app, **em português e em inglês** (Tema e idioma, no rodapé da barra lateral).
 - Mudou a tela? Teste no Morrow escuro e no claro, com foco pelo teclado, e mande prints no PR.
-- O CI roda essas mesmas checagens em todo PR; o PR só entra com o CI verde.
+- O CI roda essas mesmas checagens em todo PR, separadas: **Código**, **Testes** (Windows e Linux), **App e instalador** (abre o app e gera o instalador do PR, que fica em Artifacts para testar) e **Dependências** (dependência nova com falha de segurança grave ou licença GPL). O check `build` só fica verde quando todos passam, e o PR só entra com ele verde.
 
 ## Commits e PR
 
