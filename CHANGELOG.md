@@ -6,6 +6,14 @@ dialog shows the part in the app's language, and apps up to 0.14 show everything
 Portuguese heading on. The notes of each GitHub release come from here. Entries up to 0.14.1 are
 only in Portuguese.
 
+## 0.26.1 · December 8, 2026
+
+### Fixes
+- **The note search panel in Portuguese.** With Morrow in Portuguese, Ctrl+F (find and replace) and "Go to line" now show their fields, buttons and options in Portuguese instead of English. Thanks to Dokaxz for the contribution.
+
+### Correções
+- **O painel de busca na nota em português.** Com o Morrow em português, o Ctrl+F (buscar e substituir) e o "Ir para a linha" agora mostram campos, botões e opções em português, e não mais em inglês. Obrigado ao Dokaxz pela contribuição.
+
 ## 0.26.0 · December 7, 2026
 
 ### New
