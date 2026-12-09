@@ -216,7 +216,7 @@ test('with a paid plan the whole transcript comes in, page by page, also into no
 });
 
 const STEPS = '### Próximos passos\n\n- Abrir o PR (Lucas)\n- Enviar os links (Pedro)\n\n### Recap\n\n- ok';
-const pedro = async ({ content }) => content.split('\n').filter(l => l.startsWith('- [ ] ')).map((l, i) => (l.includes('(Pedro)') ? i : -1)).filter(i => i >= 0);
+const pedro = async ({ content }) => ({ others: content.split('\n').filter(l => l.startsWith('- [ ] ')).map((l, i) => (l.includes('(Pedro)') ? i : -1)).filter(i => i >= 0), final: true });
 
 test('next steps of other people come in without the checkbox, and the AI is asked once', async () => {
   sorter.fn = pedro;

@@ -68,3 +68,13 @@ test('your name is the participant in every meeting', () => {
   assert.equal(m.guessMyName([NOTE, '---\nparticipantes: "Lucas Firmino Batista"\n---\n']), 'Lucas Firmino Batista');
   assert.equal(m.guessMyName([]), '');
 });
+
+test("a person's name at the end of the step is enough, without asking the model", () => {
+  const note = steps => '## Próximos passos\n\n' + steps.map(s => '- [ ] ' + s).join('\n') + '\n';
+  const sure = steps => m.sureOthers(note(steps), 'Lucas Firmino Batista');
+  assert.deepEqual(sure(['Receber o template de PR com Vitor (Borzaca)', 'Abrir o PR (Lucas)', 'Enviar os links (Ana e Pedro)', 'Alinhar (Lucas e Ana)', 'Ver o prazo (Éder)']), [0, 2, 4]);
+  // not people: products, acronyms, ids, remarks
+  assert.deepEqual(sure(['Criar monitor (Datadog)', 'Abrir o PR (PR)', 'Ver o card (KAN-841)', 'Taxa no order bump (PR de outubro)', 'Avaliar a migração (melhora visualização no Metabase)', 'Sem dono']), []);
+  // the name has to be at the end
+  assert.deepEqual(sure(['Falar com (Borzaca) sobre o bug']), []);
+});

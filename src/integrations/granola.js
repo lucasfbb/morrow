@@ -255,9 +255,11 @@ export function createGranola({ userData, getRoot, getAreas, safeStorage, openEx
     const key = hash(tasks.map(x => x.text).join('\n'));
     let others = rec.sorted && rec.sorted.key === key ? rec.sorted.others : null;
     if (!others) {
-      try { others = await sortTasks({ content, area, me: myName(getRoot()) }); } catch (e) { console.error('meeting tasks', e.message); }
-      if (!others) return content; // off, area not shared with the AI, or no answer: every step stays a task
-      rec.sorted = { key, others };
+      let r = null;
+      try { r = await sortTasks({ content, area, me: myName(getRoot()) }); } catch (e) { console.error('meeting tasks', e.message); }
+      if (!r) return content; // off, or no answer: every step stays a task
+      others = r.others;
+      if (r.final) rec.sorted = { key, others }; // an answer that left steps undecided is not kept: it is asked again
     }
     return owners.demote(content, others);
   }
@@ -272,9 +274,11 @@ export function createGranola({ userData, getRoot, getAreas, safeStorage, openEx
     for (const { rel, text } of notesOnDisk(root)) {
       const tasks = owners.openTasks(text);
       if (!tasks.length) continue;
-      let others;
-      try { others = await sortTasks({ content: text, area: areaOf(rel), me }); } catch (e) { out.error = e.message; break; }
-      if (!others) { out.skipped++; continue; }
+      let res;
+      try { res = await sortTasks({ content: text, area: areaOf(rel), me }); } catch (e) { out.error = e.message; break; }
+      if (!res) { out.skipped++; continue; }
+      const others = res.others;
+      if (!res.final) out.skipped++;
       if (!others.length) continue;
       const file = path.join(root, rel);
       if (readText(file) !== text) { out.skipped++; continue; } // edited while the model answered
@@ -283,7 +287,7 @@ export function createGranola({ userData, getRoot, getAreas, safeStorage, openEx
       const rec = st.imported[core.readFrontmatter(text).granola];
       if (rec) {
         if (rec.hash === hash(text)) rec.hash = hash(next);
-        rec.sorted = { key: hash(tasks.map(x => x.text).join('\n')), others };
+        if (res.final) rec.sorted = { key: hash(tasks.map(x => x.text).join('\n')), others };
       }
       out.meetings++;
       out.moved += others.length;

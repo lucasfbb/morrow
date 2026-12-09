@@ -6,6 +6,14 @@ dialog shows the part in the app's language, and apps up to 0.14 show everything
 Portuguese heading on. The notes of each GitHub release come from here. Entries up to 0.14.1 are
 only in Portuguese.
 
+## 0.29.1 · December 9, 2026
+
+### Fixes
+- **A step with someone else's name stops being your task, with no AI needed.** When a next step ends with a person's name in parentheses, like "Send the links (Pedro)", and it isn't yours, it no longer counts as your task, even for areas the AI can't read. Product names and acronyms, like "(Datadog)", don't count as people. The AI now only gets the steps that are left, and knows that the owner usually comes in parentheses at the end.
+
+### Correções
+- **Passo com o nome de outra pessoa deixa de ser tarefa sua, sem precisar de IA.** Quando um próximo passo termina com o nome de uma pessoa entre parênteses, como "Enviar os links (Pedro)", e não é o seu, ele deixa de contar como tarefa sua, mesmo nas áreas que a IA não pode ler. Nomes de ferramentas e siglas, como "(Datadog)", não contam como pessoa. A IA agora só recebe os passos que sobraram e sabe que o responsável costuma vir entre parênteses no fim.
+
 ## 0.29.0 · December 9, 2026
 
 ### New
