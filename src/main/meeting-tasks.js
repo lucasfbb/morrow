@@ -1,6 +1,7 @@
 'use strict';
-// Asks ChatGPT which next steps of a meeting are the user's. Off until turned on in the Assistant,
-// and only for areas the AI is allowed to read.
+// Which next steps of a meeting are the user's. Off until turned on in the Assistant. A step with another
+// person's name on it is decided here, with no data leaving the computer; for the rest, ChatGPT is asked,
+// only for areas the AI is allowed to read.
 const { ctx } = require('./context');
 const core = require('../core/meeting-tasks');
 
@@ -14,13 +15,22 @@ async function modelToUse() {
   return core.cheapModel(list, st.model);
 }
 
-// positions (in core.openTasks) of the steps that are not the user's; null when it doesn't apply
+// { others, final }: positions (in core.openTasks) of the steps that are not the user's; final is false
+// when some step was left without asking the AI (so a later try, with the AI on, can still decide it).
+// null when it doesn't apply.
 async function sortTasks({ content, area, me }) {
-  if (!ctx.config.aiMeetingTasks || !ctx.ai || !allowed(area)) return null;
-  const st = ctx.ai.status();
-  if (!st.connected || !st.plan || !core.openTasks(content).length) return null;
+  if (!ctx.config.aiMeetingTasks) return null;
+  const tasks = core.openTasks(content);
+  if (!tasks.length) return null;
+  const sure = core.sureOthers(content, me);
+  const undecided = tasks.filter((x, i) => !sure.includes(i) && !core.hasMyName(x.text, me));
+  if (!undecided.length) return { others: sure, final: true };
+  const st = ctx.ai ? ctx.ai.status() : { connected: false };
+  if (!ctx.ai || !allowed(area) || !st.connected || !st.plan) return { others: sure, final: false };
   const answer = await ctx.ai.ask({ ...core.buildPrompt({ content, me }), model: await modelToUse(), timeout: 90000 });
-  return core.readAnswer(answer, content, me);
+  const asked = core.readAnswer(answer, content, me);
+  if (!asked) return { others: sure, final: false };
+  return { others: [...new Set([...sure, ...asked])].sort((a, b) => a - b), final: true };
 }
 
 module.exports = { sortTasks };
