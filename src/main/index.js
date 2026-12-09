@@ -33,6 +33,7 @@ const { buildAppMenu } = require('./menu');
 // modules that only register IPC handlers
 require('./files');
 require('./artifacts');
+require('./artifact-thumbs');
 require('./areas');
 require('./claude');
 require('./skills');

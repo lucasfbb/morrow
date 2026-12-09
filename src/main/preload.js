@@ -18,6 +18,7 @@ contextBridge.exposeInMainWorld('notas', {
   tree: () => invoke('tree:get'),
   artifacts: () => invoke('artifacts:list'),
   addArtifacts: dir => invoke('artifacts:add', dir),
+  artifactThumb: file => invoke('artifacts:thumb', file),
   read: p => invoke('file:read', p),
   write: (p, c) => invoke('file:write', p, c),
   writeSync: (p, c) => ipcRenderer.sendSync('file:writeSync', p, c),

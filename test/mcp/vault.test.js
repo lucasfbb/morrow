@@ -222,3 +222,22 @@ test('save_artifact keeps a page in the area Artefatos folder, and list_artifact
   assert.deepEqual((await s.open().listArtifacts({ area: 'Acme' })).artifacts.map(a => a.kind).sort(), ['html', 'svg']);
   assert.ok(s.log().some(e => e.tool === 'save_artifact' && e.path === 'Acme/Artefatos/Diagrama.svg'));
 });
+
+test('save_artifact groups artifacts by task in a folder inside Artefatos', async () => {
+  const s = setup();
+  const r = await s.open().saveArtifact({ area: 'Acme', title: 'Roteiro QA', content: '<p>x</p>', folder: 'TSF-4674' });
+  assert.equal(r.path, 'Acme/Artefatos/TSF-4674/Roteiro QA.html');
+  // a folder is one plain name: separators are cleaned, names starting with a dot refused
+  assert.equal((await s.open().saveArtifact({ area: 'Acme', title: 'y', content: '<p>y</p>', folder: 'KAN/914' })).path, 'Acme/Artefatos/KAN-914/y.html');
+  for (const bad of ['..', '../Beta', '.morrow']) await assert.rejects(s.open().saveArtifact({ area: 'Acme', title: 'z', content: '<p>z</p>', folder: bad }), /folder|Nome/, bad);
+  assert.equal((await s.open().listArtifacts({ area: 'Acme' })).total, 2);
+});
+
+test('save_artifact keeps the original date of an imported artifact', async () => {
+  const s = setup();
+  const r = await s.open().saveArtifact({ area: 'Acme', title: 'Antigo', content: '<p>x</p>', date: '2026-03-31T12:00:00Z' });
+  const list = (await s.open().listArtifacts({ area: 'Acme' }));
+  assert.equal(list.total, 1);
+  assert.equal(require('fs').statSync(require('path').join(s.root, r.path)).mtime.toISOString(), '2026-03-31T12:00:00.000Z');
+  await assert.rejects(s.open().saveArtifact({ area: 'Acme', title: 'z', content: '<p>z</p>', date: 'ontem' }), /ISO date/);
+});

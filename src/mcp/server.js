@@ -66,6 +66,6 @@ export function createServer({ root: rootOf, dataDir }) {
   tool('list_artifacts', 'List artifacts', 'Pages, diagrams and images kept in the shared areas (usually in <area>/Artefatos/), most recently changed first.',
     { area: area.optional(), limit: z.number().int().min(1).max(200).optional() }, READ, (vault, i) => vault.listArtifacts(i));
   tool('save_artifact', 'Save artifact', 'Saves a self-contained HTML page (or an SVG) that you made into the area, in its Artefatos folder. Morrow lists it and shows it in its viewer. Inline the CSS and JS; libraries from a CDN (https) work. Fails if the title exists, unless replace is true. Returns note_link, a Markdown link that opens it from a note.',
-    { area, title: z.string(), content: z.string().describe('The whole HTML document, or the SVG'), kind: z.enum(['html', 'svg']).optional().describe('Default html'), replace: z.boolean().optional().describe('Overwrite an artifact with the same title') }, EDIT, (vault, i) => vault.saveArtifact(i));
+    { area, title: z.string(), content: z.string().describe('The whole HTML document, or the SVG'), kind: z.enum(['html', 'svg']).optional().describe('Default html'), replace: z.boolean().optional().describe('Overwrite an artifact with the same title'), folder: z.string().optional().describe('A folder inside Artefatos to group it, usually the task key (TSF-123). One plain name, not a path'), date: z.string().optional().describe('ISO date of the original, only when importing an artifact made earlier') }, EDIT, (vault, i) => vault.saveArtifact(i));
   return server;
 }

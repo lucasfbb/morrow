@@ -359,8 +359,14 @@ class Vault {
     };
   }
 
-  async saveArtifact({ area, title, content, kind, replace }) {
+  async saveArtifact({ area, title, content, kind, replace, folder, date }) {
     const g = this.group(area, true);
+    // one folder level inside Artefatos, usually the task key (TSF-123): a plain name, never a path
+    const sub = folder == null || folder === '' ? '' : cleanName(String(folder)).slice(0, 60).trim();
+    if (folder && (!sub || sub.startsWith('.'))) fail('folder must be a plain name, like a task key');
+    // an artifact imported from somewhere else keeps its own date, which the gallery orders by
+    const when = date ? new Date(date) : null;
+    if (when && !(when.getTime() > 0)) fail('date must be an ISO date, like 2026-03-31');
     const ext = kind === 'svg' ? '.svg' : '.html';
     const body = String(content == null ? '' : content);
     if (!body.trim()) fail('content is empty');
@@ -368,7 +374,7 @@ class Vault {
     if (ext === '.svg' && !/<svg[\s>]/i.test(body)) fail('kind is svg but content has no <svg> element');
     let name = cleanName(title).replace(/\.(html?|svg)$/i, '').slice(0, 120).trim();
     if (!name) fail('title is empty');
-    const dir = this.real(path.join(g.dir, ARTIFACTS_DIR));
+    const dir = this.real(path.join(g.dir, ARTIFACTS_DIR, sub));
     const abs = path.join(dir, name + ext);
     if (!isInside(abs, this.root) || this.rel(abs).split('/').some(isHidden) || this.groupOf(abs).key !== g.key) fail(NOT_SHARED);
     const exists = fs.existsSync(abs);
@@ -382,6 +388,7 @@ class Vault {
     return this.locked(async () => {
       await fsp.mkdir(dir, { recursive: true });
       await fsp.writeFile(abs, out, { encoding: 'utf8', flag: exists ? 'w' : 'wx' });
+      if (when) await fsp.utimes(abs, new Date(), when);
       this.log({ tool: 'save_artifact', area: g.key, path: this.rel(abs), summary: name + (exists ? ' (replaced)' : '') });
       return { ok: true, area: g.name, path: this.rel(abs), replaced: exists, note_link: `[${name}](</${this.rel(abs)}>)` };
     });

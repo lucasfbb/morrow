@@ -8,7 +8,7 @@ const fsp = fs.promises;
 const path = require('path');
 const { ctx } = require('./context');
 const { t } = require('../core/i18n');
-const { ARTIFACTS_DIR, KINDS, MIME_KNOWN, mimeOf, listArtifacts, ARTIFACT_CSP } = require('../core/artifacts');
+const { ARTIFACTS_DIR, KINDS, MIME_KNOWN, mimeOf, listArtifacts, cspFor } = require('../core/artifacts');
 const { isHidden, isInside, isNotePath, uniquePath } = require('../core/vault-files');
 
 const SCHEME = 'morrow-art';
@@ -38,7 +38,7 @@ async function serve(request) {
     status: 200,
     headers: {
       'Content-Type': mimeOf(real),
-      'Content-Security-Policy': ARTIFACT_CSP,
+      'Content-Security-Policy': cspFor(real),
       'X-Content-Type-Options': 'nosniff',
       'Cache-Control': 'no-store',
     },
