@@ -142,7 +142,22 @@ function registrationState(registered, wanted) {
   return JSON.stringify(args) === JSON.stringify(wanted.args) ? 'ok' : 'folder';
 }
 
+// Claude Code talking to the running app over HTTP (src/mcp/http.js). How a registration compares with
+// { url, headers } of this Morrow: false (none), 'ok', 'stale' (HTTP to Morrow on this machine, other port or
+// token), 'stdio' (the old way, this same Morrow: worth moving to HTTP) or 'old' (anything else: left alone)
+function httpRegistrationState(registered, wanted, stdioWanted) {
+  if (!registered) return false;
+  if (registered.type === 'http') {
+    const auth = (registered.headers || {}).Authorization || (registered.headers || {}).authorization;
+    if (registered.url === wanted.url && auth === wanted.headers.Authorization) return 'ok';
+    return /^http:\/\/(127\.0\.0\.1|localhost):\d+\/mcp$/.test(String(registered.url || '')) ? 'stale' : 'old';
+  }
+  if (stdioWanted) { const s = registrationState(registered, stdioWanted); if (s === 'ok' || s === 'folder') return 'stdio'; }
+  return 'old';
+}
+
 module.exports = {
+  httpRegistrationState,
   DIR, ACCESS_FILE, LOG_FILE, LOCK_FILE, LEVELS, fileIn, rootKey,
   readAccess, writeAccess, setLevel, appendLog, readLog, legacyLogFiles, mergeLogs, migrate, parseServerArgs, registrationState,
 };

@@ -11,6 +11,7 @@ ipcMain.handle('settings:get', () => ({
   packaged: app.isPackaged,
   openAtLogin: loginEnabled(),
   closeToTray: ctx.config.closeToTray !== false,
+  lowMemory: !!ctx.config.lowMemory,
   brief: (ctx.config.brief || {}).enabled !== false,
   briefTime: (ctx.config.brief || {}).time || '08:00',
   quickKey: QUICK_KEY.replace('CommandOrControl', 'Ctrl'),
@@ -18,10 +19,13 @@ ipcMain.handle('settings:get', () => ({
   langPref: ctx.config.lang || 'auto',
 }));
 
+function setLowMemory(on) { ctx.config.lowMemory = !!on; saveConfigNow(); updateTrayMenu(); askRestart(); }
+
 ipcMain.handle('settings:set', (e, key, value) => {
   const config = ctx.config;
   if (key === 'openAtLogin') setLogin(!!value);
   if (key === 'closeToTray') { config.closeToTray = !!value; saveConfig(); }
+  if (key === 'lowMemory') { setLowMemory(value); return; }
   if (key === 'brief') { config.brief = { ...(config.brief || {}), enabled: !!value }; saveConfig(); }
   if (key === 'lang') {
     applyLang(value);
@@ -31,6 +35,22 @@ ipcMain.handle('settings:set', (e, key, value) => {
   }
   updateTrayMenu();
 });
+
+// "Usar menos memória" only takes effect when the app starts again
+async function askRestart() {
+  const r = await dialog.showMessageBox(BrowserWindow.getFocusedWindow() || ctx.win, {
+    type: 'question',
+    buttons: [t('Reiniciar agora'), t('Depois')],
+    defaultId: 0,
+    cancelId: 1,
+    message: t('O Morrow precisa reiniciar para aplicar'),
+    detail: t('A mudança vale a partir da próxima vez que o Morrow abrir.'),
+  });
+  if (r.response !== 0) return;
+  ctx.quitting = true;
+  app.relaunch();
+  app.quit();
+}
 
 // any other config key the window keeps (theme, sidebar width, last files…)
 ipcMain.handle('config:set', (e, key, value) => {
@@ -54,3 +74,5 @@ ipcMain.handle('menu:context', (e, items) => new Promise(resolve => {
     callback: () => setTimeout(() => resolve(chosen), 0),
   });
 }));
+
+module.exports = { setLowMemory };

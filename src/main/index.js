@@ -14,6 +14,12 @@ const fs = require('fs');
 
 if (!app.isPackaged && process.env.NOTAS_USERDATA) app.setPath('userData', process.env.NOTAS_USERDATA);
 
+// "Usar menos memória": without the GPU process the app uses ~85 MB less; drawing goes to the processor.
+// Only before the app is ready, so it is read straight from config.json and takes effect on the next start.
+try {
+  if (JSON.parse(fs.readFileSync(require('path').join(app.getPath('userData'), 'config.json'), 'utf8')).lowMemory) app.disableHardwareAcceleration();
+} catch { /* no config yet */ }
+
 const { ctx, SMOKE, QUICK_KEY } = require('./context');
 const { loadConfig, saveConfigNow, migrateFromNotas } = require('./config');
 const { setChromiumLocale, applyLang } = require('./language');
@@ -27,6 +33,7 @@ const { buildAppMenu } = require('./menu');
 // modules that only register IPC handlers
 require('./files');
 require('./artifacts');
+require('./artifact-thumbs');
 require('./areas');
 require('./claude');
 require('./skills');
@@ -65,6 +72,8 @@ if (!app.requestSingleInstanceLock()) {
     try { session.defaultSession.setSpellCheckerLanguages(['pt-BR', 'en-US']); } catch { /* idioma indisponível */ }
     buildAppMenu();
     createWindow();
+    // the MCP server for Claude Code, one for every session (src/main/mcp-http.js)
+    require('./mcp-http').startMcpHttp().then(() => require('./claude').syncRegistration());
   });
 
   app.on('before-quit', () => { ctx.quitting = true; });

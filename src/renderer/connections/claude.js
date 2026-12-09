@@ -51,7 +51,7 @@ export function claudeDialog() {
     const what = WHAT();
     const levels = [['off', t('Desligada')], ['read', t('Só ler')], ['write', t('Ler e escrever')]];
     box.innerHTML = `<h2>${svg(ICO_CLAUDE, 18)} Claude</h2>
-      <p class="g-lead">${t('O seu Claude consulta as notas e preenche tarefas, lembretes e notas sozinho, nas áreas que você liberar. Funciona mesmo com o Morrow fechado.')}</p>
+      <p class="g-lead">${t('O seu Claude consulta as notas e preenche tarefas, lembretes e notas sozinho, nas áreas que você liberar. Funciona com o Morrow aberto, e ele fica na bandeja.')}</p>
       <div class="src-list dialog-body">
         <section class="src-card${on ? ' on' : ''}">
           <header><div class="src-id"><b>Claude Code</b><span class="${on ? 'ok' : ''}">${line}</span></div><div class="src-btns">${btn}</div></header>

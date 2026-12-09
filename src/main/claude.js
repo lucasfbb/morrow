@@ -1,6 +1,7 @@
 'use strict';
 // Claude (MCP): which areas Claude can read or change, the button that adds Morrow's MCP server to
-// Claude Code, and the list of what Claude changed. The server itself is src/mcp (dist/mcp.js).
+// Claude Code, and the list of what Claude changed. The server itself is src/mcp: served by this app over
+// HTTP for Claude Code (dist/mcp-http.js), or started per client over stdio (dist/mcp.js).
 // The areas and the list live in the notes folder (.morrow/claude.json and claude-log.jsonl), not in
 // config.json: why in src/core/claude-access.js.
 const { app, ipcMain, clipboard } = require('electron');
@@ -12,6 +13,7 @@ const { ctx, ROOT, SMOKE } = require('./context');
 const { saveConfigNow } = require('./config');
 const { t } = require('../core/i18n');
 const claudeAccess = require('../core/claude-access');
+const { startMcpHttp, mcpHttp } = require('./mcp-http');
 
 const NAME = 'morrow';
 
@@ -36,14 +38,23 @@ function claudeExe() {
 }
 const claudeConfigFile = () => path.join(process.env.CLAUDE_CONFIG_DIR || os.homedir(), '.claude.json');
 
-// what Claude Code has registered (src/core/claude-access.js registrationState)
+// Claude Code talks to this running app over HTTP (src/main/mcp-http.js): one server for every session
+function httpConfig() {
+  const s = mcpHttp();
+  return s ? { type: 'http', url: `http://127.0.0.1:${s.port}/mcp`, headers: { Authorization: `Bearer ${s.token}` } } : null;
+}
+
+// what Claude Code has registered: false, 'ok', 'stale', 'stdio', 'old' or, with no HTTP server, the
+// stdio states (src/core/claude-access.js)
 function registered() {
   try {
-    return claudeAccess.registrationState((JSON.parse(fs.readFileSync(claudeConfigFile(), 'utf8')).mcpServers || {})[NAME], serverConfig());
+    const reg = (JSON.parse(fs.readFileSync(claudeConfigFile(), 'utf8')).mcpServers || {})[NAME];
+    const h = httpConfig();
+    return h ? claudeAccess.httpRegistrationState(reg, h, serverConfig()) : claudeAccess.registrationState(reg, serverConfig());
   } catch { return false; }
 }
-// for the window: false, 'ok' or 'old' (points to another Morrow or to another notes folder)
-const codeState = () => { const r = registered(); return r === 'folder' ? 'old' : r; };
+// for the window: false, 'ok' or 'old' (points to another Morrow, port or notes folder)
+const codeState = () => { const r = registered(); return r && r !== 'ok' ? 'old' : r; };
 
 function runClaude(args) {
   const exe = claudeExe();
@@ -57,8 +68,15 @@ function runClaude(args) {
   });
 }
 async function connectCode() {
-  const c = serverConfig();
+  await startMcpHttp();
+  const h = httpConfig();
   if (registered()) await runClaude(['mcp', 'remove', NAME, '-s', 'user']);
+  if (h) {
+    await runClaude(['mcp', 'add', '--transport', 'http', '-s', 'user', NAME, h.url, '--header', `Authorization: ${h.headers.Authorization}`]);
+    return;
+  }
+  // the HTTP server could not start: the old way, one Morrow process per Claude session
+  const c = serverConfig();
   await runClaude(['mcp', 'add', NAME, '-s', 'user', '-e', 'ELECTRON_RUN_AS_NODE=1', '--', c.command, ...c.args]);
 }
 
@@ -83,8 +101,18 @@ function followRoot() {
     const legacy = claudeAccess.legacyLogFiles(app.getPath('userData'));
     if (claudeAccess.migrate(ctx.root, ctx.config, legacy)) saveConfigNow();
   } catch (e) { console.error('claude migrate', e); }
-  if (SMOKE || following || registered() !== 'folder') return;
-  following = connectCode().catch(e => console.error('claude follow folder', e)).finally(() => { following = null; });
+  syncRegistration();
+}
+
+// Claude Code registered with this Morrow the old way (a process per session) or with a port/token that
+// changed: moved to the HTTP server of this app. Only the installed app does it (a dev build has its own
+// data folder and token, and must not take Claude Code from the installed one).
+async function syncRegistration() {
+  if (SMOKE || following || !app.isPackaged) return;
+  await startMcpHttp();
+  const r = registered();
+  if (r !== 'stdio' && r !== 'stale' && r !== 'folder') return;
+  following = connectCode().catch(e => console.error('claude registration', e)).finally(() => { following = null; });
 }
 
 const status = () => ({ code: codeState(), installed: !!claudeExe(), access: access(), history: history() });
@@ -97,6 +125,6 @@ ipcMain.handle('claude:connect', async () => {
 ipcMain.handle('claude:disconnect', async () => {
   try { await runClaude(['mcp', 'remove', NAME, '-s', 'user']); return { ok: true, ...status() }; } catch (err) { return { ok: false, error: String(err.message || err) }; }
 });
-ipcMain.handle('claude:copyConfig', () => { clipboard.writeText(JSON.stringify({ mcpServers: { [NAME]: serverConfig() } }, null, 2)); });
+ipcMain.handle('claude:copyConfig', () => { clipboard.writeText(JSON.stringify({ mcpServers: { [NAME]: httpConfig() || serverConfig() } }, null, 2)); });
 
-module.exports = { followRoot };
+module.exports = { followRoot, syncRegistration };

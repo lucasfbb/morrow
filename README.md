@@ -194,7 +194,7 @@ Curioso para ver como funciona por dentro? [Uma página com a sala animada, regi
 
 ### 🔌 O seu Claude preenche o Morrow
 
-O Morrow traz um **servidor MCP** local: o Claude consulta as suas notas e, quando aparece algo que vale guardar, anota sozinho. "Combinei com a Ana de mandar a proposta na quinta" vira um lembrete na área do cliente certo, sem você abrir o app. Funciona mesmo com o Morrow fechado.
+O Morrow traz um **servidor MCP** local: o Claude consulta as suas notas e, quando aparece algo que vale guardar, anota sozinho. "Combinei com a Ana de mandar a proposta na quinta" vira um lembrete na área do cliente certo, sem você abrir a janela. O Claude Code fala com o Morrow que fica aberto na bandeja: um servidor só para todas as sessões.
 
 1. Na barra lateral, clique em **Claude** e em **Conectar**. O Morrow se adiciona ao Claude Code. Para o Claude Desktop, o Cursor e outros apps, use **Copiar a configuração**.
 2. Na mesma tela, escolha o que ele pode fazer em cada área: **Desligada**, **Só ler** ou **Ler e escrever**. Todas começam desligadas.

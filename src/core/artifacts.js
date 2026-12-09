@@ -37,7 +37,15 @@ function titleOf(text) {
   return s || null;
 }
 
-// every artifact in the notes folder, newest first: { path, rel, name, ext, kind, area, size, mtime, title }
+// the folder an artifact is grouped in, inside its area: Artefatos/TSF-123/x.html → 'TSF-123',
+// Artefatos/x.html → '' (none), Issues/diagram.svg → 'Issues'
+function folderOf(dirInArea) {
+  const parts = String(dirInArea || '').split(/[\\/]+/).filter(s => s && s !== '.');
+  if (parts[0] === ARTIFACTS_DIR) parts.shift();
+  return parts.join('/');
+}
+
+// every artifact in the notes folder, newest first: { path, rel, name, ext, kind, area, folder, size, mtime, title }
 async function listArtifacts(root, areas = []) {
   if (!root) return [];
   const files = (await collectFiles(root, [], false)).filter(isArtifactPath);
@@ -61,6 +69,7 @@ async function listArtifacts(root, areas = []) {
       name: path.basename(file, path.extname(file)),
       ext, kind, size: st.size, mtime: st.mtimeMs,
       area: area ? area.folder : null,
+      folder: folderOf(path.relative(area ? path.join(root, area.folder) : root, path.dirname(file))),
       title,
     });
   }
@@ -82,5 +91,9 @@ const ARTIFACT_CSP = [
   "form-action 'none'",
   "base-uri 'self'",
 ].join('; ');
+// added to pages: the same sandbox the viewer's frame has, so a page opened on its own (the
+// thumbnail window) gets an opaque origin too. Not for PDFs: Chromium's PDF viewer won't run in one.
+const PAGE_SANDBOX = 'sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads';
+const cspFor = p => (['html', 'svg'].includes(kindOf(p)) ? `${ARTIFACT_CSP}; ${PAGE_SANDBOX}` : ARTIFACT_CSP);
 
-module.exports = { ARTIFACTS_DIR, KINDS, kindOf, isArtifactPath, mimeOf, MIME_KNOWN, titleOf, listArtifacts, ARTIFACT_CSP };
+module.exports = { cspFor, ARTIFACTS_DIR, KINDS, kindOf, isArtifactPath, mimeOf, MIME_KNOWN, titleOf, folderOf, listArtifacts, ARTIFACT_CSP };

@@ -33,6 +33,7 @@ function updateTrayMenu() {
     { type: 'separator' },
     { label: t('Abrir junto com o Windows'), type: 'checkbox', checked: loginEnabled(), enabled: app.isPackaged, click: mi => { setLogin(mi.checked); updateTrayMenu(); } },
     { label: t('Fechar a janela deixa na bandeja'), type: 'checkbox', checked: ctx.config.closeToTray !== false, click: mi => { ctx.config.closeToTray = mi.checked; saveConfig(); } },
+    { label: t('Usar menos memória (sem aceleração de vídeo)'), type: 'checkbox', checked: !!ctx.config.lowMemory, click: mi => require('./settings').setLowMemory(mi.checked) },
     { type: 'separator' },
     ...(update.state === 'available'
       ? [{ label: t('Nova versão {version} disponível…', { version: update.version }), click: () => { showWindow(); command('update'); } }]

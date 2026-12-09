@@ -142,3 +142,18 @@ test('registration: same Morrow and folder is ok; same Morrow elsewhere is "fold
   assert.equal(ca.registrationState({ command: want.command, args: ['C:\\other\\mcp.js'] }, want), 'old');
   assert.equal(ca.registrationState({ type: 'http', url: 'https://x' }, want), 'old');
 });
+
+test('httpRegistrationState: Claude Code talking to the running app', () => {
+  const want = { type: 'http', url: 'http://127.0.0.1:47391/mcp', headers: { Authorization: 'Bearer abc' } };
+  const stdio = { command: 'C:\M\Morrow.exe', args: ['C:\M\dist\mcp.js', '--root', 'R', '--data', 'D'] };
+  assert.equal(ca.httpRegistrationState(undefined, want, stdio), false);
+  assert.equal(ca.httpRegistrationState({ ...want }, want, stdio), 'ok');
+  assert.equal(ca.httpRegistrationState({ type: 'http', url: 'http://127.0.0.1:50000/mcp', headers: { Authorization: 'Bearer abc' } }, want, stdio), 'stale');
+  assert.equal(ca.httpRegistrationState({ ...want, headers: { Authorization: 'Bearer old' } }, want, stdio), 'stale');
+  // the old way (a Morrow process per session), this same Morrow: moved to HTTP
+  assert.equal(ca.httpRegistrationState({ ...stdio }, want, stdio), 'stdio');
+  assert.equal(ca.httpRegistrationState({ command: stdio.command, args: [stdio.args[0], '--data', 'D'] }, want, stdio), 'stdio');
+  // someone else's server under the same name: left alone
+  assert.equal(ca.httpRegistrationState({ type: 'http', url: 'https://example.com/mcp' }, want, stdio), 'old');
+  assert.equal(ca.httpRegistrationState({ command: 'node', args: ['other.js'] }, want, stdio), 'old');
+});

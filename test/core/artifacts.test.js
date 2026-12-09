@@ -42,3 +42,19 @@ test('listArtifacts finds pages, SVG and images, newest first, with their area; 
     ['Acme/Artefatos/old.html', 'html', 'Acme', 'Velho'],
   ]);
 });
+
+test('folderOf names the folder an artifact is grouped in, inside its area', () => {
+  const { folderOf } = require('../../src/core/artifacts');
+  assert.equal(folderOf('Artefatos/TSF-4674'), 'TSF-4674');
+  assert.equal(folderOf('Artefatos'), '');
+  assert.equal(folderOf(''), '');
+  assert.equal(folderOf('Issues'), 'Issues');
+  assert.equal(folderOf('Artefatos\\KAN-1\\prints'), 'KAN-1/prints');
+});
+
+test('pages and SVG are served sandboxed; PDFs and images are not (the PDF viewer needs it off)', () => {
+  const { cspFor } = require('../../src/core/artifacts');
+  for (const f of ['a.html', 'a.htm', 'a.svg']) assert.match(cspFor(f), /; sandbox allow-scripts /, f);
+  for (const f of ['a.pdf', 'a.png', 'a.css']) assert.doesNotMatch(cspFor(f), /sandbox/, f);
+  assert.doesNotMatch(cspFor('a.html'), /allow-same-origin/);
+});

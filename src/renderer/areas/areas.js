@@ -5,8 +5,9 @@ import { save } from '../editor/save.js';
 import { $, api, errMsg, esc, toast } from '../lib/dom.js';
 import { basename, isInside, samePath, toFileUrl, trimSep } from '../lib/paths.js';
 import { S } from '../lib/state.js';
-import { closeFile, openFile } from '../notes/open.js';
+import { closeFile, openFile, updateTitle } from '../notes/open.js';
 import { updateCalBadge } from '../reminders/data.js';
+import { renderArtifacts } from '../views/artifacts.js';
 import { renderCalendar } from '../views/calendar.js';
 import { renderOffice } from '../views/office.js';
 import { renderRail } from '../views/rail.js';
@@ -92,6 +93,9 @@ export async function setArea(a, { open = true } = {}) {
   if (S.view === 'calendar') renderCalendar();
   if (S.view === 'today') renderToday();
   if (S.view === 'office') renderOffice();
+  if (S.view === 'artifacts') renderArtifacts();
+  // the crumb names the area (LIA TAX / Hoje): views other than notes keep it in step
+  updateTitle();
 }
 
 export async function saveAreas(list, select) {
@@ -105,6 +109,7 @@ export async function saveAreas(list, select) {
     renderRail();
     updateRootLabel();
     updateCalBadge();
+    updateTitle();
     if (S.view === 'today') renderToday();
     if (S.view === 'calendar') renderCalendar();
     if (S.view === 'office') renderOffice();

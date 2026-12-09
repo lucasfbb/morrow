@@ -196,7 +196,7 @@ Curious how it works inside? [A page with the animated room, one record at a tim
 
 ### 🔌 Your Claude fills in Morrow
 
-Morrow ships a local **MCP server**: Claude looks things up in your notes and, when something worth keeping comes up, writes it down on its own. "I told Ana I'd send the proposal on Thursday" becomes a reminder in the right client's area, without you opening the app. It works even with Morrow closed.
+Morrow ships a local **MCP server**: Claude looks things up in your notes and, when something worth keeping comes up, writes it down on its own. "I told Ana I'd send the proposal on Thursday" becomes a reminder in the right client's area, without you opening the window. Claude Code talks to the Morrow that stays open in the tray: one server for every session.
 
 1. In the sidebar, click **Claude**, then **Connect**. Morrow adds itself to Claude Code. For Claude Desktop, Cursor and other apps, use **Copy the configuration**.
 2. On the same screen, choose what it can do in each area: **Off**, **Read only** or **Read and write**. All areas start off.
