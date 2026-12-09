@@ -68,6 +68,8 @@ function server() {
 }
 
 let httpServer, granola, root;
+// stands in for the AI that says which next steps are someone else's (null: it is off)
+const sorter = { fn: async () => null, asked: [] };
 const areas = [{ folder: 'Bolt Energy', name: 'Bolt Energy' }];
 const files = dir => { try { return fs.readdirSync(path.join(root, dir)).sort(); } catch { return []; } };
 const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
@@ -94,6 +96,7 @@ test.before(async () => {
   granola = createGranola({
     userData, getRoot: () => root, getAreas: () => areas, safeStorage: null, openExternal: () => assert.fail('no browser'), onStatus: () => {},
     testAuth: { server: url, tokens: { access_token: 'a' }, email: 'lucas@exemplo.dev' },
+    sortTasks: args => { sorter.asked.push(args); return sorter.fn(args); },
   });
 });
 test.after(() => { httpServer.close(); fs.rmSync(root, { recursive: true, force: true }); });
@@ -210,4 +213,57 @@ test('with a paid plan the whole transcript comes in, page by page, also into no
   fake.calls = 0;
   await granola.sync();
   assert.equal(fake.calls, 0);
+});
+
+const STEPS = '### Próximos passos\n\n- Abrir o PR (Lucas)\n- Enviar os links (Pedro)\n\n### Recap\n\n- ok';
+const pedro = async ({ content }) => content.split('\n').filter(l => l.startsWith('- [ ] ')).map((l, i) => (l.includes('(Pedro)') ? i : -1)).filter(i => i >= 0);
+
+test('next steps of other people come in without the checkbox, and the AI is asked once', async () => {
+  sorter.fn = pedro;
+  sorter.asked = [];
+  put('not_own', { title: 'Daily do checkout', updated: '2026-12-08T10:00:00-03:00', folder: 'fol_bolt', summary: STEPS });
+  await granola.sync();
+  const rel = state().imported.not_own.file;
+  assert.match(read(rel), /^- \[ \] Abrir o PR \(Lucas\)$/m);
+  assert.match(read(rel), /^- Enviar os links \(Pedro\)$/m);
+  const mine = sorter.asked.filter(a => a.content.includes('Daily do checkout'));
+  assert.equal(mine.length, 1);
+  assert.equal(mine[0].area, 'Bolt Energy');
+  assert.equal(mine[0].me, 'Lucas');
+
+  // Granola changes the summary but not the steps: same answer, no new question
+  sorter.asked = [];
+  put('not_own', { title: 'Daily do checkout', updated: '2026-12-08T11:00:00-03:00', folder: 'fol_bolt', summary: STEPS + '\n- mais um detalhe' });
+  await granola.sync();
+  assert.equal(sorter.asked.filter(a => a.content.includes('Daily do checkout')).length, 0);
+  assert.match(read(rel), /mais um detalhe/);
+  assert.match(read(rel), /^- Enviar os links \(Pedro\)$/m);
+});
+
+test('meetings imported before can be reviewed, and still follow Granola afterwards', async () => {
+  sorter.fn = async () => null;
+  put('not_old', { title: 'Planning antigo', updated: '2026-12-08T12:00:00-03:00', folder: 'fol_bolt', summary: STEPS });
+  await granola.sync();
+  const rel = state().imported.not_old.file;
+  assert.match(read(rel), /^- \[ \] Enviar os links \(Pedro\)$/m);
+
+  let r = await granola.sortImported();
+  assert.ok(r.skipped >= 1 && r.moved === 0, 'with the AI off nothing changes');
+
+  sorter.fn = pedro;
+  r = await granola.sortImported();
+  assert.equal(r.moved, 1);
+  assert.equal(r.error, null);
+  assert.match(read(rel), /^- Enviar os links \(Pedro\)$/m);
+  assert.match(read(rel), /^- \[ \] Abrir o PR \(Lucas\)$/m);
+
+  put('not_old', { title: 'Planning antigo', updated: '2026-12-08T13:00:00-03:00', folder: 'fol_bolt', summary: STEPS + '\n- fechado' });
+  await granola.sync();
+  assert.match(read(rel), /fechado/);
+  assert.match(read(rel), /^- Enviar os links \(Pedro\)$/m);
+
+  sorter.fn = async () => { throw new Error('limite do ChatGPT'); };
+  fs.appendFileSync(path.join(root, rel), '\n');
+  r = await granola.sortImported();
+  assert.match(r.error, /limite/);
 });

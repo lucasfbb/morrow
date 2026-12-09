@@ -87,7 +87,7 @@ O mês inteiro com a cor de cada cliente, os atrasados em vermelho e as próxima
 Usa o [Granola](https://www.granola.ai) para anotar reuniões? Clique em **Reuniões** na barra lateral, depois em **Conectar** no card do Granola, e entre na sua conta. É só isso. (O Granola é a primeira fonte; a tela já está pronta para outros apps de reunião.)
 
 - Cada reunião vira uma nota em `Reuniões/` da área certa, com quando, quem, o resumo e um link para o Granola.
-- Os próximos passos viram tarefas `- [ ]` e aparecem na tela Hoje daquele cliente.
+- Os próximos passos viram tarefas `- [ ]` e aparecem na tela Hoje daquele cliente. Opcional: com o Assistente (plano do ChatGPT), só os seus viram tarefa; os dos outros ficam na nota como linhas comuns.
 - O Morrow descobre o cliente sozinho: pelo domínio do e-mail dos participantes, pela pasta da reunião no Granola ou pelo nome do cliente no título.
 - O que ele não reconhecer vai para **Reuniões a classificar**. Arraste a reunião para a pasta do cliente e ele aprende: as próximas daquela empresa já chegam no lugar certo.
 - A sincronização é automática, ao abrir o app e a cada 20 minutos, e nunca duplica uma reunião.

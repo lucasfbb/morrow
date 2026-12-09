@@ -89,7 +89,7 @@ The whole month with each client's color, overdue items in red and upcoming recu
 Use [Granola](https://www.granola.ai) to take meeting notes? Click **Meetings** in the sidebar, then **Connect** on the Granola card, and sign in to your account. That's it. (Granola is the first source; the screen is ready for other meeting apps.)
 
 - Each meeting becomes a note in the right area's `Reuniões/` (meetings) folder, with when, who, the summary and a link to Granola.
-- Next steps become `- [ ]` tasks and show up on that client's Today screen.
+- Next steps become `- [ ]` tasks and show up on that client's Today screen. Optional: with the Assistant (your ChatGPT plan), only yours become tasks; other people's stay in the note as plain lines.
 - Morrow figures out the client on its own: from the participants' email domain, the meeting's folder in Granola or the client's name in the title.
 - Whatever it doesn't recognize goes to **Reuniões a classificar** (meetings to sort). Drag the meeting into the client's folder and it learns: the next ones from that company arrive in the right place.
 - Syncing is automatic, when the app opens and every 20 minutes, and it never duplicates a meeting.

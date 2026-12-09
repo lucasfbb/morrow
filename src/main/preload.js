@@ -62,6 +62,7 @@ contextBridge.exposeInMainWorld('notas', {
   granolaConnect: () => invoke('granola:connect'),
   granolaCancel: () => invoke('granola:cancel'),
   granolaSync: () => invoke('granola:sync'),
+  granolaSortImported: () => invoke('granola:sortImported'),
   granolaDisconnect: () => invoke('granola:disconnect'),
   onGranolaStatus: cb => on('granola:status', cb),
   onGranolaImported: cb => on('granola:imported', cb),

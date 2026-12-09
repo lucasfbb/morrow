@@ -7,6 +7,7 @@ const { ctx, send, ROOT, ICON, SMOKE, liveNotes } = require('./context');
 const { t, tv } = require('../core/i18n');
 const { createGranola, createIssues, createAI, createClaudeSessions } = require(path.join(ROOT, 'dist', 'integrations.js'));
 const { saveConfigNow } = require('./config');
+const { sortTasks } = require('./meeting-tasks');
 
 function setupIntegrations() {
   const userData = app.getPath('userData');
@@ -18,6 +19,7 @@ function setupIntegrations() {
     openExternal: url => shell.openExternal(url),
     onStatus: s => send('granola:status', s),
     version: app.getVersion(),
+    sortTasks,
     // só em teste local, contra o servidor falso
     testAuth: !app.isPackaged && process.env.MORROW_GRANOLA_MCP ? { tokens: { access_token: 'teste', token_type: 'Bearer' }, email: 'lucas@gmail.com', plan: 'free' } : null,
   });
@@ -73,6 +75,9 @@ ipcMain.handle('granola:connect', async () => {
   try { await ctx.granola.connect(); return { ok: true }; } catch (e) { return { ok: false, cancelled: !!e.cancelled, error: String(e.message || e) }; }
 });
 ipcMain.handle('granola:cancel', () => ctx.granola.cancel());
+ipcMain.handle('granola:sortImported', async () => {
+  try { return { ok: true, ...(await ctx.granola.sortImported()) }; } catch (e) { return { ok: false, error: String(e.message || e) }; }
+});
 ipcMain.handle('granola:sync', async () => {
   try { const r = await ctx.granola.sync(); return { ok: true, ...r }; } catch (e) { return { ok: false, error: String(e.message || e) }; }
 });
