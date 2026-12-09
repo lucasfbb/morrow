@@ -6,6 +6,28 @@ dialog shows the part in the app's language, and apps up to 0.14 show everything
 Portuguese heading on. The notes of each GitHub release come from here. Entries up to 0.14.1 are
 only in Portuguese.
 
+## 0.28.0 · December 8, 2026
+
+### New
+- **Find your artifacts.** The Artifacts page now has filters (area, folder or task, type, date), sorting (newest, oldest, title, size, folder or type) and "Group by folder". Morrow remembers the order and the grouping.
+- **Thumbnails.** Each page shows a picture of itself. Morrow draws it once, in a hidden window walled off like the viewer, and keeps it.
+- **Artifacts by task.** When Claude saves an artifact it can put it in a folder inside "Artefatos", usually the task key, and keep the original date when it imports an older one.
+- **Less memory with several Claude Code sessions.** Morrow now serves Claude itself: one server for every session instead of a copy per session. The installed app moves your existing connection on its own. Claude Code now needs Morrow running (it stays in the tray), and sessions already open pick up the change when you restart them.
+- **"Use less memory" option.** In the tray menu and in the settings: it turns off video acceleration and takes effect after Morrow restarts.
+
+### Fixes
+- **The area name at the top follows the area you pick.** On Today, Calendar, Artifacts and the other pages, it kept showing the previous area after you switched.
+
+### Novidades
+- **Ache os seus artefatos.** A página Artefatos agora tem filtros (área, pasta ou task, tipo, data), ordenação (mais recentes, mais antigos, título, tamanho, pasta ou tipo) e "Agrupar por pasta". O Morrow lembra a ordem e o agrupamento.
+- **Miniaturas.** Cada página mostra uma foto dela mesma. O Morrow a desenha uma vez, numa janela escondida e isolada como o visualizador, e guarda.
+- **Artefatos por task.** Ao salvar um artefato, o Claude pode colocá-lo numa pasta dentro de "Artefatos", em geral a chave da task, e manter a data original quando importa um antigo.
+- **Menos memória com várias sessões do Claude Code.** O próprio Morrow passa a atender o Claude: um servidor só para todas as sessões, em vez de uma cópia por sessão. O app instalado muda a sua conexão sozinho. O Claude Code agora precisa do Morrow rodando (ele fica na bandeja), e as sessões já abertas pegam a mudança quando você as reinicia.
+- **Opção "Usar menos memória".** No menu da bandeja e nas configurações: desliga a aceleração de vídeo e vale depois que o Morrow reinicia.
+
+### Correções
+- **O nome da área no topo acompanha a área escolhida.** Em Hoje, Calendário, Artefatos e nas outras páginas, ele continuava mostrando a área anterior depois da troca.
+
 ## 0.27.0 · December 8, 2026
 
 ### New
