@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import core from '../core/granola.js';
+import owners from '../core/meeting-tasks.js';
 import { createMcpConnection, secretStore, friendly, cancelledError } from './mcp-connection.js';
 import { t } from '../core/i18n/index.js';
 
@@ -18,7 +19,7 @@ const hash = text => crypto.createHash('sha1').update(String(text)).digest('hex'
 const foldersKey = list => (list || []).map(f => String(f)).sort().join('|');
 const samePath = (a, b) => path.resolve(a).toLowerCase() === path.resolve(b).toLowerCase();
 
-export function createGranola({ userData, getRoot, getAreas, safeStorage, openExternal, onStatus, version = '0', testAuth = null }) {
+export function createGranola({ userData, getRoot, getAreas, safeStorage, openExternal, onStatus, version = '0', testAuth = null, sortTasks = null }) {
   const conn = createMcpConnection({ service: 'Granola', servers: [SERVER.toString()], store: secretStore(path.join(userData, 'granola-auth.bin'), safeStorage), openExternal, version, testAuth });
   let status = { connected: conn.hasTokens(), busy: false, email: conn.auth.email || null, plan: conn.auth.plan || null, lastSync: null, lastNew: 0, error: null };
   let syncing = null;
@@ -236,6 +237,69 @@ export function createGranola({ userData, getRoot, getAreas, safeStorage, openEx
     try { const inbox = path.join(root, INBOX); if (!fs.readdirSync(inbox).length) fs.rmdirSync(inbox); } catch { /* não existe ou tem arquivos */ }
   }
 
+  // ---------- next steps that are someone else's ----------
+  // They stop being tasks: the line stays in the note, without the checkbox. sortTasks (the AI) says
+  // which ones; its answer is kept in the record, so re-reading a meeting doesn't ask again.
+  const areaOf = relFile => { const top = String(relFile || '').split('/')[0]; return getAreas().some(a => a.folder === top) ? top : null; };
+  const notesOnDisk = root => {
+    let names = [];
+    try { names = fs.readdirSync(root, { recursive: true }); } catch { return []; }
+    return names.map(n => String(n).replace(/\\/g, '/')).filter(n => n.endsWith('.md') && !n.split('/').some(p => p.startsWith('.')))
+      .map(rel => ({ rel, text: readText(path.join(root, rel)) })).filter(n => n.text && core.readFrontmatter(n.text).granola);
+  };
+  const myName = root => conn.auth.name || owners.guessMyName(notesOnDisk(root).map(n => n.text));
+
+  async function ownTasks(content, area, rec) {
+    const tasks = sortTasks ? owners.openTasks(content) : [];
+    if (!tasks.length) return content;
+    const key = hash(tasks.map(x => x.text).join('\n'));
+    let others = rec.sorted && rec.sorted.key === key ? rec.sorted.others : null;
+    if (!others) {
+      try { others = await sortTasks({ content, area, me: myName(getRoot()) }); } catch (e) { console.error('meeting tasks', e.message); }
+      if (!others) return content; // off, area not shared with the AI, or no answer: every step stays a task
+      rec.sorted = { key, others };
+    }
+    return owners.demote(content, others);
+  }
+
+  // the meetings already imported (the button in the Assistant)
+  async function doSortImported() {
+    const root = getRoot();
+    const out = { meetings: 0, moved: 0, skipped: 0, error: null };
+    if (!root || !sortTasks) return out;
+    const st = loadState();
+    const me = myName(root);
+    for (const { rel, text } of notesOnDisk(root)) {
+      const tasks = owners.openTasks(text);
+      if (!tasks.length) continue;
+      let others;
+      try { others = await sortTasks({ content: text, area: areaOf(rel), me }); } catch (e) { out.error = e.message; break; }
+      if (!others) { out.skipped++; continue; }
+      if (!others.length) continue;
+      const file = path.join(root, rel);
+      if (readText(file) !== text) { out.skipped++; continue; } // edited while the model answered
+      const next = owners.demote(text, others);
+      fs.writeFileSync(file, next, 'utf8');
+      const rec = st.imported[core.readFrontmatter(text).granola];
+      if (rec) {
+        if (rec.hash === hash(text)) rec.hash = hash(next);
+        rec.sorted = { key: hash(tasks.map(x => x.text).join('\n')), others };
+      }
+      out.meetings++;
+      out.moved += others.length;
+    }
+    saveState(st);
+    return out;
+  }
+  async function sortImported() {
+    while (syncing) await syncing.catch(() => {});
+    // holds the same lock as the sync: both write the state file
+    const run = doSortImported();
+    syncing = run.then(() => ({ added: 0 })).finally(() => { syncing = null; });
+    syncing.catch(() => {});
+    return run;
+  }
+
   async function doSync() {
     const root = getRoot();
     if (!root) return { added: 0 };
@@ -261,8 +325,12 @@ export function createGranola({ userData, getRoot, getAreas, safeStorage, openEx
         const note = core.meetingToNote(m, conn.auth.email, said && said.text);
         const route = areas.length ? core.routeMeeting(m, areas, st.domains, conn.auth.email) : { area: null };
         const rec = st.imported[m.id];
+        const mine = conn.auth.email && m.participants.find(p => p.email === conn.auth.email.toLowerCase() && p.name);
+        if (mine && conn.auth.name !== mine.name) { conn.auth.name = mine.name; conn.save(); }
         if (rec) {
           const before = rec.hash;
+          // only a note that will be rewritten is worth asking about
+          if (untouched(rec, readText(path.join(root, rec.file)))) note.content = await ownTasks(note.content, inInbox(rec.file) ? route.area : areaOf(rec.file), rec);
           if (refresh(root, rec, m, note, route)) updated++;
           // the transcript counts as in only if the note was rewritten with it
           if (rec.hash !== before || !said || !said.text) { const flag = transcriptFlag(said); if (flag) rec.transcript = flag; }
@@ -271,8 +339,10 @@ export function createGranola({ userData, getRoot, getAreas, safeStorage, openEx
         const dir = route.area ? path.join(root, route.area, 'Reuniões') : path.join(root, areas.length ? INBOX : NO_AREAS);
         fs.mkdirSync(dir, { recursive: true });
         const file = uniquePath(dir, note.fileName);
+        const kept = {};
+        note.content = await ownTasks(note.content, route.area, kept);
         fs.writeFileSync(file, note.content, 'utf8');
-        st.imported[m.id] = { file: rel(file), at: new Date().toISOString(), updatedAt: m.updatedAt || null, folders: foldersKey(m.folders), hash: hash(note.content) };
+        st.imported[m.id] = { file: rel(file), at: new Date().toISOString(), updatedAt: m.updatedAt || null, folders: foldersKey(m.folders), hash: hash(note.content), ...kept };
         const flag = transcriptFlag(said);
         if (flag) st.imported[m.id].transcript = flag;
         added++;
@@ -343,6 +413,7 @@ export function createGranola({ userData, getRoot, getAreas, safeStorage, openEx
     cancel,
     disconnect,
     sync,
+    sortImported,
     learnFromMove,
     inboxName: INBOX,
   };

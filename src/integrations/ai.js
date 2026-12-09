@@ -374,18 +374,18 @@ export function createAI({ userData, safeStorage, openExternal, onStatus = () =>
 
   // ---------- respostas (Responses API em streaming) ----------
   // instructions: orientação do app; input: texto do usuário com o contexto montado pelo Morrow.
-  async function ask({ instructions, input, onDelta = () => {} }) {
+  async function ask({ instructions, input, onDelta = () => {}, model = null, timeout = 0 }) {
     if (!planEnabled()) throw fail('plan_disabled', t('O Morrow não tem permissão para usar o seu plano do ChatGPT. Conecte de novo e autorize o uso do plano.'));
     const token = await accessToken();
     if (!auth.model) await models().catch(() => {});
     const body = {
-      model: auth.model || 'gpt-5',
+      model: model || auth.model || 'gpt-5',
       instructions,
       input: [{ role: 'user', content: input }],
       store: false,
       stream: true,
     };
-    const res = await fetch(`${API}/responses`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', Accept: 'text/event-stream', 'User-Agent': `Morrow/${version}` }, body: JSON.stringify(body) });
+    const res = await fetch(`${API}/responses`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', Accept: 'text/event-stream', 'User-Agent': `Morrow/${version}` }, body: JSON.stringify(body), signal: timeout ? AbortSignal.timeout(timeout) : undefined });
     if (!res.ok) {
       const json = await res.json().catch(() => ({}));
       if (res.status === 401) { auth.expires_at = 0; save(); }

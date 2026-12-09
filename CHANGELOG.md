@@ -6,6 +6,20 @@ dialog shows the part in the app's language, and apps up to 0.14 show everything
 Portuguese heading on. The notes of each GitHub release come from here. Entries up to 0.14.1 are
 only in Portuguese.
 
+## 0.29.0 · December 9, 2026
+
+### New
+- **Only your next steps become your tasks.** Meetings bring everyone's next steps, and they all showed up as your tasks. In Assistant, under "Meeting tasks", turn on "Keep as tasks only what is mine": ChatGPT reads each meeting and picks out what is yours. The others stay in the note, without the task checkbox. When in doubt, and whenever your name is on it, it stays yours.
+  - Off until you turn it on, and only for the areas you allowed the AI to read. The next steps, summary and transcript of those meetings go to OpenAI and use your ChatGPT plan.
+  - Morrow picks the cheapest model on your account ("nano", else "mini"); you can choose another.
+  - "Review meetings already imported" does the same for the meetings you already have.
+
+### Novidades
+- **Só os seus próximos passos viram suas tarefas.** A reunião traz os próximos passos de todo mundo, e todos apareciam como tarefas suas. No Assistente, em "Tarefas das reuniões", ligue "Deixar como tarefa só o que é meu": o ChatGPT lê cada reunião e separa o que é seu. O que é dos outros continua na nota, sem a caixa de tarefa. Na dúvida, e sempre que tiver o seu nome, o item continua seu.
+  - Desligado até você ligar, e só nas áreas que você liberou para a IA. Os próximos passos, o resumo e a transcrição dessas reuniões vão para a OpenAI e usam o seu plano do ChatGPT.
+  - O Morrow escolhe o modelo mais barato da sua conta ("nano", senão "mini"); dá para escolher outro.
+  - "Revisar as reuniões já importadas" faz o mesmo com as reuniões que você já tem.
+
 ## 0.28.0 · December 8, 2026
 
 ### New

@@ -249,4 +249,4 @@ function readFrontmatter(text) {
   return out;
 }
 
-module.exports = { parseTranscript, transcriptToMarkdown, parseMeetings, routeMeeting, meetingToNote, splitNextSteps, companyDomains, readFrontmatter, safeFileName, isPendingNote, PERSONAL_DOMAINS };
+module.exports = { NEXT_STEPS, norm, parseTranscript, transcriptToMarkdown, parseMeetings, routeMeeting, meetingToNote, splitNextSteps, companyDomains, readFrontmatter, safeFileName, isPendingNote, PERSONAL_DOMAINS };

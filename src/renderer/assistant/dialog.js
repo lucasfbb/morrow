@@ -1,5 +1,7 @@
 // the Assistant settings dialog (connect, model, areas the AI can read)
-import { t } from '../../core/i18n/index.js';
+import { t, tn } from '../../core/i18n/index.js';
+import { cheapModel } from '../../core/meeting-tasks.js';
+import { loadReminders } from '../reminders/data.js';
 import { areaMark } from '../areas/areas.js';
 import { aiAllowed, aiKey, areaName, renderAiNav, resetText, setAiAllowed, usageRing } from './state.js';
 import { overlay } from '../dialogs/overlay.js';
@@ -37,6 +39,18 @@ export function aiDialog() {
   let models = (S.ai && S.ai.models) || [];
   let modelsError = '';
   const groups = [...S.areas, null];
+  let sorting = false;
+  // which next steps of a meeting stay as tasks (src/main/meeting-tasks.js)
+  const meetingTasks = a => {
+    const on = !!S.config.aiMeetingTasks;
+    const auto = cheapModel(models, a.model);
+    const options = [{ slug: '', name: auto ? t('Automático: {model}', { model: auto }) : t('Automático (o mais barato)') }, ...models];
+    return `<div class="ai-sec"><div class="ai-sec-t">${t('Tarefas das reuniões')}</div>
+      <label class="ai-check"><input type="checkbox" id="ai-meet"${on ? ' checked' : ''}> ${t('Deixar como tarefa só o que é meu')}</label>
+      <p class="ai-muted">${t('Nas reuniões das áreas liberadas acima, o resumo e a transcrição vão para o ChatGPT, que separa o que é seu. O que é dos outros continua na nota, sem a caixa de tarefa.')}</p>
+      ${on ? `<select id="ai-task-model" aria-label="${t('Modelo')}">${options.map(m => `<option value="${esc(m.slug)}"${m.slug === (S.config.aiTaskModel || '') ? ' selected' : ''}>${esc(m.name)}</option>`).join('')}</select>
+      <div><button class="btn small" data-ai-act="sort"${sorting ? ' disabled' : ''}>${sorting ? t('Revisando…') : t('Revisar as reuniões já importadas')}</button></div>` : ''}</div>`;
+  };
   const paint = () => {
     if (box.contains(document.activeElement) && /^(SELECT|INPUT)$/.test(document.activeElement.tagName)) return;
     const a = S.ai;
@@ -49,11 +63,15 @@ export function aiDialog() {
     else secs = `
       <div class="ai-sec"><div class="ai-sec-t">${t('Uso do plano')}${plan && plan.planType ? `<span class="ai-plan">${esc(String(plan.planType).toUpperCase())}</span>` : ''}<span class="grow"></span><button class="linkish" data-ai-act="usage">${t('Gerenciar uso')}</button></div>${planMeters()}</div>
       <div class="ai-sec"><div class="ai-sec-t">${t('Modelo')}</div><select id="ai-model">${models.length ? models.map(m => `<option value="${esc(m.slug)}"${m.slug === a.model ? ' selected' : ''}>${esc(m.name)}</option>`).join('') : `<option>${esc(a.model || t('carregando…'))}</option>`}</select>${modelsError ? `<p class="ai-muted ai-models-err">${t('Não consegui atualizar a lista de modelos: {error}', { error: esc(modelsError) })} <button class="linkish" data-ai-act="models">${t('Tentar de novo')}</button></p>` : ''}</div>
-      <div class="ai-sec"><div class="ai-sec-t">${t('Áreas que a IA pode ler')}</div><div class="ai-chips">${groups.map(g => `<label class="own"><input type="checkbox" data-ai-area="${esc(aiKey(g))}"${aiAllowed(g) ? ' checked' : ''}>${g ? areaMark(g, 'mark conn-mark') : ''}${esc(areaName(g))}</label>`).join('')}</div><p class="ai-muted">${t('Todas começam desligadas. Só o que é de uma área liberada vai para o ChatGPT, e só quando você pede. Confira o contrato de cada cliente (NDA) antes.')}</p></div>`;
+      <div class="ai-sec"><div class="ai-sec-t">${t('Áreas que a IA pode ler')}</div><div class="ai-chips">${groups.map(g => `<label class="own"><input type="checkbox" data-ai-area="${esc(aiKey(g))}"${aiAllowed(g) ? ' checked' : ''}>${g ? areaMark(g, 'mark conn-mark') : ''}${esc(areaName(g))}</label>`).join('')}</div><p class="ai-muted">${t('Todas começam desligadas. Só o que é de uma área liberada vai para o ChatGPT, e só quando você pede ou liga as tarefas das reuniões, abaixo. Confira o contrato de cada cliente (NDA) antes.')}</p></div>${meetingTasks(a)}`;
+    // repainting (an option turned on, a status update) keeps the place you scrolled to
+    const body = box.querySelector('.dialog-body');
+    const scrolled = body ? body.scrollTop : 0;
     box.innerHTML = `<h2>${svg(ICO_AI, 18)} ${t('Assistente')}</h2>
       <p class="g-lead">${t('Escreva a daily de cada cliente e pergunte sobre as notas, atas e pendências de uma área. Sem conectar, o Morrow continua montando a daily por regras.')}</p>
       <div class="dialog-body"><div class="ai-panel">${head}${secs}</div></div>
       <div class="actions"><span class="src-legal">${t('Usa o login oficial da OpenAI. O Morrow não tem vínculo com a OpenAI.')}</span><button class="btn" data-ai-act="close">${t('Fechar')}</button></div>`;
+    box.querySelector('.dialog-body').scrollTop = scrolled;
   };
   paint();
   aiBox = { paint };
@@ -67,6 +85,13 @@ export function aiDialog() {
   if (S.ai.connected && S.ai.plan) { loadModels(); api.aiRefreshPlan(false).then(st => { S.ai = st; renderAiNav(); paint(); }).catch(() => {}); }
   box.addEventListener('change', async e => {
     if (e.target.id === 'ai-model') { S.ai = await api.aiSetModel(e.target.value); e.target.blur(); paint(); }
+    else if (e.target.id === 'ai-meet' || e.target.id === 'ai-task-model') {
+      const key = e.target.id === 'ai-meet' ? 'aiMeetingTasks' : 'aiTaskModel';
+      S.config[key] = e.target.id === 'ai-meet' ? e.target.checked : e.target.value;
+      api.setConfig(key, S.config[key]);
+      e.target.blur();
+      paint();
+    }
     else if (e.target.dataset.aiArea != null) {
       const g = S.areas.find(x => x.folder === e.target.dataset.aiArea) || null;
       setAiAllowed(g, e.target.checked);
@@ -80,6 +105,20 @@ export function aiDialog() {
     else if (act === 'usage') api.aiUsage();
     else if (act === 'cancel') { S.ai = await api.aiCancel(); renderAiNav(); paint(); }
     else if (act === 'models') { modelsError = ''; paint(); loadModels(); }
+    else if (act === 'sort') {
+      const ok = await api.confirm(t('Revisar as reuniões já importadas?'), t('As tarefas que não forem suas perdem a caixa de marcar. A linha continua na nota.'), t('Revisar'));
+      if (!ok) return;
+      b.blur();
+      sorting = true; paint();
+      const r = await api.granolaSortImported();
+      sorting = false; paint();
+      if (!r.ok || r.error) toast(r.error);
+      else toast([
+        r.moved ? tn(r.moved, '{n} tarefa de outra pessoa virou linha comum', '{n} tarefas de outras pessoas viraram linhas comuns') : t('Nenhuma tarefa mudou'),
+        r.skipped ? tn(r.skipped, '{n} reunião ficou de fora (área não liberada?)', '{n} reuniões ficaram de fora (área não liberada?)') : '',
+      ].filter(Boolean).join(' · '));
+      loadReminders();
+    }
     else if (act === 'connect') {
       const r = await api.aiConnect();
       if (r.cancelled) return;
