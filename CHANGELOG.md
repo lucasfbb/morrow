@@ -6,6 +6,14 @@ dialog shows the part in the app's language, and apps up to 0.14 show everything
 Portuguese heading on. The notes of each GitHub release come from here. Entries up to 0.14.1 are
 only in Portuguese.
 
+## 0.31.0 · December 10, 2026
+
+### New
+- **What's new, inside the app.** A card at the foot of the sidebar opens a window that grows out of it to the middle of the screen, the way a Mac does, with the main things Morrow does: the wall between clients, artifacts, meetings, the Office, the Skill factory and Agent sessions, each with a button that takes you there. Minimize, Esc or a click outside send it back into the card. Close the card on its × and it stays gone until the next news; About › What's new opens the window any time.
+
+### Novidades
+- **Novidades dentro do app.** Um cartão no canto da barra lateral abre uma janela que cresce dele até o meio da tela, como no Mac, com o principal que o Morrow faz: parede entre clientes, artefatos, reuniões, Escritório, Fábrica de skills e Sessões dos agentes, cada um com um botão que leva até lá. Minimizar, Esc ou um clique fora a recolhem de volta para o cartão. Feche o cartão no × e ele só volta quando houver novidade; Sobre › Novidades abre a janela quando você quiser.
+
 ## 0.30.0 · December 9, 2026
 
 ### New
