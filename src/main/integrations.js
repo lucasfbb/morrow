@@ -8,6 +8,7 @@ const { t, tv } = require('../core/i18n');
 const { createGranola, createIssues, createAI, createClaudeSessions } = require(path.join(ROOT, 'dist', 'integrations.js'));
 const { saveConfigNow } = require('./config');
 const { sortTasks } = require('./meeting-tasks');
+const command = (...a) => require('./window').command(...a);
 
 function setupIntegrations() {
   const userData = app.getPath('userData');
@@ -33,6 +34,7 @@ function setupIntegrations() {
     onStatus: s => send('issues:status', s),
     onChanged: () => send('issues:changed'),
     onAlerts: notifyAlerts,
+    onStatusChanged: notifyStatus,
     version: app.getVersion(),
   });
   ctx.ai = createAI({
@@ -99,7 +101,27 @@ function syncIssuesIfStale() {
 }
 function syncAlerts() {
   if (!ctx.issues || SMOKE || !ctx.root) return;
-  ctx.issues.sync({ only: 'alerts' }).catch(() => {});
+  ctx.issues.sync({ only: statusNotices() ? 'watch' : 'alerts' }).catch(() => {});
+}
+const statusNotices = () => ctx.config.statusNotify !== false;
+// a Jira or Linear issue changed status: a Windows notification each (clicking opens it); many at
+// once become a single one that opens Today
+function notifyStatus({ service, area, changes }) {
+  if (!statusNotices() || !Notification.isSupported() || !changes.length) return;
+  const where = area || service;
+  if (SMOKE) { console.log('[status]', where, changes.map(c => `${c.key}: ${c.from} → ${c.to}`).join(' | ')); return; }
+  const show = (title, body, open) => {
+    const n = new Notification({ title, body, icon: ICON });
+    liveNotes.add(n);
+    n.on('click', () => { open(); liveNotes.delete(n); });
+    n.on('close', () => liveNotes.delete(n));
+    n.show();
+  };
+  if (changes.length > 3) {
+    show(`${where} · ${t('{n} issues mudaram de status', { n: changes.length })}`, changes.slice(0, 4).map(c => `${c.key}: ${c.to}`).join('\n'), () => command('today'));
+    return;
+  }
+  for (const c of changes) show(`${where} · ${c.key}: ${c.to}`, `${c.title}\n${t('Antes: {status}', { status: c.from || '—' })}`, () => { if (c.url) shell.openExternal(c.url); });
 }
 // alerta de produção novo: notificação do Windows (clicar abre o alerta no Sentry/Datadog)
 function notifyAlerts({ service, area, items }) {

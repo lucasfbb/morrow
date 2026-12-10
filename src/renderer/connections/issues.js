@@ -315,6 +315,7 @@ export function issuesDialog(cfg = ISSUES_DIALOG) {
     const cs = (S.issuesStatus.connections || []).filter(c => ids.includes(c.service));
     box.innerHTML = `<h2>${svg(cfg.icon, 18)} ${esc(cfg.title)}</h2>
       <p class="g-lead">${esc(cfg.lead)}</p>
+      ${cfg === ISSUES_DIALOG ? `<label class="conn-write"><input type="checkbox" data-act="watch"${S.config.statusNotify === false ? '' : ' checked'}><span><b>${t('Avisar quando uma issue mudar de status')}</b>${t('Jira e Linear: notificação do Windows com o status novo. O Morrow confere a cada 5 minutos enquanto está aberto, mesmo só na bandeja.')}</span></label>` : ''}
       <div class="src-list dialog-body">${cfg.sources().map(issueSourceCard).join('')}</div>
       <div class="actions"><span class="src-legal">${esc(cfg.legal)}</span>${cs.length ? `<button class="btn" data-act="sync">${t('Sincronizar tudo')}</button>` : ''}<button class="btn" data-act="close">${t('Fechar')}</button></div>`;
   };
@@ -322,6 +323,12 @@ export function issuesDialog(cfg = ISSUES_DIALOG) {
   issuesBox = { paint };
   const close = overlay(box, () => { issuesBox = null; issuesPick = null; });
   box.addEventListener('change', async e => {
+    if (e.target.matches('[data-act=watch]')) {
+      S.config.statusNotify = e.target.checked;
+      api.setConfig('statusNotify', e.target.checked);
+      e.target.blur();
+      return;
+    }
     const row = e.target.closest('[data-id]');
     if (!row) return;
     const id = row.dataset.id;

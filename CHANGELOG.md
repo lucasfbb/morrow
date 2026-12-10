@@ -6,6 +6,14 @@ dialog shows the part in the app's language, and apps up to 0.14 show everything
 Portuguese heading on. The notes of each GitHub release come from here. Entries up to 0.14.1 are
 only in Portuguese.
 
+## 0.33.0 · December 10, 2026
+
+### New
+- **A notification when an issue changes status.** For your Jira and Linear issues, Windows tells you the new status and the one before, and clicking opens the issue. It also says when one leaves your list because it was finished. More than three at once become a single notification that opens Today. Morrow now checks Jira and Linear every 5 minutes while it is running, even if only in the tray. Turn it off in **Issues and PRs**.
+
+### Novidades
+- **Notificação quando uma issue muda de status.** Para as suas issues do Jira e do Linear, o Windows avisa o status novo e o anterior, e o clique abre a issue. Avisa também quando uma sai da sua lista porque foi concluída. Mais de três de uma vez viram uma notificação só, que abre o Hoje. O Morrow passa a conferir Jira e Linear a cada 5 minutos enquanto está aberto, mesmo só na bandeja. Dá para desligar em **Issues e PRs**.
+
 ## 0.32.0 · December 10, 2026
 
 ### New

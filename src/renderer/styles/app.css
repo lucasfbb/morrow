@@ -1243,6 +1243,7 @@ body.view-board #board { display: block; }
 .conn-write { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: var(--fs-sm); color: var(--muted); cursor: pointer; line-height: 1.45; }
 .conn-write input { accent-color: var(--accent-solid); margin: 3px 0 0; flex: none; width: auto; padding: 0; border: 0; }
 .conn-write span { flex: 1; min-width: 0; }
+.issues-dialog > .conn-write { margin: var(--sp-2) 16px 0; }
 .conn-write b { display: block; color: var(--text); font-weight: var(--fw-medium); }
 .sk-inner { max-width: 1320px; margin: 0 auto; padding: var(--sp-6) var(--sp-6) var(--sp-8); }
 .sk-head p { max-width: 760px; line-height: 1.5; }

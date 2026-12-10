@@ -9,6 +9,7 @@ import { createMcpConnection, secretStore, friendly, cancelledError, isCancelled
 import gh from '../core/github.js';
 import { createGithubConnection, GITHUB_CLIENT_ID } from './github.js';
 import al from '../core/alerts.js';
+import ch from '../core/issue-changes.js';
 import { t } from '../core/i18n/index.js';
 
 // MORROW_JIRA_MCP e MORROW_LINEAR_MCP só são usados nos testes locais (servidor falso)
@@ -49,7 +50,7 @@ const DD_TELEMETRY = { intent: 'Morrow desktop app: list triggered monitors and 
 export const githubReady = () => !!GITHUB_CLIENT_ID;
 const MAX_PAGES = 3;
 
-export function createIssues({ userData, getRoot, getAreas, safeStorage, openExternal, copyText = () => {}, onStatus, onChanged, onAlerts = () => {}, version = '0' }) {
+export function createIssues({ userData, getRoot, getAreas, safeStorage, openExternal, copyText = () => {}, onStatus, onChanged, onAlerts = () => {}, onStatusChanged = () => {}, version = '0' }) {
   const conns = new Map(); // id -> conexão MCP (com o login)
   const live = {}; // id -> { busy, error, step }
   let syncing = null;
@@ -261,6 +262,28 @@ export function createIssues({ userData, getRoot, getAreas, safeStorage, openExt
     return { items: [...gh.sortPulls(r.items.filter(mineOwner)), ...issues.filter(mineOwner)], warning: r.warning, access };
   }
 
+  // where the issues that left the list are now (done, moved to another state, given to someone else)
+  async function lookUp(rec, conn, client, keys) {
+    if (rec.service === 'jira') {
+      const safe = keys.filter(k => /^[A-Z][A-Z0-9_]*-\d+$/.test(k));
+      if (!safe.length) return [];
+      return core.parseJira(await conn.call(client, 'searchJiraIssuesUsingJql', {
+        cloudId: rec.site.id, jql: `key in (${safe.join(',')})`, maxResults: 50, fields: ['summary', 'status'],
+      }), rec.site).items;
+    }
+    const found = [];
+    for (const id of keys) {
+      try { found.push(...core.parseLinear(`[${await conn.call(client, 'get_issue', { id })}]`).items); } catch { /* that one stays unknown */ }
+    }
+    return found;
+  }
+
+  async function statusChanges(rec, conn, client, prev, items) {
+    const { changed, gone } = ch.compare(prev, items);
+    if (!gone.length) return changed;
+    try { return [...changed, ...ch.goneChanges(gone, await lookUp(rec, conn, client, gone.slice(0, 20).map(i => i.key)))]; } catch { return changed; }
+  }
+
   async function syncOne(rec) {
     const conn = connFor(rec);
     if (!conn.hasTokens()) return 0;
@@ -284,6 +307,12 @@ export function createIssues({ userData, getRoot, getAreas, safeStorage, openExt
       saveCache(cache);
       setLive(rec.id, { busy: false, step: null, error: null });
       const fresh = items.filter(i => !before.has(i.key));
+      // Jira and Linear: say what changed status since the last time (nothing on the first sync)
+      if ((rec.service === 'jira' || rec.service === 'linear') && prev.lastSync) {
+        const changes = await statusChanges(rec, conn, client, prev.items || [], items);
+        const area = getAreas().find(a => a.folder === rec.area);
+        if (changes.length) try { onStatusChanged({ service: SERVICES[rec.service].name, area: area ? area.name : null, changes }); } catch { /* aviso é extra */ }
+      }
       // alerta novo vira notificação (na primeira sincronização só registra o que já existia)
       if (isAlert(rec.service) && prev.lastSync && fresh.length) {
         const area = getAreas().find(a => a.folder === rec.area);
@@ -304,7 +333,8 @@ export function createIssues({ userData, getRoot, getAreas, safeStorage, openExt
     if (i >= 0) { listNow[i] = rec; saveList(listNow); }
   }
 
-  // only: 'alerts' sincroniza só os alertas de produção (rodam mais vezes que as issues)
+  // only: 'alerts' sincroniza só os alertas de produção (rodam mais vezes que as issues);
+  // 'watch' inclui o Jira e o Linear, para o aviso de mudança de status chegar logo
   // ids: só essas conexões (o botão de atualizar de cada conta), em paralelo; pula a que já está sincronizando
   async function sync({ only = null, ids = null } = {}) {
     if (!getRoot()) return { added: 0 };
@@ -320,6 +350,7 @@ export function createIssues({ userData, getRoot, getAreas, safeStorage, openExt
       let added = 0;
       for (const rec of loadList()) {
         if (only === 'alerts' && !isAlert(rec.service)) continue;
+        if (only === 'watch' && !isAlert(rec.service) && rec.service !== 'jira' && rec.service !== 'linear') continue;
         try { added += await syncOne(rec); } catch { /* o erro fica no cartão daquela conexão */ }
       }
       onChanged && onChanged();
