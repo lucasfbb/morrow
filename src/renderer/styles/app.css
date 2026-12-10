@@ -1244,6 +1244,14 @@ body.view-board #board { display: block; }
 .conn-write input { accent-color: var(--accent-solid); margin: 3px 0 0; flex: none; width: auto; padding: 0; border: 0; }
 .conn-write span { flex: 1; min-width: 0; }
 .issues-dialog > .conn-write { margin: var(--sp-2) 16px 0; }
+.phone-card .src-id span { white-space: normal; }
+.phone-card > header select { flex: none; background: var(--bg); color: var(--text); border: 1px solid var(--control-border); border-radius: var(--r-sm); height: var(--ctrl-sm); padding: 0 var(--sp-2); font: inherit; font-size: var(--fs-sm); }
+.phone-body { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-2); margin-top: var(--sp-3); font-size: var(--fs-sm); color: var(--muted); }
+.phone-body .g-note, .phone-body .g-error, .phone-body .conn-write { margin: 0; }
+.phone-body .conn-field input { flex: 1; min-width: 0; }
+.phone-steps { margin: 0; padding-left: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-2); line-height: 1.5; }
+.phone-topic { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-1); }
+.phone-topic code { user-select: all; overflow-wrap: anywhere; color: var(--text-strong); }
 .conn-write b { display: block; color: var(--text); font-weight: var(--fw-medium); }
 .sk-inner { max-width: 1320px; margin: 0 auto; padding: var(--sp-6) var(--sp-6) var(--sp-8); }
 .sk-head p { max-width: 760px; line-height: 1.5; }

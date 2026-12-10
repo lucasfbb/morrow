@@ -6,6 +6,14 @@ dialog shows the part in the app's language, and apps up to 0.14 show everything
 Portuguese heading on. The notes of each GitHub release come from here. Entries up to 0.14.1 are
 only in Portuguese.
 
+## 0.34.0 · December 10, 2026
+
+### New
+- **Status notices on your phone.** In Connections › Issues and PRs, turn on "Notify on my phone" and subscribe to the topic in the free ntfy app, with no account. Only the issue key and the new status leave your computer, unless you also include client and title. If you have a service of your own, send it there instead, with a key. Your computer has to be on with Morrow open. <!-- news: issues -->
+
+### Novidades
+- **Aviso de status no celular.** Em Conexões › Issues e PRs, ligue "Avisar no celular" e assine o tópico no app gratuito ntfy, sem conta. Só o código da issue e o status novo saem do computador, a não ser que você inclua cliente e título. Se você tem um serviço próprio, dá para mandar para ele, com uma chave. O computador precisa estar ligado com o Morrow aberto.
+
 ## 0.33.1 · December 10, 2026
 
 ### Fixes

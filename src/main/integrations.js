@@ -8,6 +8,7 @@ const { t, tv } = require('../core/i18n');
 const { createGranola, createIssues, createAI, createClaudeSessions } = require(path.join(ROOT, 'dist', 'integrations.js'));
 const { saveConfigNow } = require('./config');
 const { sortTasks } = require('./meeting-tasks');
+const { phoneOn, sendStatus } = require('./phone');
 const command = (...a) => require('./window').command(...a);
 
 function setupIntegrations() {
@@ -101,12 +102,13 @@ function syncIssuesIfStale() {
 }
 function syncAlerts() {
   if (!ctx.issues || SMOKE || !ctx.root) return;
-  ctx.issues.sync({ only: statusNotices() ? 'watch' : 'alerts' }).catch(() => {});
+  ctx.issues.sync({ only: statusNotices() || phoneOn() ? 'watch' : 'alerts' }).catch(() => {});
 }
 const statusNotices = () => ctx.config.statusNotify !== false;
 // a Jira or Linear issue changed status: a Windows notification each (clicking opens it); many at
 // once become a single one that opens Today
 function notifyStatus({ service, area, changes }) {
+  sendStatus({ service, area, changes });
   if (!statusNotices() || !Notification.isSupported() || !changes.length) return;
   const where = area || service;
   if (SMOKE) { console.log('[status]', where, changes.map(c => `${c.key}: ${c.from} → ${c.to}`).join(' | ')); return; }
