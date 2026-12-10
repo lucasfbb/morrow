@@ -5,6 +5,7 @@ import groupsCore from '../../core/issue-groups.js';
 import { t, tn, tv, fmtDate, locale } from '../../core/i18n/index.js';
 import { areaMark } from '../areas/areas.js';
 import { navConn } from './meetings.js';
+import { loadPhone, phoneBlock, phoneChange, phoneClick } from './phone.js';
 import { overlay } from '../dialogs/overlay.js';
 import { $, api, errMsg, esc, toast } from '../lib/dom.js';
 import { ICO_ALERT, ICO_ISSUES, icoNote, icoTrash, svg } from '../lib/icons.js';
@@ -316,13 +317,15 @@ export function issuesDialog(cfg = ISSUES_DIALOG) {
     box.innerHTML = `<h2>${svg(cfg.icon, 18)} ${esc(cfg.title)}</h2>
       <p class="g-lead">${esc(cfg.lead)}</p>
       ${cfg === ISSUES_DIALOG ? `<label class="conn-write"><input type="checkbox" data-act="watch"${S.config.statusNotify === false ? '' : ' checked'}><span><b>${t('Avisar quando uma issue mudar de status')}</b>${t('Jira e Linear: notificação do Windows com o status novo. O Morrow confere a cada 5 minutos enquanto está aberto, mesmo só na bandeja.')}</span></label>` : ''}
-      <div class="src-list dialog-body">${cfg.sources().map(issueSourceCard).join('')}</div>
+      <div class="src-list dialog-body">${cfg === ISSUES_DIALOG ? phoneBlock() : ''}${cfg.sources().map(issueSourceCard).join('')}</div>
       <div class="actions"><span class="src-legal">${esc(cfg.legal)}</span>${cs.length ? `<button class="btn" data-act="sync">${t('Sincronizar tudo')}</button>` : ''}<button class="btn" data-act="close">${t('Fechar')}</button></div>`;
   };
   paint();
   issuesBox = { paint };
+  if (cfg === ISSUES_DIALOG) loadPhone().then(paint);
   const close = overlay(box, () => { issuesBox = null; issuesPick = null; });
   box.addEventListener('change', async e => {
+    if (await phoneChange(e.target, paint)) return;
     if (e.target.matches('[data-act=watch]')) {
       S.config.statusNotify = e.target.checked;
       api.setConfig('statusNotify', e.target.checked);
@@ -347,6 +350,7 @@ export function issuesDialog(cfg = ISSUES_DIALOG) {
   });
   box.addEventListener('click', async e => {
     if (await syncClick(e)) return;
+    if (await phoneClick(e.target.closest('[data-phone]'), paint)) return;
     const b = e.target.closest('[data-act]');
     if (!b || b.tagName === 'SELECT' || b.tagName === 'INPUT') return;
     const act = b.dataset.act;
