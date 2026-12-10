@@ -6,10 +6,18 @@ dialog shows the part in the app's language, and apps up to 0.14 show everything
 Portuguese heading on. The notes of each GitHub release come from here. Entries up to 0.14.1 are
 only in Portuguese.
 
+## 0.33.1 · December 10, 2026
+
+### Fixes
+- **What's new keeps up with the releases.** The list was written by hand and the newest features, like the status notification and the board on Today, were not there. It is now built from this changelog, newest first, and the card comes back whenever a version brings something new.
+
+### Correções
+- **As Novidades acompanham as versões.** A lista era escrita à mão e as funções mais novas, como o aviso de status e o quadro no Hoje, não apareciam. Agora ela é montada a partir deste changelog, da mais nova para a mais antiga, e o cartão volta sempre que uma versão traz algo novo.
+
 ## 0.33.0 · December 10, 2026
 
 ### New
-- **A notification when an issue changes status.** For your Jira and Linear issues, Windows tells you the new status and the one before, and clicking opens the issue. It also says when one leaves your list because it was finished. More than three at once become a single notification that opens Today. Morrow now checks Jira and Linear every 5 minutes while it is running, even if only in the tray. Turn it off in **Issues and PRs**.
+- **A notification when an issue changes status.** For your Jira and Linear issues, Windows tells you the new status and the one before, and clicking opens the issue. It also says when one leaves your list because it was finished. More than three at once become a single notification that opens Today. Morrow now checks Jira and Linear every 5 minutes while it is running, even if only in the tray. Turn it off in **Issues and PRs**. <!-- news: issues -->
 
 ### Novidades
 - **Notificação quando uma issue muda de status.** Para as suas issues do Jira e do Linear, o Windows avisa o status novo e o anterior, e o clique abre a issue. Avisa também quando uma sai da sua lista porque foi concluída. Mais de três de uma vez viram uma notificação só, que abre o Hoje. O Morrow passa a conferir Jira e Linear a cada 5 minutos enquanto está aberto, mesmo só na bandeja. Dá para desligar em **Issues e PRs**.
@@ -17,7 +25,7 @@ only in Portuguese.
 ## 0.32.0 · December 10, 2026
 
 ### New
-- **Your issues as a board on Today.** Instead of one long list, each area shows its issues in columns: Queued, Doing, Review, Testing and Publish, read from the status in Jira or Linear. A story keeps your subtasks inside its card, and a blocked issue is marked in red. What has not changed for more than 14 days waits in a closed drawer under the board, unless its deadline is due. Each column shows four cards and the rest on a click. The **Board / List** switch next to "Issues" brings the old list back, and Morrow remembers your choice.
+- **Your issues as a board on Today.** Instead of one long list, each area shows its issues in columns: Queued, Doing, Review, Testing and Publish, read from the status in Jira or Linear. A story keeps your subtasks inside its card, and a blocked issue is marked in red. What has not changed for more than 14 days waits in a closed drawer under the board, unless its deadline is due. Each column shows four cards and the rest on a click. The **Board / List** switch next to "Issues" brings the old list back, and Morrow remembers your choice. <!-- news: today -->
 
 ### Novidades
 - **As suas issues em quadro no Hoje.** No lugar de uma lista comprida, cada área mostra as issues em colunas: Na fila, Fazendo, Revisão, Teste e Publicar, lidas do status no Jira ou no Linear. A história guarda as suas subtarefas dentro do cartão, e uma issue bloqueada fica marcada em vermelho. O que não muda há mais de 14 dias espera numa gaveta fechada embaixo do quadro, a não ser que o prazo tenha chegado. Cada coluna mostra quatro cartões, e o resto num clique. O botão **Quadro / Lista** ao lado de "Issues" traz a lista de volta, e o Morrow guarda a escolha.
@@ -25,7 +33,7 @@ only in Portuguese.
 ## 0.31.0 · December 10, 2026
 
 ### New
-- **What's new, as things to try.** A card at the foot of the sidebar lists the new things Morrow does and how many you have tried, on the Assistant's ring. Click it and a window grows out of the card to the middle of the screen, on a spring, the way a Mac does. Each item (the wall between clients, artifacts, meetings, the Office, the Skill factory, Agent sessions) is a task box: "Try it" ticks it off and takes you there. The pictures are drawn with your own areas, names and colours, and say where each thing lives. Minimize, Esc or a click outside send the window back into the card; once you have tried all six, or closed the card on its ×, it goes away until the next news. About › What's new opens it any time.
+- **What's new, as things to try.** A card at the foot of the sidebar lists the new things Morrow does and how many you have tried, on the Assistant's ring. Click it and a window grows out of the card to the middle of the screen, on a spring, the way a Mac does. Each item (the wall between clients, artifacts, meetings, the Office, the Skill factory, Agent sessions) is a task box: "Try it" ticks it off and takes you there. The pictures are drawn with your own areas, names and colours, and say where each thing lives. Minimize, Esc or a click outside send the window back into the card; once you have tried all six, or closed the card on its ×, it goes away until the next news. About › What's new opens it any time. <!-- news: skip -->
 
 ### Novidades
 - **Novidades como coisas para experimentar.** Um cartão no canto da barra lateral lista o que o Morrow passou a fazer e quantas você já experimentou, no anel do Assistente. Clicando, uma janela cresce do cartão até o meio da tela, com mola, como no Mac. Cada item (parede entre clientes, artefatos, reuniões, Escritório, Fábrica de skills, Sessões dos agentes) é uma caixinha de tarefa: "Experimentar" marca e leva até lá. Os desenhos usam as suas áreas, com nomes e cores, e dizem onde cada coisa fica. Minimizar, Esc ou um clique fora recolhem a janela para o cartão; depois de experimentar as seis, ou de fechar o cartão no ×, ele some até as próximas novidades. Sobre › Novidades abre a janela quando você quiser.
@@ -33,7 +41,7 @@ only in Portuguese.
 ## 0.30.0 · December 9, 2026
 
 ### New
-- **Wall between clients.** Turn it on in Claude and each Claude Code conversation only sees the client of the folder it was opened in: notes, tasks, reminders and artifacts of the other clients stay out. Morrow asks the conversation for its folder and goes by the folders you linked to each client in Agent sessions, subfolders and worktrees included; outside them nothing changes. It is off until you turn it on, and it is there to prevent mix-ups, not to be a security barrier. Conversations already open need a restart.
+- **Wall between clients.** Turn it on in Claude and each Claude Code conversation only sees the client of the folder it was opened in: notes, tasks, reminders and artifacts of the other clients stay out. Morrow asks the conversation for its folder and goes by the folders you linked to each client in Agent sessions, subfolders and worktrees included; outside them nothing changes. It is off until you turn it on, and it is there to prevent mix-ups, not to be a security barrier. Conversations already open need a restart. <!-- news: claude -->
 
 ### Novidades
 - **Parede entre clientes.** Ligue em Claude e cada conversa do Claude Code passa a ver só o cliente da pasta em que foi aberta: notas, tarefas, lembretes e artefatos dos outros clientes ficam de fora. O Morrow pergunta a pasta à conversa e usa as pastas que você ligou a cada cliente em Sessões dos agentes, com subpastas e worktrees; fora delas, nada muda. Vem desligada, e serve para evitar mistura por engano, não como barreira de segurança. Conversas já abertas precisam ser reiniciadas.
@@ -49,7 +57,7 @@ only in Portuguese.
 ## 0.29.0 · December 9, 2026
 
 ### New
-- **Only your next steps become your tasks.** Meetings bring everyone's next steps, and they all showed up as your tasks. In Assistant, under "Meeting tasks", turn on "Keep as tasks only what is mine": ChatGPT reads each meeting and picks out what is yours. The others stay in the note, without the task checkbox. When in doubt, and whenever your name is on it, it stays yours.
+- **Only your next steps become your tasks.** Meetings bring everyone's next steps, and they all showed up as your tasks. In Assistant, under "Meeting tasks", turn on "Keep as tasks only what is mine": ChatGPT reads each meeting and picks out what is yours. The others stay in the note, without the task checkbox. When in doubt, and whenever your name is on it, it stays yours. <!-- news: meetings -->
   - Off until you turn it on, and only for the areas you allowed the AI to read. The next steps, summary and transcript of those meetings go to OpenAI and use your ChatGPT plan.
   - Morrow picks the cheapest model on your account ("nano", else "mini"); you can choose another.
   - "Review meetings already imported" does the same for the meetings you already have.
@@ -63,11 +71,11 @@ only in Portuguese.
 ## 0.28.0 · December 8, 2026
 
 ### New
-- **Find your artifacts.** The Artifacts page now has filters (area, folder or task, type, date), sorting (newest, oldest, title, size, folder or type) and "Group by folder". Morrow remembers the order and the grouping.
-- **Thumbnails.** Each page shows a picture of itself. Morrow draws it once, in a hidden window walled off like the viewer, and keeps it.
-- **Artifacts by task.** When Claude saves an artifact it can put it in a folder inside "Artefatos", usually the task key, and keep the original date when it imports an older one.
-- **Less memory with several Claude Code sessions.** Morrow now serves Claude itself: one server for every session instead of a copy per session. The installed app moves your existing connection on its own. Claude Code now needs Morrow running (it stays in the tray), and sessions already open pick up the change when you restart them.
-- **"Use less memory" option.** In the tray menu and in the settings: it turns off video acceleration and takes effect after Morrow restarts.
+- **Find your artifacts.** The Artifacts page now has filters (area, folder or task, type, date), sorting (newest, oldest, title, size, folder or type) and "Group by folder". Morrow remembers the order and the grouping. <!-- news: artifacts -->
+- **Thumbnails.** Each page shows a picture of itself. Morrow draws it once, in a hidden window walled off like the viewer, and keeps it. <!-- news: skip -->
+- **Artifacts by task.** When Claude saves an artifact it can put it in a folder inside "Artefatos", usually the task key, and keep the original date when it imports an older one. <!-- news: skip -->
+- **Less memory with several Claude Code sessions.** Morrow now serves Claude itself: one server for every session instead of a copy per session. The installed app moves your existing connection on its own. Claude Code now needs Morrow running (it stays in the tray), and sessions already open pick up the change when you restart them. <!-- news: skip -->
+- **"Use less memory" option.** In the tray menu and in the settings: it turns off video acceleration and takes effect after Morrow restarts. <!-- news: skip -->
 
 ### Fixes
 - **The area name at the top follows the area you pick.** On Today, Calendar, Artifacts and the other pages, it kept showing the previous area after you switched.

@@ -1435,6 +1435,14 @@ body.view-artifacts #artifacts { display: flex; flex-direction: column; }
 .ns-code { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-4); border-radius: var(--r-md); background: var(--code-bg); font-family: var(--mono); font-size: var(--fs-sm); color: var(--code); }
 .ns-code span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ns-code em { font-style: normal; color: var(--accent); }
+.ns-about { margin: 0; font-size: var(--fs-sm); color: var(--muted); line-height: 1.5; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; }
+.news-item .news-txt > span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ns-toast { display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-3); background: var(--panel); border: 1px solid var(--border-strong); border-left: 3px solid var(--c); border-radius: var(--r-md); box-shadow: var(--shadow-1); }
+.ns-toast b { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-strong); }
+.ns-toast em { font-style: normal; color: var(--faint); font-size: var(--fs-sm); }
+.ns-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); align-items: start; }
+.ns-board > div { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+.ns-card { display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-2); background: var(--panel); border: 1px solid var(--border); border-top: 2px solid var(--c); border-radius: var(--r-sm); }
 .ns-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .ns-chips .ns-st { margin: 0; }
 .ns-list { display: flex; flex-direction: column; gap: var(--sp-4); }
