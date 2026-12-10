@@ -6,6 +6,14 @@ dialog shows the part in the app's language, and apps up to 0.14 show everything
 Portuguese heading on. The notes of each GitHub release come from here. Entries up to 0.14.1 are
 only in Portuguese.
 
+## 0.30.0 · December 9, 2026
+
+### New
+- **Wall between clients.** Turn it on in Claude and each Claude Code conversation only sees the client of the folder it was opened in: notes, tasks, reminders and artifacts of the other clients stay out. Morrow asks the conversation for its folder and goes by the folders you linked to each client in Agent sessions, subfolders and worktrees included; outside them nothing changes. It is off until you turn it on, and it is there to prevent mix-ups, not to be a security barrier. Conversations already open need a restart.
+
+### Novidades
+- **Parede entre clientes.** Ligue em Claude e cada conversa do Claude Code passa a ver só o cliente da pasta em que foi aberta: notas, tarefas, lembretes e artefatos dos outros clientes ficam de fora. O Morrow pergunta a pasta à conversa e usa as pastas que você ligou a cada cliente em Sessões dos agentes, com subpastas e worktrees; fora delas, nada muda. Vem desligada, e serve para evitar mistura por engano, não como barreira de segurança. Conversas já abertas precisam ser reiniciadas.
+
 ## 0.29.1 · December 9, 2026
 
 ### Fixes

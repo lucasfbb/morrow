@@ -97,6 +97,7 @@ contextBridge.exposeInMainWorld('notas', {
   onAiStatus: cb => on('ai:status', cb),
   claudeStatus: () => invoke('claude:status'),
   claudeSetAccess: (area, level) => invoke('claude:setAccess', area, level),
+  claudeSetWall: on => invoke('claude:setWall', on),
   claudeConnect: () => invoke('claude:connect'),
   claudeDisconnect: () => invoke('claude:disconnect'),
   claudeCopyConfig: () => invoke('claude:copyConfig'),

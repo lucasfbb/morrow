@@ -1130,4 +1130,10 @@ module.exports = {
   '{n} tarefas de outras pessoas viraram linhas comuns': '{n} tasks of other people became plain lines',
   '{n} reunião ficou de fora (área não liberada?)': '{n} meeting was left out (area not allowed?)',
   '{n} reuniões ficaram de fora (área não liberada?)': '{n} meetings were left out (area not allowed?)',
+  'Parede entre clientes': 'Wall between clients',
+  'Cada conversa só vê o cliente da pasta em que foi aberta': 'Each conversation only sees the client of the folder it was opened in',
+  'Usa a {n} pasta ligada a um cliente em Sessões dos agentes, com as subpastas e os worktrees.': 'It goes by the {n} folder linked to a client in Agent sessions, with its subfolders and worktrees.',
+  'Usa as {n} pastas ligadas a clientes em Sessões dos agentes, com as subpastas e os worktrees.': 'It goes by the {n} folders linked to clients in Agent sessions, with their subfolders and worktrees.',
+  'Nenhuma pasta ligada a um cliente ainda: ligue em Sessões dos agentes, senão a parede não muda nada.': 'No folder is linked to a client yet: link one in Agent sessions, or the wall changes nothing.',
+  'Fora delas, o Claude vê todas as áreas liberadas. Vale para o Claude Code, nas conversas abertas daqui em diante. Evita mistura por engano; não é uma barreira de segurança.': 'Outside them, Claude sees every shared area. It applies to Claude Code, in conversations opened from now on. It prevents mix-ups; it is not a security barrier.',
 };

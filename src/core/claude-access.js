@@ -10,11 +10,13 @@
 // and log. The notes folder is a normal folder: both see the same files.
 const path = require('path');
 const fs = require('fs');
+const { routeSession, projectFolder } = require('./claude-sessions');
 
 const DIR = '.morrow';
 const ACCESS_FILE = 'claude.json';
 const LOG_FILE = 'claude-log.jsonl';
 const LOCK_FILE = 'claude.lock';
+const FOLDERS_FILE = 'claude-sessions.json'; // { folders: { <working folder>: <area> } }, written by the app
 const LEVELS = ['read', 'write'];
 const LOG_MAX = 2 * 1024 * 1024;
 const LOG_KEEP = 300;
@@ -40,12 +42,77 @@ function readAccess(root, legacyConfig) {
   return cleanAreas(((legacyConfig && legacyConfig.claudeAreas) || {})[rootKey(root)]);
 }
 
-function writeAccess(root, areas) {
+function writeFile(root, data) {
   const file = fileIn(root, ACCESS_FILE);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const tmp = `${file}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify({ areas: cleanAreas(areas) }, null, 2));
+  fs.writeFileSync(tmp, JSON.stringify(data, null, 2));
   fs.renameSync(tmp, file); // the server never reads half a file
+}
+
+// the wall between clients: a session opened in a client's folder only sees that client. Off by default.
+function readWall(root) {
+  try { return JSON.parse(fs.readFileSync(fileIn(root, ACCESS_FILE), 'utf8')).wall === true; } catch { return false; }
+}
+
+function writeAccess(root, areas) {
+  writeFile(root, { areas: cleanAreas(areas), ...(readWall(root) ? { wall: true } : {}) });
+}
+
+function setWall(root, on, legacyConfig) {
+  writeFile(root, { areas: readAccess(root, legacyConfig), ...(on ? { wall: true } : {}) });
+}
+
+// the working folders the person gave to a client (Morrow: Connections > Agent sessions)
+function readFolders(root) {
+  try { return JSON.parse(fs.readFileSync(fileIn(root, FOLDERS_FILE), 'utf8')).folders || {}; } catch { return {}; }
+}
+
+const realFolder = folder => { try { return fs.realpathSync.native(folder); } catch { return path.resolve(folder); } };
+
+// the repository a worktree outside it belongs to: its ".git" is a file "gitdir: <repo>/.git/worktrees/<name>"
+function mainRepo(folder) {
+  let dir = path.resolve(folder);
+  for (;;) {
+    const git = path.join(dir, '.git');
+    let stat = null;
+    try { stat = fs.statSync(git); } catch { /* look above */ }
+    if (stat) {
+      if (!stat.isFile()) return '';
+      try {
+        const m = /^gitdir:\s*(.+?)[\\/]\.git[\\/]worktrees[\\/][^\\/]+\s*$/m.exec(fs.readFileSync(git, 'utf8'));
+        return m ? path.resolve(dir, m[1]) : '';
+      } catch { return ''; }
+    }
+    const up = path.dirname(dir);
+    if (up === dir) return '';
+    dir = up;
+  }
+}
+
+// The areas a session working in `sessionFolders` is kept to, as a Set of area keys, or null for no wall
+// (none of the folders belongs to a client). A folder belongs to a client when it is inside that client's
+// folder of notes, or inside a working folder given to it (worktrees count as their repository).
+function wallAreas(root, sessionFolders, areaKeys) {
+  const known = new Set(areaKeys);
+  const mapped = readFolders(root);
+  // the same folder has more than one way of being written (a junction, a link, the short names of
+  // Windows): both sides are compared by their real path first, then as written
+  const realMapped = Object.fromEntries(Object.entries(mapped).map(([f, area]) => [realFolder(f), area]));
+  const realRoot = realFolder(root);
+  const out = new Set();
+  for (const folder of sessionFolders || []) {
+    if (!folder) continue;
+    const real = realFolder(folder);
+    const inside = path.relative(realRoot, real);
+    const top = inside && !inside.startsWith('..') && !path.isAbsolute(inside) ? inside.split(/[\\/]/)[0].toLowerCase() : '';
+    let area = areaKeys.find(k => k.toLowerCase() === top) || null;
+    const route = f => routeSession(f, realMapped) || routeSession(f, mapped);
+    for (const f of [real, folder]) area = area || route(f) || route(projectFolder(f));
+    if (!area) { const repo = mainRepo(real); if (repo) area = route(realFolder(repo)); }
+    if (area && known.has(area)) out.add(area);
+  }
+  return out.size ? out : null;
 }
 
 function setLevel(root, key, level, legacyConfig) {
@@ -159,5 +226,5 @@ function httpRegistrationState(registered, wanted, stdioWanted) {
 module.exports = {
   httpRegistrationState,
   DIR, ACCESS_FILE, LOG_FILE, LOCK_FILE, LEVELS, fileIn, rootKey,
-  readAccess, writeAccess, setLevel, appendLog, readLog, legacyLogFiles, mergeLogs, migrate, parseServerArgs, registrationState,
+  readAccess, writeAccess, setLevel, readWall, setWall, readFolders, wallAreas, appendLog, readLog, legacyLogFiles, mergeLogs, migrate, parseServerArgs, registrationState,
 };

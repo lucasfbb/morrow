@@ -63,3 +63,45 @@ test('HTTP server refuses a short token', { skip: !fs.existsSync(bundle) && 'run
   const { startHttpServer } = require(bundle);
   assert.throws(() => startHttpServer({ root: () => '', token: 'short' }), /token/);
 });
+
+test('HTTP server: with the wall on, the folder is asked to the session before a tool runs', { skip: !fs.existsSync(bundle) && 'run npm run build first' }, async () => {
+  const { startHttpServer } = require(bundle);
+  const { Client } = require('@modelcontextprotocol/sdk/client/index.js');
+  const { StreamableHTTPClientTransport } = require('@modelcontextprotocol/sdk/client/streamableHttp.js');
+  const { ListRootsRequestSchema } = require('@modelcontextprotocol/sdk/types.js');
+  const { pathToFileURL } = require('node:url');
+  const s = setup();
+  fs.mkdirSync(path.join(s.root, 'Beta'));
+  fs.writeFileSync(path.join(s.root, '.morrow', 'areas.json'), JSON.stringify({ areas: [{ name: 'Acme', folder: 'Acme' }, { name: 'Beta', folder: 'Beta' }] }));
+  const share = wall => fs.writeFileSync(path.join(s.root, '.morrow', 'claude.json'), JSON.stringify({ areas: { Acme: 'write', Beta: 'write' }, wall }));
+  const work = path.join(path.dirname(s.root), 'My Project ção #1'); // a name that has to be encoded in a file URI
+  fs.mkdirSync(work);
+  fs.writeFileSync(path.join(s.root, '.morrow', 'claude-sessions.json'), JSON.stringify({ folders: { [work]: 'Beta' } }));
+  share(true);
+  const srv = await startHttpServer({ root: () => s.root, dataDir: s.data, token: TOKEN, port: 0, rootsTimeout: 700 });
+  let answer = true;
+  const connect = async capabilities => {
+    const client = new Client({ name: 't', version: '1' }, { capabilities });
+    if (capabilities.roots) client.setRequestHandler(ListRootsRequestSchema, () => (answer ? { roots: [{ uri: pathToFileURL(work).href }] } : new Promise(() => {})));
+    await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${srv.port}/mcp`), { requestInit: { headers: { Authorization: `Bearer ${TOKEN}` } } }));
+    return client;
+  };
+  const areas = async client => JSON.parse((await client.callTool({ name: 'list_areas', arguments: {} })).content[0].text).areas.map(a => a.area);
+  const walled = await connect({ roots: {} });
+  const plain = await connect({});
+  try {
+    assert.deepEqual(await areas(walled), ['Beta']);
+    assert.deepEqual(await areas(plain), ['Acme', 'Beta'], 'a client with no folder to say works as before');
+    assert.ok((await walled.listTools()).tools.length > 5);
+    // no answer about the folder: nothing runs
+    answer = false;
+    const no = await walled.callTool({ name: 'list_areas', arguments: {} });
+    assert.equal(no.isError, true);
+    assert.match(no.content[0].text, /could not learn/);
+    answer = true;
+    share(false);
+    assert.deepEqual(await areas(walled), ['Acme', 'Beta']);
+  } finally {
+    await walled.close(); await plain.close(); await srv.close();
+  }
+});
