@@ -6,6 +6,14 @@ dialog shows the part in the app's language, and apps up to 0.14 show everything
 Portuguese heading on. The notes of each GitHub release come from here. Entries up to 0.14.1 are
 only in Portuguese.
 
+## 0.32.0 · December 10, 2026
+
+### New
+- **Your issues as a board on Today.** Instead of one long list, each area shows its issues in columns: Queued, Doing, Review, Testing and Publish, read from the status in Jira or Linear. A story keeps your subtasks inside its card, and a blocked issue is marked in red. What has not changed for more than 14 days waits in a closed drawer under the board, unless its deadline is due. Each column shows four cards and the rest on a click. The **Board / List** switch next to "Issues" brings the old list back, and Morrow remembers your choice.
+
+### Novidades
+- **As suas issues em quadro no Hoje.** No lugar de uma lista comprida, cada área mostra as issues em colunas: Na fila, Fazendo, Revisão, Teste e Publicar, lidas do status no Jira ou no Linear. A história guarda as suas subtarefas dentro do cartão, e uma issue bloqueada fica marcada em vermelho. O que não muda há mais de 14 dias espera numa gaveta fechada embaixo do quadro, a não ser que o prazo tenha chegado. Cada coluna mostra quatro cartões, e o resto num clique. O botão **Quadro / Lista** ao lado de "Issues" traz a lista de volta, e o Morrow guarda a escolha.
+
 ## 0.31.0 · December 10, 2026
 
 ### New

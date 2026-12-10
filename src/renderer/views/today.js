@@ -21,6 +21,7 @@ import { openFile } from '../notes/open.js';
 import { cap, DAY, dayStart, noteName, occurrences, whenText } from '../reminders/data.js';
 import { reminderRow, rowAction } from './calendar.js';
 import { setView } from './view.js';
+import { issueBoard } from './today-board.js';
 
 // ---------------------------------------------------------------- tela Hoje
 export function ago(ms) {
@@ -185,8 +186,17 @@ export function renderToday() {
       html += `<div class="sec">${t('Ideias')}</div>${shown.map(pieceRow).join('') || (isContent ? `<p class="sec-none"><a data-piece-new="${esc(g.folder)}">${t('+ Anotar a primeira ideia')}</a></p>` : '')}${more}`;
     }
     if (iss.length || (g && issConns.length)) {
-      const { shown, more } = slice(issueGroups(iss), gk + '|issues', 6);
-      html += `${sec(t('Issues'), issConns)}${shown.map(issueGroupRow).join('') || `<p class="sec-none">${t('Nenhuma issue aberta com você.')}</p>`}${more}`;
+      const groups = issueGroups(iss);
+      const board = S.config.todayIssues !== 'list';
+      const none = `<p class="sec-none">${t('Nenhuma issue aberta com você.')}</p>`;
+      // board or list: one choice for the whole screen
+      const views = groups.length ? `<span class="view-pick" role="group" aria-label="${t('Como mostrar as issues')}">${[['board', t('Quadro')], ['list', t('Lista')]].map(([v, label]) => `<button data-issview="${v}" aria-pressed="${(v === 'board') === board}">${label}</button>`).join('')}</span>` : '';
+      html += `<div class="sec sec-sync"><span>${t('Issues')}</span>${views}${syncButton(issConns)}</div>`;
+      if (board && groups.length) html += issueBoard(groups, { id: gk, open: expanded });
+      else {
+        const { shown, more } = slice(groups, gk + '|issues', 6);
+        html += `${shown.map(issueGroupRow).join('') || none}${more}`;
+      }
     }
     if (prs.length || ghBlocked.length || (g && prConns.length)) {
       const { shown, more } = slice(prs, gk + '|prs', 5);
@@ -247,6 +257,8 @@ $('#today').addEventListener('click', async e => {
   }
   const more = e.target.closest('[data-more]');
   if (more) { const k = more.dataset.more; if (!expanded.delete(k)) expanded.add(k); renderToday(); return; }
+  const iv = e.target.closest('[data-issview]');
+  if (iv) { S.config.todayIssues = iv.dataset.issview; api.setConfig('todayIssues', S.config.todayIssues); renderToday(); return; }
   const yt = e.target.closest('[data-yt-open]');
   if (yt) { api.openLink(yt.dataset.ytOpen); return; }
   const bd = e.target.closest('[data-board]');

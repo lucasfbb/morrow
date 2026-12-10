@@ -666,6 +666,38 @@ img.mark.card { width: 22px; height: 22px; border-radius: 6px; margin-right: 8px
 .rem.issue.sub .iss-logo { width: 14px; height: 14px; opacity: .7; }
 .iss-parent .rem-title { color: var(--muted); }
 
+/* ---------- Today: the issues as a board ---------- */
+.day-cards { grid-auto-flow: row dense; }
+.day-card:has(.tb) { grid-column: 1 / -1; }
+.day-cards.single:has(.tb) { grid-template-columns: minmax(0, 1fr); }
+.view-pick { display: inline-flex; margin-left: auto; margin-right: var(--sp-2); border: 1px solid var(--border); border-radius: var(--r-sm); overflow: hidden; text-transform: none; letter-spacing: normal; }
+.view-pick button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-xs); padding: 1px var(--sp-2); cursor: pointer; }
+.view-pick button[aria-pressed=true] { background: var(--active); color: var(--text-strong); }
+.tb { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--sp-2); align-items: start; }
+.tb-col { min-width: 0; }
+.tb-col h4 { display: flex; justify-content: space-between; margin: 0 0 6px; font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--muted); }
+.tb-col h4 em { font-style: normal; color: var(--faint); font-variant-numeric: tabular-nums; }
+.tb-col.none-here h4 { color: var(--faint); border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.tb-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--sp-2); margin-bottom: 6px; }
+.tb-card:hover { border-color: var(--border-strong); }
+.tb-card.late { border-left: 3px solid var(--overdue); }
+.tb-card.blocked { border-left: 3px solid var(--danger-solid); }
+.tb-top { display: flex; align-items: center; gap: 6px; min-height: 20px; }
+.tb-top .iss-logo { width: 14px; height: 14px; align-self: center; margin: 0; }
+.tb-top .icon-btn { margin-left: auto; width: 20px; height: 20px; opacity: 0; }
+.tb-card:hover .tb-top .icon-btn, .tb-card:focus-within .tb-top .icon-btn { opacity: 1; }
+.tb-title { margin-top: 2px; font-weight: var(--fw-medium); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; word-break: break-word; }
+.tb-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin-top: 6px; color: var(--faint); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.tb-card.late .iss-due { color: var(--overdue); font-weight: var(--fw-semibold); }
+.iss-st.blocked { background: var(--danger-soft); color: var(--danger); }
+.tb-toggle { display: block; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-xs); padding: 4px 0 0; cursor: pointer; text-align: left; }
+.tb-toggle:hover { color: var(--text-strong); }
+.tb-toggle em { font-style: normal; color: var(--faint); margin-left: 6px; }
+.tb-sub { border-left: 2px solid var(--divider); padding-left: 6px; margin-top: 6px; font-size: var(--fs-xs); color: var(--muted); }
+.tb-parked { margin: var(--sp-2) 0 6px; border-top: 1px dashed var(--border); }
+.tb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--sp-2); align-items: start; margin-top: var(--sp-2); }
+.tb-grid .tb-card { margin: 0; }
+
 /* ---------- GitHub (PRs) ---------- */
 .gh-code { display: flex; flex-direction: column; gap: 10px; padding: 2px 0; }
 .gh-code-top { display: flex; gap: 12px; align-items: center; color: var(--muted); line-height: 1.5; }

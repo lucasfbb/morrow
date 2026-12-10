@@ -1176,4 +1176,12 @@ module.exports = {
   'Conexões › Claude': 'Connections › Claude',
   'Conexões › Reuniões': 'Connections › Meetings',
   'Onde fica': 'Where',
+  'Na fila': 'Queued',
+  'Revisão': 'Review',
+  'Teste': 'Testing',
+  '{n} subtarefa sua': '{n} subtask of yours',
+  '{n} subtarefas suas': '{n} subtasks of yours',
+  '{n} parada há mais de 14 dias': '{n} untouched for over 14 days',
+  '{n} paradas há mais de 14 dias': '{n} untouched for over 14 days',
+  'Como mostrar as issues': 'How to show issues',
 };
