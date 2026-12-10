@@ -68,6 +68,8 @@ function readFolders(root) {
   try { return JSON.parse(fs.readFileSync(fileIn(root, FOLDERS_FILE), 'utf8')).folders || {}; } catch { return {}; }
 }
 
+const realFolder = folder => { try { return fs.realpathSync.native(folder); } catch { return path.resolve(folder); } };
+
 // the repository a worktree outside it belongs to: its ".git" is a file "gitdir: <repo>/.git/worktrees/<name>"
 function mainRepo(folder) {
   let dir = path.resolve(folder);
@@ -94,14 +96,20 @@ function mainRepo(folder) {
 function wallAreas(root, sessionFolders, areaKeys) {
   const known = new Set(areaKeys);
   const mapped = readFolders(root);
+  // the same folder has more than one way of being written (a junction, a link, the short names of
+  // Windows): both sides are compared by their real path first, then as written
+  const realMapped = Object.fromEntries(Object.entries(mapped).map(([f, area]) => [realFolder(f), area]));
+  const realRoot = realFolder(root);
   const out = new Set();
   for (const folder of sessionFolders || []) {
     if (!folder) continue;
-    const inside = path.relative(root, path.resolve(folder));
+    const real = realFolder(folder);
+    const inside = path.relative(realRoot, real);
     const top = inside && !inside.startsWith('..') && !path.isAbsolute(inside) ? inside.split(/[\\/]/)[0].toLowerCase() : '';
     let area = areaKeys.find(k => k.toLowerCase() === top) || null;
-    if (!area) area = routeSession(folder, mapped) || routeSession(projectFolder(folder), mapped);
-    if (!area) { const repo = mainRepo(folder); if (repo) area = routeSession(repo, mapped); }
+    const route = f => routeSession(f, realMapped) || routeSession(f, mapped);
+    for (const f of [real, folder]) area = area || route(f) || route(projectFolder(f));
+    if (!area) { const repo = mainRepo(real); if (repo) area = route(realFolder(repo)); }
     if (area && known.has(area)) out.add(area);
   }
   return out.size ? out : null;

@@ -180,3 +180,25 @@ test('the wall follows the client of the folder, worktrees included', () => {
   assert.equal(wall(path.join(base, 'work', 'acme-site')), null, 'only the folder and what is inside');
   assert.equal(wall(), null);
 });
+
+test('the wall sees through another way of writing the same folder (a junction, a link, a short name)', () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'morrow-alias-'));
+  const root = path.join(base, 'notes');
+  fs.mkdirSync(path.join(root, '.morrow'), { recursive: true });
+  fs.mkdirSync(path.join(root, 'Acme'));
+  const real = path.join(base, 'work', 'acme');
+  fs.mkdirSync(path.join(real, 'api'), { recursive: true });
+  const link = path.join(base, 'shortcut');
+  fs.symlinkSync(real, link, 'junction');
+  const notesLink = path.join(base, 'notes-shortcut');
+  fs.symlinkSync(root, notesLink, 'junction');
+  const map = folder => fs.writeFileSync(path.join(root, '.morrow', 'claude-sessions.json'), JSON.stringify({ folders: { [folder]: 'Acme' } }));
+  const wall = folder => { const w = ca.wallAreas(root, [folder], ['Acme']); return w && [...w]; };
+
+  map(real);
+  assert.deepEqual(wall(path.join(link, 'api')), ['Acme'], 'opened through the shortcut');
+  map(link);
+  assert.deepEqual(wall(path.join(real, 'api')), ['Acme'], 'linked through the shortcut');
+  assert.deepEqual(wall(path.join(link, 'api')), ['Acme']);
+  assert.deepEqual(wall(path.join(notesLink, 'Acme')), ['Acme'], 'inside the notes, through a shortcut');
+});
