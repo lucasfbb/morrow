@@ -57,6 +57,7 @@ class Vault {
     const o = typeof opts === 'string' ? { dataDir: opts } : (opts || {});
     this.dataDir = o.dataDir || '';
     this.rootArg = o.root || '';
+    this.folders = o.folders || null; // where the session works, when the client says
   }
 
   // settings are read again on every call: what the person changes in Morrow is worth at once
@@ -73,6 +74,7 @@ class Vault {
     this.root = fs.realpathSync.native(root);
     try { this.areas = readAreas(this.root, { strict: true }); } catch { fail('The list of areas could not be read. Try again.'); }
     this.access = access.readAccess(root, config);
+    this.wall = this.folders && access.readWall(root) ? access.wallAreas(this.root, this.folders, this.areas.map(a => a.folder)) : null;
     return this;
   }
 
@@ -81,7 +83,7 @@ class Vault {
   groups() {
     return [...this.areas.map(a => ({ key: a.folder, name: a.name, dir: path.join(this.root, a.folder), kind: a.kind || 'client', platform: a.platform })),
       { key: GERAL, name: t('Geral'), dir: this.root }]
-      .map(g => ({ ...g, level: this.level(g.key) }));
+      .map(g => ({ ...g, level: this.wall && !this.wall.has(g.key) ? null : this.level(g.key) }));
   }
   shared() { return this.groups().filter(g => g.level); }
   groupOf(abs) {
@@ -91,10 +93,17 @@ class Vault {
   group(name, write) {
     const n = norm(name);
     const g = this.shared().find(x => norm(x.name) === n || norm(x.key) === n || (x.key === GERAL && (n === 'geral' || n === 'general')));
-    if (!g) fail(NOT_SHARED);
+    if (!g) fail(this.notShared());
     if (write && g.level !== 'write') fail(READ_ONLY);
     return g;
   }
+  // why something isn't there: with the wall up, say so, or the person would think it is missing
+  wallNote() {
+    if (!this.wall) return '';
+    const names = this.areas.filter(a => this.wall.has(a.folder)).map(a => a.name).join(', ');
+    return `This session works in a folder of ${names}, so only ${names} is available here: the other areas are behind the wall between clients (Morrow: Connections > Claude).`;
+  }
+  notShared() { return this.wall ? `${NOT_SHARED} ${this.wallNote()}` : NOT_SHARED; }
 
   // ---------- paths ----------
   rel(abs) { return path.relative(this.root, abs).split(path.sep).join('/'); }
@@ -115,17 +124,17 @@ class Vault {
   resolve(rel, write) {
     const raw = String(rel || '').replace(/\\/g, '/').trim();
     const parts = raw.split('/');
-    if (!raw || path.isAbsolute(raw) || parts.some(p => !p || p === '.' || p === '..' || isHidden(p) || /[<>:"|?*\x00-\x1f]/.test(p) || /[. ]$/.test(p))) fail(NOT_SHARED);
+    if (!raw || path.isAbsolute(raw) || parts.some(p => !p || p === '.' || p === '..' || isHidden(p) || /[<>:"|?*\x00-\x1f]/.test(p) || /[. ]$/.test(p))) fail(this.notShared());
     const abs = this.real(path.join(this.root, ...parts));
-    if (!isInside(abs, this.root) || this.rel(abs).split('/').some(isHidden) || !isNotePath(abs)) fail(NOT_SHARED);
+    if (!isInside(abs, this.root) || this.rel(abs).split('/').some(isHidden) || !isNotePath(abs)) fail(this.notShared());
     const g = this.groupOf(abs);
-    if (!g || !g.level) fail(NOT_SHARED);
+    if (!g || !g.level) fail(this.notShared());
     if (write && g.level !== 'write') fail(READ_ONLY);
     return abs;
   }
   existing(rel, write) {
     const abs = this.resolve(rel, write);
-    if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) fail(NOT_SHARED);
+    if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) fail(this.notShared());
     return abs;
   }
   // notes of the shared areas (or of one)
@@ -141,7 +150,7 @@ class Vault {
     const hidden = this.groups().length - this.shared().length;
     const out = [];
     for (const g of this.shared()) out.push({ area: g.name, ...(g.kind && g.kind !== 'client' ? { kind: g.kind } : {}), ...(g.platform ? { platform: g.platform } : {}), access: g.level === 'write' ? 'read and write' : 'read only', notes: (await this.files(g)).length });
-    return { areas: out, not_shared: hidden, ...(out.length ? {} : { how_to_share: 'In Morrow: Connections > Claude.' }) };
+    return { areas: out, not_shared: hidden, ...(this.wall ? { folder_wall: this.wallNote() } : {}), ...(out.length ? {} : { how_to_share: 'In Morrow: Connections > Claude.' }) };
   }
 
   async items(g) {
@@ -376,7 +385,7 @@ class Vault {
     if (!name) fail('title is empty');
     const dir = this.real(path.join(g.dir, ARTIFACTS_DIR, sub));
     const abs = path.join(dir, name + ext);
-    if (!isInside(abs, this.root) || this.rel(abs).split('/').some(isHidden) || this.groupOf(abs).key !== g.key) fail(NOT_SHARED);
+    if (!isInside(abs, this.root) || this.rel(abs).split('/').some(isHidden) || this.groupOf(abs).key !== g.key) fail(this.notShared());
     const exists = fs.existsSync(abs);
     if (exists && !replace) fail(`This artifact already exists: ${this.rel(abs)}. Pass replace: true to save a new version over it, or use another title.`);
     // a page without a <title> gets one, so Morrow's gallery shows a name

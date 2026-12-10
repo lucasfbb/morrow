@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { Vault, GERAL } = require('../../src/mcp/vault');
+const access = require('../../src/core/claude-access');
 
 // a notes folder with two clients: Acme (shared, writable), Beta (not shared)
 function setup(access) {
@@ -240,4 +241,33 @@ test('save_artifact keeps the original date of an imported artifact', async () =
   assert.equal(list.total, 1);
   assert.equal(require('fs').statSync(require('path').join(s.root, r.path)).mtime.toISOString(), '2026-03-31T12:00:00.000Z');
   await assert.rejects(s.open().saveArtifact({ area: 'Acme', title: 'z', content: '<p>z</p>', date: 'ontem' }), /ISO date/);
+});
+
+test('with the wall on, a session in a client folder only sees that client', async () => {
+  const s = setup({ Acme: 'write', Beta: 'write' });
+  const work = path.join(path.dirname(s.root), 'code', 'acme');
+  fs.mkdirSync(path.join(work, 'api'), { recursive: true });
+  fs.writeFileSync(path.join(s.root, '.morrow', 'claude-sessions.json'), JSON.stringify({ folders: { [work]: 'Acme' } }));
+  const at = folder => new Vault({ root: s.root, dataDir: s.data, folders: folder ? [folder] : null }).load();
+  const seen = async folder => (await at(folder).listAreas()).areas.map(a => a.area);
+  const all = ['Ácme Corp', 'Beta'];
+
+  assert.deepEqual(await seen(path.join(work, 'api')), all, 'off until turned on');
+  access.setWall(s.root, true, JSON.parse(fs.readFileSync(path.join(s.data, 'config.json'), 'utf8')));
+  assert.deepEqual(await seen(path.join(work, 'api')), ['Ácme Corp'], 'a repository inside the client folder');
+  assert.match((await at(work).listAreas()).folder_wall, /Ácme Corp/);
+  await assert.rejects(at(work).readNote('Beta/Secret.md'), /wall between clients/);
+  await assert.rejects(at(work).createNote({ area: 'Beta', title: 'x', content: 'y' }), /wall between clients/);
+  assert.equal((await at(work).search({ query: 'secret' })).total, 0);
+  assert.equal((await at(work).search({ query: 'loose' })).total, 0, 'notes outside every area are hidden too');
+  assert.ok((await at(work).listTasks({})).tasks.every(t => t.path.startsWith('Acme/')));
+  assert.deepEqual(await seen(path.join(s.root, 'Beta')), ['Beta'], 'inside the notes of a client');
+  assert.deepEqual(await seen(path.dirname(work)), all, 'a folder of no client');
+  assert.deepEqual(await seen(null), all, 'a client that says no folder');
+
+  // turning an area on or off keeps the wall
+  access.setLevel(s.root, 'Beta', 'read');
+  assert.equal(access.readWall(s.root), true);
+  access.setWall(s.root, false);
+  assert.deepEqual(await seen(work), all);
 });

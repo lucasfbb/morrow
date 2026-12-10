@@ -64,6 +64,11 @@ export function claudeDialog() {
           <div class="claude-areas">${groups().map(g => `<label class="claude-area"><span>${g ? areaMark(g, 'mark conn-mark') : ''}${esc(areaName(g))}</span><select data-area="${esc(aiKey(g))}">${levels.map(([v, l]) => `<option value="${v}"${levelOf(g) === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`).join('')}</div>
           <p class="src-foot">${t('Todas começam desligadas. O que o Claude lê de uma área vai para a Anthropic: confira o contrato do cliente (NDA) antes de liberar. Ele nunca apaga, move ou renomeia notas.')}</p>
         </section>
+        <section class="src-card">
+          <div class="ai-sec-t">${t('Parede entre clientes')}</div>
+          <label class="ai-check"><input type="checkbox" data-wall${c.wall ? ' checked' : ''}> ${t('Cada conversa só vê o cliente da pasta em que foi aberta')}</label>
+          <p class="src-foot">${c.wallFolders ? tn(c.wallFolders, 'Usa a {n} pasta ligada a um cliente em Sessões dos agentes, com as subpastas e os worktrees.', 'Usa as {n} pastas ligadas a clientes em Sessões dos agentes, com as subpastas e os worktrees.') : t('Nenhuma pasta ligada a um cliente ainda: ligue em Sessões dos agentes, senão a parede não muda nada.')} ${t('Fora delas, o Claude vê todas as áreas liberadas. Vale para o Claude Code, nas conversas abertas daqui em diante. Evita mistura por engano; não é uma barreira de segurança.')}</p>
+        </section>
         ${c.history.length ? `<section class="src-card">
           <div class="ai-sec-t">${t('O que o Claude mudou')}</div>
           <ul class="claude-log">${c.history.map((h, i) => `<li><button data-open="${i}"${h.before ? ` title="${esc(t('Antes: {text}', { text: h.before }))}"` : ''}><b>${esc(noteName(h.file))}</b><span>${esc(what[h.tool] || h.tool)}: ${esc(h.summary)}</span><em>${esc(ago(new Date(h.at).getTime()))}</em></button></li>`).join('')}</ul>
@@ -75,6 +80,10 @@ export function claudeDialog() {
   const close = overlay(box);
   loadClaude().then(paint);
   box.addEventListener('change', async e => {
+    if (e.target.dataset.wall != null) {
+      try { S.claude = await api.claudeSetWall(e.target.checked); } catch (err) { toast(errMsg(err)); }
+      return;
+    }
     const key = e.target.dataset.area;
     if (key == null) return;
     try { S.claude = await api.claudeSetAccess(key, e.target.value); } catch (err) { toast(errMsg(err)); }

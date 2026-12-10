@@ -204,6 +204,8 @@ Morrow ships a local **MCP server**: Claude looks things up in your notes and, w
 
 It reads the notes, tasks, reminders and minutes of the areas you share, creates notes, tasks and reminders, writes in the daily note, completes tasks and edits passages. **It never deletes, moves or renames notes.** Everything it changed shows up on the same screen, with the previous text when it edits. What Claude reads goes to Anthropic: check the client's contract (NDA) before sharing the area.
 
+**Wall between clients** (optional): with it on, each Claude Code conversation only sees the client of the folder it was opened in. Morrow asks the conversation for its folder and goes by the folders you linked to each client in **Agent sessions**, subfolders and worktrees included; elsewhere nothing changes. It prevents mixing clients by mistake; it is not a security barrier.
+
 ### ✍️ An editor that stays out of the way
 
 Markdown with color as you type, and the formatted reading view alongside, with synchronized scrolling. Checkboxes you tick with a click, colored code blocks, tables, images pasted with Ctrl+V and `[[links between notes]]` Obsidian style.

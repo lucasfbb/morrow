@@ -157,3 +157,26 @@ test('httpRegistrationState: Claude Code talking to the running app', () => {
   assert.equal(ca.httpRegistrationState({ type: 'http', url: 'https://example.com/mcp' }, want, stdio), 'old');
   assert.equal(ca.httpRegistrationState({ command: 'node', args: ['other.js'] }, want, stdio), 'old');
 });
+
+test('the wall follows the client of the folder, worktrees included', () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'morrow-wall-'));
+  const root = path.join(base, 'notes');
+  const dir = (...p) => { const d = path.join(base, ...p); fs.mkdirSync(d, { recursive: true }); return d; };
+  const acme = dir('work', 'acme'), beta = dir('work', 'beta'), other = dir('work', 'other');
+  const repo = dir('work', 'acme', 'api');
+  const tree = dir('trees', 'api-fix', 'src');
+  fs.writeFileSync(path.join(base, 'trees', 'api-fix', '.git'), `gitdir: ${repo.replace(/\\/g, '/')}/.git/worktrees/api-fix\n`);
+  dir('notes', '.morrow');
+  fs.writeFileSync(path.join(root, '.morrow', 'claude-sessions.json'), JSON.stringify({ folders: { [acme]: 'Acme', [beta]: 'Beta', [other]: 'Gone' } }));
+  const wall = (...folders) => { const w = ca.wallAreas(root, folders, ['Acme', 'Beta']); return w && [...w].sort(); };
+
+  assert.deepEqual(wall(repo), ['Acme']);
+  assert.deepEqual(wall(repo.toUpperCase()), ['Acme']);
+  assert.deepEqual(wall(path.join(repo, '.claude', 'worktrees', 'w1')), ['Acme']);
+  assert.deepEqual(wall(tree), ['Acme'], 'a worktree beside the repository');
+  assert.deepEqual(wall(repo, beta), ['Acme', 'Beta'], 'a second folder added to the session');
+  assert.equal(wall(other), null, 'its area is gone');
+  assert.equal(wall(path.join(base, 'work')), null);
+  assert.equal(wall(path.join(base, 'work', 'acme-site')), null, 'only the folder and what is inside');
+  assert.equal(wall(), null);
+});

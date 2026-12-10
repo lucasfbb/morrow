@@ -6,8 +6,9 @@ import { z } from 'zod';
 import { version } from '../../package.json';
 import { Vault } from './vault.js';
 
-// root: the notes folder (or a function that returns it, for the app, where it can change). dataDir: the app's data folder
-export function createServer({ root: rootOf, dataDir }) {
+// root: the notes folder (or a function that returns it, for the app, where it can change). dataDir: the app's data folder.
+// folders: where the client's session works, when it says: with the wall between clients on, it limits the areas
+export function createServer({ root: rootOf, dataDir, folders = null }) {
   const currentRoot = () => (typeof rootOf === 'function' ? rootOf() : rootOf);
   const server = new McpServer({ name: 'morrow', version }, {
     instructions: [
@@ -29,7 +30,7 @@ export function createServer({ root: rootOf, dataDir }) {
     server.registerTool(name, { title, description, inputSchema, annotations }, async input => {
       try {
         // one Vault per call: settings are read again, and calls running together don't share state
-        const vault = new Vault({ root: currentRoot(), dataDir }).load();
+        const vault = new Vault({ root: currentRoot(), dataDir, folders }).load();
         return { content: [{ type: 'text', text: JSON.stringify(await run(vault, input || {}), null, 1) }] };
       } catch (err) {
         return { isError: true, content: [{ type: 'text', text: String((err && err.message) || err) }] };

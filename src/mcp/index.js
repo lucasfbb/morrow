@@ -14,7 +14,10 @@ if (!root && !dataDir) {
   process.exit(1);
 }
 
-createServer({ root, dataDir }).connect(new StdioServerTransport()).catch(err => {
+// Claude Code says the session's folder to the servers it starts: used by the wall between clients
+const folders = process.env.CLAUDE_PROJECT_DIR ? [process.env.CLAUDE_PROJECT_DIR] : null;
+
+createServer({ root, dataDir, folders }).connect(new StdioServerTransport()).catch(err => {
   process.stderr.write(`${err && err.stack}\n`);
   process.exit(1);
 });

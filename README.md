@@ -202,6 +202,8 @@ O Morrow traz um **servidor MCP** local: o Claude consulta as suas notas e, quan
 
 Ele lê as notas, tarefas, lembretes e atas das áreas liberadas, cria notas, tarefas e lembretes, escreve no diário, conclui tarefas e edita trechos. **Nunca apaga, move ou renomeia notas.** Tudo o que ele mudou aparece na mesma tela, com o texto de antes quando ele edita. O que o Claude lê vai para a Anthropic: confira o contrato do cliente (NDA) antes de liberar a área.
 
+**Parede entre clientes** (opcional): com ela ligada, cada conversa do Claude Code só vê o cliente da pasta em que foi aberta. O Morrow pergunta a pasta à própria conversa e usa as pastas que você ligou a cada cliente em **Sessões dos agentes**, com subpastas e worktrees; fora delas, nada muda. Evita misturar clientes por engano, não é uma barreira de segurança.
+
 ### ✍️ Um editor que não atrapalha
 
 Markdown com cor enquanto você escreve, e a leitura formatada ao lado, com a rolagem sincronizada. Caixinhas que se marcam com um clique, blocos de código com cor, tabelas, imagens coladas com Ctrl+V e links `[[entre notas]]` no estilo do Obsidian.

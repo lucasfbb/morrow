@@ -115,10 +115,20 @@ async function syncRegistration() {
   following = connectCode().catch(e => console.error('claude registration', e)).finally(() => { following = null; });
 }
 
-const status = () => ({ code: codeState(), installed: !!claudeExe(), access: access(), history: history() });
+// ---------- the wall between clients ----------
+const wall = () => (ctx.root ? claudeAccess.readWall(ctx.root) : false);
+// how many working folders belong to a client (what the wall goes by)
+const wallFolders = () => (ctx.root ? Object.keys(claudeAccess.readFolders(ctx.root)).length : 0);
+function setWall(on) {
+  if (!ctx.root) throw new Error(t('Nenhuma pasta aberta'));
+  claudeAccess.setWall(ctx.root, !!on, ctx.config); // the server reads it on its next call
+}
+
+const status = () => ({ code: codeState(), installed: !!claudeExe(), access: access(), history: history(), wall: wall(), wallFolders: wallFolders() });
 
 ipcMain.handle('claude:status', () => status());
 ipcMain.handle('claude:setAccess', (e, key, level) => { setAccess(String(key), level); return status(); });
+ipcMain.handle('claude:setWall', (e, on) => { setWall(on === true); return status(); });
 ipcMain.handle('claude:connect', async () => {
   try { await connectCode(); return { ok: true, ...status() }; } catch (err) { return { ok: false, error: String(err.message || err) }; }
 });
