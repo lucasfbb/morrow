@@ -6,6 +6,14 @@ dialog shows the part in the app's language, and apps up to 0.14 show everything
 Portuguese heading on. The notes of each GitHub release come from here. Entries up to 0.14.1 are
 only in Portuguese.
 
+## 0.31.0 · December 10, 2026
+
+### New
+- **What's new, as things to try.** A card at the foot of the sidebar lists the new things Morrow does and how many you have tried, on the Assistant's ring. Click it and a window grows out of the card to the middle of the screen, on a spring, the way a Mac does. Each item (the wall between clients, artifacts, meetings, the Office, the Skill factory, Agent sessions) is a task box: "Try it" ticks it off and takes you there. The pictures are drawn with your own areas, names and colours, and say where each thing lives. Minimize, Esc or a click outside send the window back into the card; once you have tried all six, or closed the card on its ×, it goes away until the next news. About › What's new opens it any time.
+
+### Novidades
+- **Novidades como coisas para experimentar.** Um cartão no canto da barra lateral lista o que o Morrow passou a fazer e quantas você já experimentou, no anel do Assistente. Clicando, uma janela cresce do cartão até o meio da tela, com mola, como no Mac. Cada item (parede entre clientes, artefatos, reuniões, Escritório, Fábrica de skills, Sessões dos agentes) é uma caixinha de tarefa: "Experimentar" marca e leva até lá. Os desenhos usam as suas áreas, com nomes e cores, e dizem onde cada coisa fica. Minimizar, Esc ou um clique fora recolhem a janela para o cartão; depois de experimentar as seis, ou de fechar o cartão no ×, ele some até as próximas novidades. Sobre › Novidades abre a janela quando você quiser.
+
 ## 0.30.0 · December 9, 2026
 
 ### New

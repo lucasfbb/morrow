@@ -3,7 +3,8 @@ import { $ } from '../lib/dom.js';
 
 // ---------------------------------------------------------------- paleta (abrir nota / buscar)
 export let closeOverlay = null;
-export function overlay(el, onClose) {
+// dismiss: what Esc and a click outside do instead of closing at once (a dialog that animates out)
+export function overlay(el, onClose, { dismiss } = {}) {
   const ov = $('#overlay');
   if (closeOverlay) closeOverlay();
   ov.innerHTML = '';
@@ -21,9 +22,10 @@ export function overlay(el, onClose) {
     if (onClose) onClose();
     if (prevFocus && prevFocus.focus && document.body.contains(prevFocus)) prevFocus.focus();
   };
-  ov.onmousedown = e => { if (e.target === ov) close(); };
+  const leave = dismiss || close;
+  ov.onmousedown = e => { if (e.target === ov) leave(); };
   // Esc fecha qualquer diálogo (os que tratam o Esc por conta própria chamam preventDefault antes)
-  ov.onkeydown = e => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); close(); } };
+  ov.onkeydown = e => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); leave(); } };
   closeOverlay = close;
   return close;
 }

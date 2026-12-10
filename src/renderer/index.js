@@ -46,6 +46,7 @@ import './shell/toolbar.js';
 import { applyConnsNav } from './shell/conns-nav.js';
 import './shell/tour.js';
 import './dialogs/update.js';
+import { renderNewsCard } from './shell/news.js';
 import { getLang } from '../core/i18n/index.js';
 import { saveAreas, setArea } from './areas/areas.js';
 import { aiDialog } from './assistant/dialog.js';
@@ -84,6 +85,7 @@ async function init() {
   if (S.config.sidebarWidth) document.documentElement.style.setProperty('--side-w', S.config.sidebarWidth + 'px');
   if (S.config.sidebarHidden) document.body.classList.add('no-sidebar');
   applyConnsNav();
+  renderNewsCard();
   setMode(S.config.mode || 'edit', false);
   tourSetup(data);
   applyPayload(data);

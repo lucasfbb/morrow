@@ -75,11 +75,13 @@ Third-party palettes follow each project's official colors; their contrast is wh
 | `--dur-2` | 140 ms | Press (`scale(.94–.985)`), selection, tree chevron |
 | `--dur-3` | 220 ms | Dialog (`pop-in`), toast, welcome (`rise-in`), task check (`check-pop`) |
 | `--dur-4` | 420 ms | Plan usage ring |
+| `--dur-spring` / `--dur-spring-out` | 560 / 380 ms | A window that grows from a card into the middle of the screen and back ("What's new"), on the springs of `src/core/spring.js` |
 
 Curve: `--ease-out` (`cubic-bezier(.2, .8, .2, 1)`).
 
 Rules:
 
-- Only `opacity` and `transform` in animations; never animate `width`/`height`/`top`.
+- Only `opacity` and `transform` in animations; never animate `width`/`height`/`top`. (The growing window also adjusts `border-radius`, so its corners don't stretch.)
+- The spring is for something the person opens on purpose and rarely; everyday dialogs keep `pop-in`.
 - Nothing loops, except loading indicators while loading.
 - With `prefers-reduced-motion: reduce`, the duration tokens go to 0 and a global rule zeroes any remaining animations and transitions (loading indicators stay still).

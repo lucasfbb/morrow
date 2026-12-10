@@ -166,12 +166,16 @@
   --editor-size: 16px;
   --content-w: 760px;
   --tour-w: 360px;    /* balão do tour de primeiro acesso */
+  --news-w: 920px;    /* janela de novidades */
+  --news-art-h: 156px;
 
   /* movimento */
   --dur-1: 90ms;    /* hover, cor */
   --dur-2: 140ms;   /* seleção, pressionar, abrir menu */
   --dur-3: 220ms;   /* diálogos, painéis */
   --dur-4: 420ms;   /* progresso, anéis */
+  --dur-spring: 560ms;     /* janela que cresce de um cartão até o meio */
+  --dur-spring-out: 380ms; /* e que volta para ele */
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-in-out: cubic-bezier(.4, 0, .2, 1);
 
@@ -184,7 +188,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; --dur-4: 0ms; }
+  :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; --dur-4: 0ms; --dur-spring: 0ms; --dur-spring-out: 0ms; }
 }
 
 /* ---------- 3. semânticos (Morrow claro | Morrow escuro) ---------- */
