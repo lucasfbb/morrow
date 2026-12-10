@@ -49,5 +49,5 @@ Before touching anything visual, read [`DESIGN.md`](DESIGN.md). The minimum:
 - `npm test` runs `test/core` and `test/mcp`; `npm run check` checks translations and that every name is imported or declared. CI runs build, test and check (job `build`, required on `main`).
 - `npm run dist` builds the installer in `release/`.
 - `npm run icon` generates the brand assets; `npm run fonts` copies the fonts.
-- "What's new": when a release has something worth announcing, update the cards and `NEWS_ID` in `src/renderer/shell/news.js`.
+- "What's new" is built from `CHANGELOG.md`: every item under `### New` ends with `<!-- news: place -->` (the places are in `src/core/news.js`) or `<!-- news: skip -->`; a test fails without it. A new place also needs its entry in `PLACES` and, ideally, a picture in `src/renderer/shell/news.js`.
 - Releases: every version needs a `CHANGELOG.md` section before the tag, in both languages: `### New` / `### Fixes` in English first, then the same in Portuguese as `### Novidades` / `### Correções` (Portuguese last: the update dialog shows the part in the app's language, and apps up to 0.14 show everything from the first Portuguese heading). `scripts/release-notes.mjs` fails without the section or, from 0.15.2 on, without either part.

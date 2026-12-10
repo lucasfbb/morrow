@@ -12,6 +12,7 @@ const renderer = await esbuild.context({
   bundle: true,
   outfile: 'dist/renderer.js',
   format: 'iife',
+  loader: { '.md': 'text' }, // "What's new" reads the changelog
   platform: 'browser',
   target: 'chrome120',
   minify: !watch,

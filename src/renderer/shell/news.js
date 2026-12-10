@@ -2,10 +2,14 @@
 // sidebar shows how many are left; it grows into a window in the middle of the screen and shrinks back
 // into the card. Each item, once tried, is ticked off and the ring fills. The pictures are drawn with
 // the person's own areas (names and colours), so they show their clients, not a stock screenshot.
-// When a release has something worth announcing, change ITEMS and NEWS_ID: the card shows again.
-import { locale, t, tn } from '../../core/i18n/index.js';
+// The items come from CHANGELOG.md (core/news.js), so a release announces itself: a new item brings
+// the card back. Where each one lives, and its picture, are chosen by the tag in the changelog.
+import changelog from '../../../CHANGELOG.md';
+import news from '../../core/news.js';
+import { getLang, locale, t, tn } from '../../core/i18n/index.js';
 import motion from '../../core/spring.js';
 import { claudeDialog } from '../connections/claude.js';
+import { issuesDialog } from '../connections/issues.js';
 import { meetingsDialog } from '../connections/meetings.js';
 import { sessionsDialog } from '../connections/sessions.js';
 import { overlay } from '../dialogs/overlay.js';
@@ -16,35 +20,36 @@ import { openArtifactsHome } from '../views/artifacts.js';
 import { setView } from '../views/view.js';
 
 const { morphFrames } = motion;
-const NEWS_ID = '2026-12';
 const CHANGELOG = 'https://github.com/lucasfbb/morrow/blob/main/CHANGELOG.md';
 const CLOSE = svg('<path d="M6 6l12 12M18 6 6 18"/>', 12);
 const MINUS = svg('<path d="M5 12h14"/>', 16);
 const ARROW = svg('<path d="M5 12h14M13 6l6 6-6 6"/>', 14);
 const LOCK = svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', 12);
 
-const ITEMS = () => [
-  { key: 'wall', where: t('Conexões › Claude'), title: t('Parede entre clientes'), text: t('Cada conversa do Claude só vê o cliente da pasta em que foi aberta.'), go: () => claudeDialog() },
-  { key: 'artifacts', where: t('Artefatos'), title: t('Artefatos'), text: t('Páginas e diagramas do Claude, guardados por cliente.'), go: () => openArtifactsHome() },
-  { key: 'meetings', where: t('Conexões › Reuniões'), title: t('Reuniões'), text: t('Só os seus próximos passos viram tarefa.'), go: () => meetingsDialog() },
-  { key: 'office', where: t('Escritório'), title: t('Escritório'), text: t('Os seus agentes trabalhando, cada um na mesa do cliente.'), go: () => setView('office') },
-  { key: 'skills', where: t('Fábrica de skills'), title: t('Fábrica de skills'), text: t('Skills novas para o Claude Code e o Codex, feitas com o seu ChatGPT.'), go: () => setView('skills') },
-  { key: 'sessions', where: t('Sessões dos agentes'), title: t('Sessões dos agentes'), text: t('O que cada conversa está fazendo, e qual espera por você.'), go: () => sessionsDialog() },
-];
+// where "Try it" goes, by the tag of the changelog item
+const PLACES = {
+  issues: { where: () => t('Conexões › Issues e PRs'), go: () => issuesDialog() },
+  today: { where: () => t('Hoje'), go: () => setView('today') },
+  claude: { where: () => t('Conexões › Claude'), go: () => claudeDialog() },
+  meetings: { where: () => t('Conexões › Reuniões'), go: () => meetingsDialog() },
+  artifacts: { where: () => t('Artefatos'), go: () => openArtifactsHome() },
+  office: { where: () => t('Escritório'), go: () => setView('office') },
+  skills: { where: () => t('Fábrica de skills'), go: () => setView('skills') },
+  sessions: { where: () => t('Sessões dos agentes'), go: () => sessionsDialog() },
+};
+const items = () => news.newsFrom(changelog, getLang()).map(n => ({ ...n, key: n.id, place: n.go, ...(PLACES[n.go] || { where: () => n.version, go: null }) }));
 
-// ---------- what was already tried (config.newsTried, per batch of news) ----------
-const tried = () => { const n = S.config.newsTried; return new Set(n && n.id === NEWS_ID ? n.done : []); };
+// ---------- what was already tried (config.newsTried) ----------
+const tried = () => new Set((S.config.newsTried && S.config.newsTried.done) || []);
 function markTried(key) {
   const done = tried();
   done.add(key);
-  S.config.newsTried = { id: NEWS_ID, done: [...done] };
+  S.config.newsTried = { done: [...done].slice(-40) };
   api.setConfig('newsTried', S.config.newsTried);
 }
-const allTried = () => ITEMS().every(i => tried().has(i.key));
-const monthName = () => {
-  const [y, m] = NEWS_ID.split('-').map(Number);
-  return new Date(y, m - 1, 1).toLocaleDateString(locale(), { month: 'long' });
-};
+const allTried = list => list.every(i => tried().has(i.key));
+// the month of the newest release announced
+const monthName = list => new Date(list[0].date).toLocaleDateString(locale(), { month: 'long' });
 
 // the same ring as the Assistant's, counting tried items
 function ring(done, total, size) {
@@ -66,7 +71,10 @@ const bar = w => `<i class="ns-l" style="width:${w}%"></i>`;
 const st = (cls, text) => `<span class="ns-st ${cls}">${esc(text)}</span>`;
 
 const PICTURES = {
-  wall: cs => `<div class="ns-path"><code>~/${esc(slug(cs[0].name))}/api</code>${ARROW}</div>
+  issues: cs => `<div class="ns-toast" style="--c:${cs[0].c}"><b><i class="ns-dot"></i>${esc(cs[0].name)} · ABC-12: Ready for Test</b>
+      <span>${t('Estorno parcial no checkout')}</span><em>${t('Antes: {status}', { status: 'Code Review' })}</em></div>`,
+  today: cs => `<div class="ns-board">${[t('Fazendo'), t('Revisão'), t('Teste')].map((name, i) => `<div><span class="ns-sec">${name}</span>${cs.slice(0, [1, 2, 1][i]).map(a => `<span class="ns-card" style="--c:${a.c}">${bar(85)}${bar(55)}</span>`).join('')}</div>`).join('')}</div>`,
+  claude: cs => `<div class="ns-path"><code>~/${esc(slug(cs[0].name))}/api</code>${ARROW}</div>
     <div class="ns-wall">${cs.map((a, i) => `<div class="ns-lane${i ? ' off' : ''}" style="--c:${a.c}">
       <b><i class="ns-dot"></i><span>${esc(a.name)}</span>${i ? LOCK : ''}</b>${bar(84)}${bar(62)}${bar(74)}</div>`).join('')}</div>
     <p class="ns-cap">${t('Aberta na pasta de {area}, a conversa só vê {area}.', { area: esc(cs[0].name) })}</p>`,
@@ -91,20 +99,21 @@ const PICTURES = {
 // ---------- the card in the sidebar ----------
 export function renderNewsCard() {
   const el = $('#news-card');
-  el.hidden = S.config.newsSeen === NEWS_ID || allTried();
+  const list = items();
+  el.hidden = !list.length || S.config.newsSeen === list[0].key || allTried(list);
   if (el.hidden) return;
-  const list = ITEMS(), done = tried();
+  const done = tried();
   const left = list.filter(i => !done.has(i.key));
   el.innerHTML = `<button class="news-open" aria-haspopup="dialog">
-      <span class="news-card-top">${ring(done.size, list.length, 30)}<span><span class="news-kicker">${t('Novidades de {month}', { month: monthName() })}</span>
+      <span class="news-card-top">${ring(list.length - left.length, list.length, 30)}<span><span class="news-kicker">${t('Novidades de {month}', { month: monthName(list) })}</span>
       <b>${tn(left.length, '{n} coisa nova para experimentar', '{n} coisas novas para experimentar')}</b></span></span>
       <span class="news-next">${left.slice(0, 2).map(i => `<span><i class="ns-box"></i>${esc(i.title)}</span>`).join('')}</span>
     </button>
     <button class="news-x" title="${t('Dispensar')}" aria-label="${t('Dispensar')}">${CLOSE}</button>`;
   el.querySelector('.news-open').onclick = () => newsDialog();
   el.querySelector('.news-x').onclick = () => {
-    S.config.newsSeen = NEWS_ID;
-    api.setConfig('newsSeen', NEWS_ID);
+    S.config.newsSeen = list[0].key;
+    api.setConfig('newsSeen', list[0].key);
     el.hidden = true;
   };
 }
@@ -132,10 +141,11 @@ function travel(box, card, open) {
 
 let isOpen = false;
 export function newsDialog() {
-  if (isOpen) return;
+  const list = items();
+  if (isOpen || !list.length) return;
   isOpen = true;
   const card = $('#news-card');
-  const list = ITEMS();
+  const counted = () => list.filter(i => tried().has(i.key)).length;
   const cs = clients();
   const done = tried();
   const first = list.find(i => !done.has(i.key)) || list[0];
@@ -145,9 +155,9 @@ export function newsDialog() {
   box.setAttribute('aria-labelledby', 'news-title');
   box.tabIndex = -1; // takes the focus (so Esc works) without drawing a ring on a button
   box.innerHTML = `<section class="news-side">
-      <span class="news-kicker">${t('Novidades de {month}', { month: monthName() })}</span>
+      <span class="news-kicker">${t('Novidades de {month}', { month: monthName(list) })}</span>
       <h2 id="news-title">${t('O que o Morrow faz agora')}</h2>
-      <p class="news-lead">${t('Seis coisas para experimentar. Marque cada uma indo até ela.')}</p>
+      <p class="news-lead">${t('O que chegou nas últimas versões. Marque cada uma indo até ela.')}</p>
       <div class="news-stage" aria-hidden="true"></div>
       <div class="news-progress"></div>
     </section>
@@ -155,7 +165,7 @@ export function newsDialog() {
       <header><button class="icon-btn news-min" title="${t('Minimizar')}" aria-label="${t('Minimizar')}">${MINUS}</button></header>
       <ul>${list.map((it, i) => `<li><button class="news-item" data-key="${it.key}" style="--i:${i}">
         <i class="ns-box"></i><span class="news-txt"><b>${esc(it.title)}</b><span>${esc(it.text)}</span></span>
-        <span class="news-go">${t('Experimentar')}${ARROW}</span></button></li>`).join('')}</ul>
+        <span class="news-go">${it.go ? t('Experimentar') : t('Marcar como vista')}${ARROW}</span></button></li>`).join('')}</ul>
       <footer><a data-link="${CHANGELOG}">${t('Todas as mudanças')}</a></footer>
     </section>`;
 
@@ -166,12 +176,14 @@ export function newsDialog() {
     shown = key;
     box.querySelectorAll('.news-item').forEach(b => b.classList.toggle('on', b.dataset.key === key));
     const it = list.find(i => i.key === key);
-    stage.innerHTML = `<div class="ns ns-${key}"><span class="ns-where">${t('Onde fica')} <b>${esc(it.where)}</b></span><div class="ns-body">${PICTURES[key](cs)}</div></div>`;
+    const picture = PICTURES[it.place] ? PICTURES[it.place](cs) : '';
+    stage.innerHTML = `<div class="ns"><span class="ns-where">${it.place ? t('Onde fica') : t('Versão')} <b>${esc(it.where())}</b></span><div class="ns-body">${picture}<p class="ns-about">${esc(it.text)}</p></div></div>`;
   };
   const paint = () => {
     const now = tried();
     box.querySelectorAll('.news-item').forEach(b => b.classList.toggle('done', now.has(b.dataset.key)));
-    box.querySelector('.news-progress').innerHTML = `${ring(now.size, list.length, 34)}<span>${now.size === list.length ? t('Tudo experimentado. Até as próximas novidades.') : tn(list.length - now.size, 'Falta {n}.', 'Faltam {n}.')}</span>`;
+    const n = counted();
+    box.querySelector('.news-progress').innerHTML = `${ring(n, list.length, 34)}<span>${n === list.length ? t('Tudo experimentado. Até as próximas novidades.') : tn(list.length - n, 'Falta {n}.', 'Faltam {n}.')}</span>`;
   };
   show(first.key);
   paint();
@@ -189,7 +201,7 @@ export function newsDialog() {
     leaving = true;
     const ov = $('#overlay');
     box.getAnimations().forEach(a => a.cancel());
-    if (!allTried()) renderNewsCard(); // the card it lands on already shows the new count
+    if (!allTried(list)) renderNewsCard(); // the card it lands on already shows the new count
     const fade = ov.animate([{ backgroundColor: getComputedStyle(ov).backgroundColor }, { backgroundColor: 'transparent' }], { duration: ms('--dur-spring-out'), fill: 'forwards' });
     await travel(box, card, false);
     if (box.isConnected) close(); // unless another dialog has already taken its place
@@ -209,9 +221,9 @@ export function newsDialog() {
     if (!tried().has(it.key)) {
       markTried(it.key);
       paint();
-      await sleep(ms('--dur-4')); // let the tick and the ring be seen before leaving
+      if (it.go) await sleep(ms('--dur-4')); // let the tick and the ring be seen before leaving
     }
-    minimize(it.go);
+    if (it.go) minimize(it.go);
   });
   travel(box, card, true);
   box.focus({ preventScroll: true });
