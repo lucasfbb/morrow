@@ -9,10 +9,10 @@ only in Portuguese.
 ## 0.31.0 · December 10, 2026
 
 ### New
-- **What's new, inside the app.** A card at the foot of the sidebar opens a window that grows out of it to the middle of the screen, the way a Mac does, with the main things Morrow does: the wall between clients, artifacts, meetings, the Office, the Skill factory and Agent sessions, each with a button that takes you there. Minimize, Esc or a click outside send it back into the card. Close the card on its × and it stays gone until the next news; About › What's new opens the window any time.
+- **What's new, as things to try.** A card at the foot of the sidebar lists the new things Morrow does and how many you have tried, on the Assistant's ring. Click it and a window grows out of the card to the middle of the screen, on a spring, the way a Mac does. Each item (the wall between clients, artifacts, meetings, the Office, the Skill factory, Agent sessions) is a task box: "Try it" ticks it off and takes you there. The pictures are drawn with your own areas, names and colours, and say where each thing lives. Minimize, Esc or a click outside send the window back into the card; once you have tried all six, or closed the card on its ×, it goes away until the next news. About › What's new opens it any time.
 
 ### Novidades
-- **Novidades dentro do app.** Um cartão no canto da barra lateral abre uma janela que cresce dele até o meio da tela, como no Mac, com o principal que o Morrow faz: parede entre clientes, artefatos, reuniões, Escritório, Fábrica de skills e Sessões dos agentes, cada um com um botão que leva até lá. Minimizar, Esc ou um clique fora a recolhem de volta para o cartão. Feche o cartão no × e ele só volta quando houver novidade; Sobre › Novidades abre a janela quando você quiser.
+- **Novidades como coisas para experimentar.** Um cartão no canto da barra lateral lista o que o Morrow passou a fazer e quantas você já experimentou, no anel do Assistente. Clicando, uma janela cresce do cartão até o meio da tela, com mola, como no Mac. Cada item (parede entre clientes, artefatos, reuniões, Escritório, Fábrica de skills, Sessões dos agentes) é uma caixinha de tarefa: "Experimentar" marca e leva até lá. Os desenhos usam as suas áreas, com nomes e cores, e dizem onde cada coisa fica. Minimizar, Esc ou um clique fora recolhem a janela para o cartão; depois de experimentar as seis, ou de fechar o cartão no ×, ele some até as próximas novidades. Sobre › Novidades abre a janela quando você quiser.
 
 ## 0.30.0 · December 9, 2026
 
