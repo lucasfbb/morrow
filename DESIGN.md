@@ -123,7 +123,7 @@ Patterns in [`docs/design-system/components.md`](docs/design-system/components.m
 
 ## 10. Motion
 
-Short and functional: `--dur-1` 90 ms (color, hover), `--dur-2` 140 ms (press, selection), `--dur-3` 220 ms (dialog, toast), `--dur-4` 420 ms (progress rings), `--ease-out` curve. With `prefers-reduced-motion`, durations go to zero. See [`docs/design-system/accessibility-and-motion.md`](docs/design-system/accessibility-and-motion.md).
+Short and functional: `--dur-1` 90 ms (color, hover), `--dur-2` 140 ms (press, selection), `--dur-3` 220 ms (dialog, toast), `--dur-4` 420 ms (progress rings), `--ease-out` curve. One exception, for a window opened on purpose and rarely: "What's new" grows out of its card on a spring (`--dur-spring`). With `prefers-reduced-motion`, durations go to zero. See [`docs/design-system/accessibility-and-motion.md`](docs/design-system/accessibility-and-motion.md).
 
 ## 11. Anti-patterns
 

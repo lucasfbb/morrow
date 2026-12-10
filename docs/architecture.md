@@ -119,7 +119,7 @@ built) and then starts the app.
 | `connections/` | Meetings (Granola), Issues and PRs, Production alerts, Claude (MCP), Claude Code and Codex sessions |
 | `assistant/` | The ChatGPT Assistant: state and usage, context sent to the AI, daily, ask, settings |
 | `theme/` | Themes (`themes.js`) and the Theme and language dialog |
-| `shell/` | Layout, keyboard shortcuts, toolbar buttons, commands from the main process |
+| `shell/` | Layout, keyboard shortcuts, toolbar buttons, commands from the main process, the first-run tour and "What's new" (`news.js`: sidebar card and the window it grows into; the motion is `src/core/spring.js`) |
 | `styles/` | `tokens.css` (Design System) and `app.css` (components) |
 
 Rules for modules in the window:
