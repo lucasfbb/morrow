@@ -23,8 +23,9 @@ const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLow
 
 // While a meeting is still being recorded, or its summary is still being made, Granola puts a
 // notice where the summary goes ("No summary yet. This meeting is still being recorded…").
-// That is not a summary: importing it left the note stuck with the notice for good.
-const PENDING = /^(no summary yet|this meeting is still being (recorded|processed)|(the )?summary is (still )?being (processed|generated))\b/i;
+// A meeting that just ended can also answer "No summary. This note is empty…" before its title,
+// summary and folder exist. Neither is a summary: importing them made a "New note" with the notice.
+const PENDING = /^(no summary yet|no summary\. this note is empty|this meeting is still being (recorded|processed)|(the )?summary is (still )?being (processed|generated))\b/i;
 const isPendingNote = text => /\bNo summary yet\. This meeting is still being recorded\b/.test(String(text || ''));
 
 // <pagination has_more="true" next_cursor="..."/> e <meeting ...>...</meeting>
