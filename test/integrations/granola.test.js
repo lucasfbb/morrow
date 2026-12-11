@@ -156,6 +156,20 @@ test('a note an older Morrow left stuck with "No summary yet" is repaired and ro
   assert.doesNotMatch(note, /No summary yet/);
 });
 
+test('a meeting Granola still calls empty waits for its summary', async () => {
+  const EMPTY = 'No summary. This note is empty: it has no notes and no AI summary has been generated for it.';
+  put('not_empty', { updated: '2026-12-07T11:00:00-03:00', summary: EMPTY });
+  let r = await granola.sync();
+  assert.equal(r.added, 0);
+  assert.equal(state().imported.not_empty, undefined);
+
+  put('not_empty', { title: 'Refinamento', updated: '2026-12-07T11:30:00-03:00', folder: 'fol_bolt', summary: '### Pontos\n\n- estimativa' });
+  r = await granola.sync();
+  assert.equal(r.added, 1);
+  assert.match(read('Bolt Energy/Reuniões/2026-12-07 Refinamento.md'), /estimativa/);
+  meetings.delete('not_empty'); // out of the list for the tests that follow
+});
+
 test('a note you deleted does not come back', async () => {
   const rel = state().imported.not_stuck.file;
   fs.unlinkSync(path.join(root, rel));

@@ -6,6 +6,14 @@ dialog shows the part in the app's language, and apps up to 0.14 show everything
 Portuguese heading on. The notes of each GitHub release come from here. Entries up to 0.14.1 are
 only in Portuguese.
 
+## 0.34.1 · December 11, 2026
+
+### Fixes
+- **Meetings that had just ended no longer come in empty.** Granola can answer that a note is empty before it writes the title and the summary; Morrow imported that notice as "New note". It now waits and brings the meeting once it is ready.
+
+### Correções
+- **Reunião recém-terminada não entra mais vazia.** O Granola pode responder que a nota está vazia antes de gerar o título e o resumo, e o Morrow importava esse aviso como "New note". Agora ele espera e traz a reunião quando ela fica pronta.
+
 ## 0.34.0 · December 10, 2026
 
 ### New
