@@ -25,16 +25,16 @@ test('the folders: Claude Code under ~/.claude, Codex under ~/.agents; available
 
 test('install, list, read and remove a skill', async () => {
   const { dirs } = sandbox();
-  const r = await installSkill(dirs, 'claude', skill('daily-da-bolt'));
+  const r = await installSkill(dirs, 'claude', skill('daily-da-nimbus'));
   assert.equal(r.ok, true);
-  assert.equal(fs.readFileSync(r.file, 'utf8'), skill('daily-da-bolt'));
+  assert.equal(fs.readFileSync(r.file, 'utf8'), skill('daily-da-nimbus'));
   await installSkill(dirs, 'codex', skill('outra'));
   const list = listSkills(dirs);
-  assert.deepEqual(list.map(s => `${s.agent}/${s.folder}`), ['claude/daily-da-bolt', 'codex/outra']);
+  assert.deepEqual(list.map(s => `${s.agent}/${s.folder}`), ['claude/daily-da-nimbus', 'codex/outra']);
   assert.ok(list[0].tokens > 0);
   assert.match(readSkill(dirs, 'codex', 'outra'), /name: outra/);
   const bin = [];
-  await removeSkill(dirs, 'claude', 'daily-da-bolt', toTrash(bin));
+  await removeSkill(dirs, 'claude', 'daily-da-nimbus', toTrash(bin));
   assert.equal(bin.length, 1);
   assert.deepEqual(listSkills(dirs).map(s => s.folder), ['outra']);
 });

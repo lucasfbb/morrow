@@ -45,7 +45,7 @@ export function renderSkills() {
       <div class="sk-main">
         <section class="sk-col sk-ask">
           <label class="sk-l" for="sk-problem">${t('O que a skill deve fazer')}</label>
-          <textarea id="sk-problem" rows="5" placeholder="${t('Ex.: montar a minha daily da Bolt a partir dos PRs, das issues e das notas de ontem, no formato Ontem / Hoje / Bloqueios.')}"></textarea>
+          <textarea id="sk-problem" rows="5" placeholder="${t('Ex.: montar a minha daily de um cliente a partir dos PRs, das issues e das notas de ontem, no formato Ontem / Hoje / Bloqueios.')}"></textarea>
           <label class="sk-l" for="sk-area">${t('Contexto da área')}</label>
           <div class="sk-row"><select id="sk-area"></select><label class="sk-check"><input type="checkbox" id="sk-facts"> ${t('Mandar as pendências da área (tarefas, issues, PRs, lembretes)')}</label></div>
           <label class="sk-l" for="sk-filter">${t('Notas para mandar junto')}</label>

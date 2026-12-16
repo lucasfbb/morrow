@@ -286,13 +286,13 @@ function prRank(it) {
 }
 const sortPulls = items => items.slice().sort((a, b) => prRank(a) - prRank(b) || String(b.updated || '').localeCompare(String(a.updated || '')));
 
-// chave de issue (TSF-4674, L-1334) citada no branch ou no título do PR
+// chave de issue (PAY-123, WEB-42) citada no branch ou no título do PR
 function issueKeyOf(pr, keys) {
   const hay = `${pr.branch} ${pr.title}`.toUpperCase();
   return keys.find(k => new RegExp(`(^|[^A-Z0-9])${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^0-9])`).test(hay)) || null;
 }
 
-// donos (organizações/contas) que parecem ser da área, pelo nome: "Bolt" -> "boltenergy"
+// donos (organizações/contas) que parecem ser da área, pelo nome: "Nimbus" -> "nimbuslog"
 function suggestOwners(owners, areaName) {
   const words = norm(areaName).split(/[^a-z0-9]+/).filter(w => w.length >= 3);
   if (!words.length) return [];

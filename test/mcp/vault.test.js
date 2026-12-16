@@ -226,8 +226,8 @@ test('save_artifact keeps a page in the area Artefatos folder, and list_artifact
 
 test('save_artifact groups artifacts by task in a folder inside Artefatos', async () => {
   const s = setup();
-  const r = await s.open().saveArtifact({ area: 'Acme', title: 'Roteiro QA', content: '<p>x</p>', folder: 'TSF-4674' });
-  assert.equal(r.path, 'Acme/Artefatos/TSF-4674/Roteiro QA.html');
+  const r = await s.open().saveArtifact({ area: 'Acme', title: 'Roteiro QA', content: '<p>x</p>', folder: 'PAY-123' });
+  assert.equal(r.path, 'Acme/Artefatos/PAY-123/Roteiro QA.html');
   // a folder is one plain name: separators are cleaned, names starting with a dot refused
   assert.equal((await s.open().saveArtifact({ area: 'Acme', title: 'y', content: '<p>y</p>', folder: 'KAN/914' })).path, 'Acme/Artefatos/KAN-914/y.html');
   for (const bad of ['..', '../Beta', '.morrow']) await assert.rejects(s.open().saveArtifact({ area: 'Acme', title: 'z', content: '<p>z</p>', folder: bad }), /folder|Nome/, bad);

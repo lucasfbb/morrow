@@ -79,4 +79,4 @@ Quem mantém o projeto revisa todo PR. Pode haver pedidos de mudança; responda 
 
 ## Licença
 
-Ao contribuir, você concorda que o seu código entra sob a [licença MIT](LICENSE) do projeto. Seja gentil: vale o [Código de Conduta](CODE_OF_CONDUCT.md).
+Ao contribuir, você concorda que o seu código entra sob a [licença MIT](LICENSE) do projeto. O nome e o logo seguem a [política de marca](TRADEMARK.md). Seja gentil: vale o [Código de Conduta](CODE_OF_CONDUCT.md).

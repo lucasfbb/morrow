@@ -1,5 +1,6 @@
 import * as esbuild from 'esbuild';
 import path from 'node:path';
+import { writeNotices } from './third-party.mjs';
 
 // always run from the repository root (npm run build, or node scripts/build.mjs from anywhere)
 process.chdir(path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..'));
@@ -18,7 +19,8 @@ const renderer = await esbuild.context({
   minify: !watch,
   sourcemap: watch ? 'inline' : false,
   logLevel: 'info',
-  legalComments: 'none',
+  legalComments: 'none', // the licenses go in THIRD-PARTY-NOTICES.txt (below)
+  metafile: true,
 });
 
 // integrações (Granola, Jira, Linear) do processo principal, com o SDK do MCP embutido
@@ -33,6 +35,7 @@ const granola = await esbuild.context({
   minify: !watch,
   logLevel: 'info',
   legalComments: 'none',
+  metafile: true,
 });
 
 // servidor MCP (o Claude lê e preenche as notas), aberto pelo próprio executável do Morrow em modo Node
@@ -46,6 +49,7 @@ const mcp = await esbuild.context({
   minify: !watch,
   logLevel: 'info',
   legalComments: 'none',
+  metafile: true,
 });
 
 // o mesmo servidor MCP por HTTP, servido pelo app aberto (um só para todas as sessões do Claude Code)
@@ -59,6 +63,7 @@ const mcpHttp = await esbuild.context({
   minify: !watch,
   logLevel: 'info',
   legalComments: 'none',
+  metafile: true,
 });
 
 if (watch) {
@@ -67,5 +72,8 @@ if (watch) {
   await mcp.watch();
   await mcpHttp.watch();
 } else {
-  for (const ctx of [renderer, granola, mcp, mcpHttp]) { await ctx.rebuild(); await ctx.dispose(); }
+  const metafiles = [];
+  for (const ctx of [renderer, granola, mcp, mcpHttp]) { metafiles.push((await ctx.rebuild()).metafile); await ctx.dispose(); }
+  const packages = writeNotices(process.cwd(), metafiles, 'dist/THIRD-PARTY-NOTICES.txt');
+  console.log(`third-party notices: ${packages.length} packages`);
 }

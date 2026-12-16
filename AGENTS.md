@@ -42,11 +42,12 @@ Before touching anything visual, read [`DESIGN.md`](DESIGN.md). The minimum:
 - The Markdown reminder syntax `(@YYYY-MM-DD HH:mm)` and the 🔁 recurrence words: they must stay parseable in both languages.
 - Sign-in flows (OAuth, MCP, GitHub device-code login, ChatGPT) and where secrets are kept (`safeStorage`).
 - Telemetry: Morrow has none and must not have any.
+- Examples, tests and comments never use real client, company or person names: use the fictional ones (Acme, Atlas Pagamentos, Nimbus Logística, Vértice Saúde; keys like `PAY-123`).
 
 ## Commands
 
 - `npm run build` compiles `src/` into `dist/`; `npm start` compiles and opens the app.
-- `npm test` runs `test/core` and `test/mcp`; `npm run check` checks translations and that every name is imported or declared. CI runs build, test and check (job `build`, required on `main`).
+- `npm test` runs everything in `test/`; `npm run check` checks translations and that every name is imported or declared. CI runs build, test and check (job `build`, required on `main`).
 - `npm run dist` builds the installer in `release/`.
 - `npm run icon` generates the brand assets; `npm run fonts` copies the fonts.
 - "What's new" is built from `CHANGELOG.md`: every item under `### New` ends with `<!-- news: place -->` (the places are in `src/core/news.js`) or `<!-- news: skip -->`; a test fails without it. A new place also needs its entry in `PLACES` and, ideally, a picture in `src/renderer/shell/news.js`.

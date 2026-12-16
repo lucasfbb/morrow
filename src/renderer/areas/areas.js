@@ -94,7 +94,7 @@ export async function setArea(a, { open = true } = {}) {
   if (S.view === 'today') renderToday();
   if (S.view === 'office') renderOffice();
   if (S.view === 'artifacts') renderArtifacts();
-  // the crumb names the area (LIA TAX / Hoje): views other than notes keep it in step
+  // the crumb names the area (Acme / Hoje): views other than notes keep it in step
   updateTitle();
 }
 

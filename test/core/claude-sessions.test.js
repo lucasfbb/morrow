@@ -202,17 +202,17 @@ test('listSessionFiles finds the top-level sessions only, changed since a date',
 
 // ---------------------------------------------------------------- areas and notes
 test('routeSession picks the longest folder that contains the working folder', () => {
-  const folders = { 'C:\\work\\acme': 'Acme', 'c:/work/acme/legacy': 'Acme Legacy', 'C:\\work\\lia': 'L.IA' };
+  const folders = { 'C:\\work\\acme': 'Acme', 'c:/work/acme/legacy': 'Acme Legacy', 'C:\\work\\orbit': 'Orbit' };
   assert.equal(cs.routeSession('C:\\Work\\Acme\\api', folders), 'Acme');
   assert.equal(cs.routeSession('C:\\work\\acme\\legacy\\app', folders), 'Acme Legacy');
-  assert.equal(cs.routeSession('C:\\work\\lia\\rag\\.claude\\worktrees\\x', folders), 'L.IA');
+  assert.equal(cs.routeSession('C:\\work\\orbit\\rag\\.claude\\worktrees\\x', folders), 'Orbit');
   assert.equal(cs.routeSession('C:\\work\\acmecorp', folders), null);
   assert.equal(cs.routeSession('', folders), null);
 });
 
 test('folderChoices offers the project folder (worktrees count as the repo) and its parents', () => {
-  assert.deepEqual(cs.folderChoices('C:\\Users\\me\\work\\lia\\rag\\.claude\\worktrees\\keen-1', 'C:\\Users\\me'),
-    ['C:\\Users\\me\\work\\lia\\rag', 'C:\\Users\\me\\work\\lia', 'C:\\Users\\me\\work']);
+  assert.deepEqual(cs.folderChoices('C:\\Users\\me\\work\\orbit\\rag\\.claude\\worktrees\\keen-1', 'C:\\Users\\me'),
+    ['C:\\Users\\me\\work\\orbit\\rag', 'C:\\Users\\me\\work\\orbit', 'C:\\Users\\me\\work']);
   assert.deepEqual(cs.folderChoices('/home/me/acme/api', '/home/me'), ['/home/me/acme/api', '/home/me/acme']);
 });
 

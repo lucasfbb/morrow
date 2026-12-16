@@ -370,7 +370,7 @@ class Vault {
 
   async saveArtifact({ area, title, content, kind, replace, folder, date }) {
     const g = this.group(area, true);
-    // one folder level inside Artefatos, usually the task key (TSF-123): a plain name, never a path
+    // one folder level inside Artefatos, usually the task key (PAY-123): a plain name, never a path
     const sub = folder == null || folder === '' ? '' : cleanName(String(folder)).slice(0, 60).trim();
     if (folder && (!sub || sub.startsWith('.'))) fail('folder must be a plain name, like a task key');
     // an artifact imported from somewhere else keeps its own date, which the gallery orders by
