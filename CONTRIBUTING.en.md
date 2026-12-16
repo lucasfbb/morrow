@@ -79,4 +79,4 @@ The maintainer reviews every PR. There may be change requests; reply in the PR's
 
 ## License
 
-By contributing, you agree that your code is licensed under the project's [MIT license](LICENSE). Be kind: the [Code of Conduct](CODE_OF_CONDUCT.md) applies.
+By contributing, you agree that your code is licensed under the project's [MIT license](LICENSE). The name and the logo follow the [trademark policy](TRADEMARK.md). Be kind: the [Code of Conduct](CODE_OF_CONDUCT.md) applies.

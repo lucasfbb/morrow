@@ -100,13 +100,13 @@ Cada cliente tem o próprio Jira ou Linear? Clique em **Issues e PRs** na barra 
 
 - As issues atribuídas a você aparecem na tela **Hoje** daquele cliente, com o status de agora. As atrasadas e as que vencem hoje vêm primeiro, em vermelho.
 - Issue com prazo aparece no **Calendário**, e o resumo da manhã avisa o que vence no dia.
-- Um clique cria a nota **Onde parei** da issue (`Cliente/Issues/TSF-123 ….md`), para você anotar o que falta antes de trocar de cliente. No outro clique, ela abre de novo.
+- Um clique cria a nota **Onde parei** da issue (`Cliente/Issues/PAY-123 ….md`), para você anotar o que falta antes de trocar de cliente. No outro clique, ela abre de novo.
 - Se uma conta da Atlassian enxerga mais de um site, o Morrow pergunta qual site é de qual cliente.
 
 E os pull requests do **GitHub**, também por cliente:
 
 - Os seus PRs abertos e os que pedem o seu review aparecem na tela Hoje, com o que importa: *pede o seu review*, *CI falhou*, *pediram mudanças*, *conflito*, *aprovado*.
-- O PR aparece na linha da issue que ele resolve (pela chave no branch ou no título, como `feat/TSF-123-...`).
+- O PR aparece na linha da issue que ele resolve (pela chave no branch ou no título, como `feat/PAY-123-...`).
 - Login por código, como o `gh auth login`: o Morrow mostra um código, você cola no github.com e autoriza. Usa outra conta do GitHub em outra empresa? Conecte de novo com ela.
 - Se uma conta serve a mais de um cliente, marque as organizações de cada área (o Morrow já sugere pelo nome).
 
@@ -471,4 +471,4 @@ Mexendo na interface? Siga o [`DESIGN.md`](DESIGN.md): tokens, componentes, aces
 
 Morrow não tem vínculo com o Obsidian; o nome Obsidian aparece só como comparação.
 
-[MIT](LICENSE). Use, modifique e distribua à vontade.
+[MIT](LICENSE). Use, modifique e distribua à vontade. A licença vale para o código; o nome "Morrow" e o logo seguem a [política de marca](TRADEMARK.md): se publicar o seu fork, troque os dois. As licenças das bibliotecas usadas vão junto com o app, em `THIRD-PARTY-NOTICES.txt`.

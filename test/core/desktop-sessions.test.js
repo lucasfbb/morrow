@@ -29,15 +29,15 @@ test('desktopTree maps Claude Code ids (and earlier ones) to the main session', 
 
 test('resolveArea: own choice, then the top session, then the own folder', () => {
   const parent = new Map([['c', 'b'], ['b', 'a']]);
-  const own = {}, folder = { a: 'LIA', b: 'Pessoal', c: 'Bolt' };
+  const own = {}, folder = { a: 'Orbit', b: 'Pessoal', c: 'Nimbus' };
   const r = id => ds.resolveArea(id, { parent, areaOwn: x => own[x] || null, areaByFolder: x => folder[x] || null });
-  assert.equal(r('c'), 'LIA');
-  own.b = 'VendePay';
-  assert.equal(r('c'), 'VendePay');
-  own.c = 'Bolt';
-  assert.equal(r('c'), 'Bolt');
+  assert.equal(r('c'), 'Orbit');
+  own.b = 'Vertice';
+  assert.equal(r('c'), 'Vertice');
+  own.c = 'Nimbus';
+  assert.equal(r('c'), 'Nimbus');
   delete own.c; delete own.b; delete folder.a;
-  assert.equal(r('c'), 'Bolt'); // the top session has no area: the session's own folder
+  assert.equal(r('c'), 'Nimbus'); // the top session has no area: the session's own folder
   parent.set('a', 'c'); // a loop never hangs
   assert.equal(typeof r('c'), 'string');
 });

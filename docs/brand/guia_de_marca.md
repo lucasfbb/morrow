@@ -10,5 +10,8 @@ Morrow reúne notas Markdown, tarefas e lembretes por cliente para devs PJ. Grá
 ## Uso
 Preserve proporções, mantenha espaço livre ao redor do símbolo e evite efeitos extras. Use a variante para fundo claro, com lettering e primeira faixa em grafite para manter o contraste. As artes não simulam telas do app. O changelog é uma peça genérica, sem anunciar funções ainda não confirmadas.
 
+## Quem pode usar
+O nome e o logo não fazem parte da licença MIT do código. As regras estão em [TRADEMARK.md](../../TRADEMARK.md).
+
 ## Link
 https://github.com/lucasfbb/morrow

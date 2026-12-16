@@ -636,7 +636,7 @@ only in Portuguese.
 ### Novidades
 - **Pull requests do GitHub por cliente**, no item "Issues e PRs", com login por código (como o `gh auth login`): o Morrow mostra e copia o código, você cola no github.com e autoriza.
 - Na tela Hoje, a seção **Pull requests** traz primeiro o que pede ação: "pede o seu review", "CI falhou", "pediram mudanças", "conflito" e "aprovado".
-- **O PR aparece na linha da issue** que ele resolve, pela chave no branch ou no título (por exemplo, `feat/TSF-123-...`).
+- **O PR aparece na linha da issue** que ele resolve, pela chave no branch ou no título (por exemplo, `feat/PAY-123-...`).
 - Uma conexão por área; quem usa uma conta do GitHub para mais de um cliente marca as organizações de cada área (o Morrow já sugere pelo nome).
 - Aviso quando uma organização com SSO ainda não liberou o app.
 

@@ -237,7 +237,7 @@ export function createIssues({ userData, getRoot, getAreas, safeStorage, openExt
     if (r.login) rec.label = r.login;
     rec.ownersSeen = [...new Set([...(rec.ownersSeen || []), ...r.owners, ...orgs.orgs, ...orgs.blocked, ...r.blocked])].sort((a, b) => a.localeCompare(b));
     if (!rec.owners) {
-      // primeira vez: escolhe sozinho as organizações com o nome da área (Bolt -> boltenergy)
+      // primeira vez: escolhe sozinho as organizações com o nome da área (Nimbus -> nimbuslog)
       const area = getAreas().find(a => a.folder === rec.area);
       const guess = area ? gh.suggestOwners(rec.ownersSeen, area.name) : [];
       if (guess.length) rec.owners = guess;
@@ -425,7 +425,7 @@ export function createIssues({ userData, getRoot, getAreas, safeStorage, openExt
     onChanged && onChanged();
   }
 
-  // nota "Onde parei" da issue, na pasta da área (Bolt/Issues/TSF-1234 ....md); abre a que já existe
+  // nota "Onde parei" da issue, na pasta da área (Nimbus/Issues/PAY-123 ....md); abre a que já existe
   function note(id, key) {
     const root = getRoot();
     const rec = loadList().find(x => x.id === id);

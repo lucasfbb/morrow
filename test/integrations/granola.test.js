@@ -14,7 +14,7 @@ const { StreamableHTTPServerTransport } = require('@modelcontextprotocol/sdk/ser
 const { z } = require('zod');
 
 const PENDING = 'No summary yet. This meeting is still being recorded, or its transcript and summary are still being processed or synced. Read it again with get_meetings in a few minutes.';
-const FOLDERS = { fol_bolt: 'Bolt Energy' };
+const FOLDERS = { fol_nimbus: 'Nimbus Log' };
 // what the fake Granola holds; tests change it between syncs
 const meetings = new Map();
 // transcripts: plan 'free' answers like Granola does on the free plan; 'paid' gives them, 900 chars a page
@@ -70,7 +70,7 @@ function server() {
 let httpServer, granola, root;
 // stands in for the AI that says which next steps are someone else's (null: it is off)
 const sorter = { fn: async () => null, asked: [] };
-const areas = [{ folder: 'Bolt Energy', name: 'Bolt Energy' }];
+const areas = [{ folder: 'Nimbus Log', name: 'Nimbus Log' }];
 const files = dir => { try { return fs.readdirSync(path.join(root, dir)).sort(); } catch { return []; } };
 const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
 const state = () => JSON.parse(fs.readFileSync(path.join(root, '.morrow', 'granola.json'), 'utf8'));
@@ -113,23 +113,23 @@ test('a meeting still recording is not imported; once final it comes, then follo
   assert.equal(r.added, 1);
   assert.deepEqual(files('Reuniões a classificar'), ['2026-12-07 Retro do hackathon.md']);
 
-  // put in the Bolt Energy folder in Granola -> moves to the area, the empty inbox goes away
-  put('not_live', { title: 'Retro do hackathon', updated: '2026-12-07T10:40:00-03:00', folder: 'fol_bolt', summary: '### Recap\n\n- deu certo' });
+  // put in the Nimbus Log folder in Granola -> moves to the area, the empty inbox goes away
+  put('not_live', { title: 'Retro do hackathon', updated: '2026-12-07T10:40:00-03:00', folder: 'fol_nimbus', summary: '### Recap\n\n- deu certo' });
   r = await granola.sync();
   assert.equal(r.updated, 1);
-  assert.deepEqual(files('Bolt Energy/Reuniões'), ['2026-12-07 Retro do hackathon.md']);
+  assert.deepEqual(files('Nimbus Log/Reuniões'), ['2026-12-07 Retro do hackathon.md']);
   assert.equal(fs.existsSync(path.join(root, 'Reuniões a classificar')), false);
-  assert.equal(state().imported.not_live.file, 'Bolt Energy/Reuniões/2026-12-07 Retro do hackathon.md');
+  assert.equal(state().imported.not_live.file, 'Nimbus Log/Reuniões/2026-12-07 Retro do hackathon.md');
 
   // a newer summary rewrites the note while nobody touched it...
-  put('not_live', { title: 'Retro do hackathon', updated: '2026-12-07T11:00:00-03:00', folder: 'fol_bolt', summary: '### Recap\n\n- deu certo\n- e mais' });
+  put('not_live', { title: 'Retro do hackathon', updated: '2026-12-07T11:00:00-03:00', folder: 'fol_nimbus', summary: '### Recap\n\n- deu certo\n- e mais' });
   await granola.sync();
-  assert.match(read('Bolt Energy/Reuniões/2026-12-07 Retro do hackathon.md'), /- e mais/);
+  assert.match(read('Nimbus Log/Reuniões/2026-12-07 Retro do hackathon.md'), /- e mais/);
 
   // ...but never over your edits
-  const rel = 'Bolt Energy/Reuniões/2026-12-07 Retro do hackathon.md';
+  const rel = 'Nimbus Log/Reuniões/2026-12-07 Retro do hackathon.md';
   fs.appendFileSync(path.join(root, rel), '\nminha anotação\n');
-  put('not_live', { title: 'Outro título', updated: '2026-12-07T12:00:00-03:00', folder: 'fol_bolt', summary: '### Novo' });
+  put('not_live', { title: 'Outro título', updated: '2026-12-07T12:00:00-03:00', folder: 'fol_nimbus', summary: '### Novo' });
   r = await granola.sync();
   assert.equal(r.updated, 0);
   assert.match(read(rel), /minha anotação/);
@@ -146,13 +146,13 @@ test('a note an older Morrow left stuck with "No summary yet" is repaired and ro
   st.imported.not_stuck = { file: 'Reuniões a classificar/2026-12-07 New note.md', at: '2026-12-07T13:27:45.809Z' };
   fs.writeFileSync(path.join(root, '.morrow', 'granola.json'), JSON.stringify(st));
 
-  put('not_stuck', { title: 'Distribuição de tarefas do CRM', updated: '2026-12-07T10:34:25-03:00', folder: 'fol_bolt', summary: '### Cards\n\n- HNC-77 com o Lucas' });
+  put('not_stuck', { title: 'Distribuição de tarefas do CRM', updated: '2026-12-07T10:34:25-03:00', folder: 'fol_nimbus', summary: '### Cards\n\n- CRM-77 com o Lucas' });
   const r = await granola.sync();
   assert.equal(r.updated, 1);
   assert.equal(fs.existsSync(path.join(inbox, '2026-12-07 New note.md')), false);
-  const note = read('Bolt Energy/Reuniões/2026-12-07 Distribuição de tarefas do CRM.md');
+  const note = read('Nimbus Log/Reuniões/2026-12-07 Distribuição de tarefas do CRM.md');
   assert.match(note, /# Distribuição de tarefas do CRM/);
-  assert.match(note, /HNC-77 com o Lucas/);
+  assert.match(note, /CRM-77 com o Lucas/);
   assert.doesNotMatch(note, /No summary yet/);
 });
 
@@ -163,24 +163,24 @@ test('a meeting Granola still calls empty waits for its summary', async () => {
   assert.equal(r.added, 0);
   assert.equal(state().imported.not_empty, undefined);
 
-  put('not_empty', { title: 'Refinamento', updated: '2026-12-07T11:30:00-03:00', folder: 'fol_bolt', summary: '### Pontos\n\n- estimativa' });
+  put('not_empty', { title: 'Refinamento', updated: '2026-12-07T11:30:00-03:00', folder: 'fol_nimbus', summary: '### Pontos\n\n- estimativa' });
   r = await granola.sync();
   assert.equal(r.added, 1);
-  assert.match(read('Bolt Energy/Reuniões/2026-12-07 Refinamento.md'), /estimativa/);
+  assert.match(read('Nimbus Log/Reuniões/2026-12-07 Refinamento.md'), /estimativa/);
   meetings.delete('not_empty'); // out of the list for the tests that follow
 });
 
 test('a note you deleted does not come back', async () => {
   const rel = state().imported.not_stuck.file;
   fs.unlinkSync(path.join(root, rel));
-  put('not_stuck', { title: 'Distribuição de tarefas do CRM', updated: '2026-12-07T15:00:00-03:00', folder: 'fol_bolt', summary: '### Cards\n\n- mudou' });
+  put('not_stuck', { title: 'Distribuição de tarefas do CRM', updated: '2026-12-07T15:00:00-03:00', folder: 'fol_nimbus', summary: '### Cards\n\n- mudou' });
   const r = await granola.sync();
   assert.equal(r.added + r.updated, 0);
   assert.equal(fs.existsSync(path.join(root, rel)), false);
 });
 
 test('on the free plan the note comes without the transcript, and Morrow stops asking for a day', async () => {
-  put('not_free', { title: 'Planning da VendePay', updated: '2026-12-07T16:00:00-03:00', folder: 'fol_bolt', summary: '### Escopo\n\n- checkout' });
+  put('not_free', { title: 'Planning da Vertice', updated: '2026-12-07T16:00:00-03:00', folder: 'fol_nimbus', summary: '### Escopo\n\n- checkout' });
   fake.calls = 0;
   let r = await granola.sync();
   assert.equal(r.added, 1);
@@ -214,7 +214,7 @@ test('with a paid plan the whole transcript comes in, page by page, also into no
   assert.equal(granola.status().noTranscripts, false);
 
   // a meeting whose transcript is still being processed comes now and gets it on a later sync
-  put('not_new', { title: 'Daily', updated: '2026-12-07T17:00:00-03:00', folder: 'fol_bolt', summary: '### Daily\n\n- ok' });
+  put('not_new', { title: 'Daily', updated: '2026-12-07T17:00:00-03:00', folder: 'fol_nimbus', summary: '### Daily\n\n- ok' });
   await granola.sync();
   const daily = state().imported.not_new;
   assert.equal(daily.transcript, undefined);
@@ -235,19 +235,19 @@ const pedro = async ({ content }) => ({ others: content.split('\n').filter(l => 
 test('next steps of other people come in without the checkbox, and the AI is asked once', async () => {
   sorter.fn = pedro;
   sorter.asked = [];
-  put('not_own', { title: 'Daily do checkout', updated: '2026-12-08T10:00:00-03:00', folder: 'fol_bolt', summary: STEPS });
+  put('not_own', { title: 'Daily do checkout', updated: '2026-12-08T10:00:00-03:00', folder: 'fol_nimbus', summary: STEPS });
   await granola.sync();
   const rel = state().imported.not_own.file;
   assert.match(read(rel), /^- \[ \] Abrir o PR \(Lucas\)$/m);
   assert.match(read(rel), /^- Enviar os links \(Pedro\)$/m);
   const mine = sorter.asked.filter(a => a.content.includes('Daily do checkout'));
   assert.equal(mine.length, 1);
-  assert.equal(mine[0].area, 'Bolt Energy');
+  assert.equal(mine[0].area, 'Nimbus Log');
   assert.equal(mine[0].me, 'Lucas');
 
   // Granola changes the summary but not the steps: same answer, no new question
   sorter.asked = [];
-  put('not_own', { title: 'Daily do checkout', updated: '2026-12-08T11:00:00-03:00', folder: 'fol_bolt', summary: STEPS + '\n- mais um detalhe' });
+  put('not_own', { title: 'Daily do checkout', updated: '2026-12-08T11:00:00-03:00', folder: 'fol_nimbus', summary: STEPS + '\n- mais um detalhe' });
   await granola.sync();
   assert.equal(sorter.asked.filter(a => a.content.includes('Daily do checkout')).length, 0);
   assert.match(read(rel), /mais um detalhe/);
@@ -256,7 +256,7 @@ test('next steps of other people come in without the checkbox, and the AI is ask
 
 test('meetings imported before can be reviewed, and still follow Granola afterwards', async () => {
   sorter.fn = async () => null;
-  put('not_old', { title: 'Planning antigo', updated: '2026-12-08T12:00:00-03:00', folder: 'fol_bolt', summary: STEPS });
+  put('not_old', { title: 'Planning antigo', updated: '2026-12-08T12:00:00-03:00', folder: 'fol_nimbus', summary: STEPS });
   await granola.sync();
   const rel = state().imported.not_old.file;
   assert.match(read(rel), /^- \[ \] Enviar os links \(Pedro\)$/m);
@@ -271,7 +271,7 @@ test('meetings imported before can be reviewed, and still follow Granola afterwa
   assert.match(read(rel), /^- Enviar os links \(Pedro\)$/m);
   assert.match(read(rel), /^- \[ \] Abrir o PR \(Lucas\)$/m);
 
-  put('not_old', { title: 'Planning antigo', updated: '2026-12-08T13:00:00-03:00', folder: 'fol_bolt', summary: STEPS + '\n- fechado' });
+  put('not_old', { title: 'Planning antigo', updated: '2026-12-08T13:00:00-03:00', folder: 'fol_nimbus', summary: STEPS + '\n- fechado' });
   await granola.sync();
   assert.match(read(rel), /fechado/);
   assert.match(read(rel), /^- Enviar os links \(Pedro\)$/m);

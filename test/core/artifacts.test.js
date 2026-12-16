@@ -45,7 +45,7 @@ test('listArtifacts finds pages, SVG and images, newest first, with their area; 
 
 test('folderOf names the folder an artifact is grouped in, inside its area', () => {
   const { folderOf } = require('../../src/core/artifacts');
-  assert.equal(folderOf('Artefatos/TSF-4674'), 'TSF-4674');
+  assert.equal(folderOf('Artefatos/PAY-123'), 'PAY-123');
   assert.equal(folderOf('Artefatos'), '');
   assert.equal(folderOf(''), '');
   assert.equal(folderOf('Issues'), 'Issues');

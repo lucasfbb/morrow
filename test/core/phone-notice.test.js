@@ -27,7 +27,7 @@ test('with details, and many changes in one message', () => {
 });
 
 test('plain http only inside the house or a VPN', () => {
-  for (const ok of ['https://example.com/x', 'http://192.168.0.243:8790/api/aviso', 'http://homelab:8790', 'http://100.100.1.2/a', 'http://pc.tail1.ts.net/a']) assert.ok(cleanUrl(ok), ok);
+  for (const ok of ['https://example.com/x', 'http://192.168.0.50:8790/api/aviso', 'http://homelab:8790', 'http://100.100.1.2/a', 'http://pc.tail1.ts.net/a']) assert.ok(cleanUrl(ok), ok);
   for (const no of ['http://example.com', 'ftp://192.168.0.1', 'https://user:pw@example.com', 'http://8.8.8.8', 'nada']) assert.equal(cleanUrl(no), null, no);
 });
 

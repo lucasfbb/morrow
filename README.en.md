@@ -102,13 +102,13 @@ Each client has its own Jira or Linear? Click **Issues and PRs** in the sidebar,
 
 - Issues assigned to you show up on that client's **Today** screen, with their current status. Overdue ones and those due today come first, in red.
 - Issues with a due date show up in the **Calendar**, and the morning summary tells you what's due that day.
-- One click creates the issue's **Where I left off** note (`Client/Issues/TSF-123 ….md`), so you can write down what's left before switching clients. Click again and it opens.
+- One click creates the issue's **Where I left off** note (`Client/Issues/PAY-123 ….md`), so you can write down what's left before switching clients. Click again and it opens.
 - If an Atlassian account sees more than one site, Morrow asks which site belongs to which client.
 
 And **GitHub** pull requests, also per client:
 
 - Your open PRs and the ones asking for your review show up on the Today screen, with what matters: *needs your review*, *CI failed*, *changes requested*, *conflict*, *approved*.
-- A PR shows up on the row of the issue it resolves (from the key in the branch or title, like `feat/TSF-123-...`).
+- A PR shows up on the row of the issue it resolves (from the key in the branch or title, like `feat/PAY-123-...`).
 - Sign-in by code, like `gh auth login`: Morrow shows a code, you paste it on github.com and authorize. Use another GitHub account at another company? Connect again with it.
 - If one account serves more than one client, tick each area's organizations (Morrow suggests them by name).
 
@@ -473,4 +473,4 @@ Working on the interface? Follow [`DESIGN.md`](DESIGN.md): tokens, components, a
 
 Morrow is not affiliated with Obsidian; the Obsidian name appears only as a comparison.
 
-[MIT](LICENSE). Use, modify and distribute freely.
+[MIT](LICENSE). Use, modify and distribute freely. The license covers the code; the name "Morrow" and the logo follow the [trademark policy](TRADEMARK.md): if you publish your own fork, change both. The licenses of the libraries used ship with the app, in `THIRD-PARTY-NOTICES.txt`.

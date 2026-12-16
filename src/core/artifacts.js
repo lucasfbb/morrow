@@ -37,7 +37,7 @@ function titleOf(text) {
   return s || null;
 }
 
-// the folder an artifact is grouped in, inside its area: Artefatos/TSF-123/x.html → 'TSF-123',
+// the folder an artifact is grouped in, inside its area: Artefatos/PAY-123/x.html → 'PAY-123',
 // Artefatos/x.html → '' (none), Issues/diagram.svg → 'Issues'
 function folderOf(dirInArea) {
   const parts = String(dirInArea || '').split(/[\\/]+/).filter(s => s && s !== '.');

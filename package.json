@@ -44,8 +44,19 @@
       "src/renderer/index.html",
       "src/renderer/styles/**",
       "dist/**",
+      "!dist/THIRD-PARTY-NOTICES.txt",
       "build/icon.png",
       "assets/**"
+    ],
+    "extraFiles": [
+      {
+        "from": "LICENSE",
+        "to": "LICENSE.txt"
+      },
+      {
+        "from": "dist/THIRD-PARTY-NOTICES.txt",
+        "to": "THIRD-PARTY-NOTICES.txt"
+      }
     ],
     "directories": {
       "output": "release"

@@ -23,7 +23,7 @@ const SECRET_RES = [
 ];
 const hasSecret = text => SECRET_RES.some(re => re.test(String(text || '')));
 
-// "Daily da Bolt: PRs & issues" -> "daily-da-bolt-prs-issues"
+// "Daily da Nimbus: PRs & issues" -> "daily-da-nimbus-prs-issues"
 function slugify(text) {
   return String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, NAME_MAX).replace(/-+$/, '');
@@ -102,7 +102,7 @@ function checkSkill(parsed, { taken = [] } = {}) {
   }
   const { name, description, body } = parsed;
   if (!name) err('name', t('Falta o nome (name) no cabeçalho.'));
-  else if (!NAME_RE.test(name)) err('name', t('O nome usa só letras minúsculas sem acento, números e hífens. Ex.: daily-da-bolt'));
+  else if (!NAME_RE.test(name)) err('name', t('O nome usa só letras minúsculas sem acento, números e hífens. Ex.: daily-do-cliente'));
   else if (name.length > NAME_MAX) err('name', t('O nome passa de {n} caracteres.', { n: NAME_MAX }));
   else if (/claude|anthropic/.test(name)) warn('name', t('Evite “claude” e “anthropic” no nome: a Anthropic reserva essas palavras.'));
   if (name && taken.includes(name)) warn('taken', t('Já existe uma skill “{name}”. Instalar substitui a que está lá.', { name }));

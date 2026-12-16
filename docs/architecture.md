@@ -17,7 +17,7 @@ build/              Installer and window icons.
 docs/               Screenshots, brand kit, design system and this file.
 ```
 
-`npm run build` (`scripts/build.mjs`, esbuild) writes `dist/renderer.js`, `dist/integrations.js` and `dist/mcp.js`.
+`npm run build` (`scripts/build.mjs`, esbuild) writes `dist/renderer.js`, `dist/integrations.js`, `dist/mcp.js` and `dist/mcp-http.js`, plus `dist/THIRD-PARTY-NOTICES.txt` (the license of every package in the app, by `scripts/third-party.mjs`; installed next to `Morrow.exe`).
 The installer ships `src/main`, `src/core`, `src/renderer/index.html`, `src/renderer/styles`, `dist`,
 `assets` and `build/icon.png` (see `build.files` in `package.json`).
 
