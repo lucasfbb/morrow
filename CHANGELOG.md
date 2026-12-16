@@ -6,6 +6,14 @@ dialog shows the part in the app's language, and apps up to 0.14 show everything
 Portuguese heading on. The notes of each GitHub release come from here. Entries up to 0.14.1 are
 only in Portuguese.
 
+## 0.34.2 · December 15, 2026
+
+### Fixes
+- **The licenses now come with the app.** Morrow's own license and the licenses of the libraries and fonts it uses are in the installation folder, in `LICENSE.txt` and `THIRD-PARTY-NOTICES.txt`.
+
+### Correções
+- **As licenças agora vêm com o app.** A licença do Morrow e as das bibliotecas e fontes que ele usa ficam na pasta de instalação, em `LICENSE.txt` e `THIRD-PARTY-NOTICES.txt`.
+
 ## 0.34.1 · December 11, 2026
 
 ### Fixes
