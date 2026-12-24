@@ -1,5 +1,5 @@
 'use strict';
-// Claude (MCP): which areas Claude can read or change, the button that adds Morrow's MCP server to
+// Claude (MCP): which areas Claude can read or change, the button that adds Sunup's MCP server to
 // Claude Code, and the list of what Claude changed. The server itself is src/mcp: served by this app over
 // HTTP for Claude Code (dist/mcp-http.js), or started per client over stdio (dist/mcp.js).
 // The areas and the list live in the notes folder (.morrow/claude.json and claude-log.jsonl), not in
@@ -17,7 +17,7 @@ const { startMcpHttp, mcpHttp } = require('./mcp-http');
 
 const NAME = 'morrow';
 
-// how any MCP client starts the server: Morrow's own executable running as Node, told the notes folder
+// how any MCP client starts the server: Sunup's own executable running as Node, told the notes folder
 function serverConfig() {
   return {
     command: process.execPath,
@@ -53,7 +53,7 @@ function registered() {
     return h ? claudeAccess.httpRegistrationState(reg, h, serverConfig()) : claudeAccess.registrationState(reg, serverConfig());
   } catch { return false; }
 }
-// for the window: false, 'ok' or 'old' (points to another Morrow, port or notes folder)
+// for the window: false, 'ok' or 'old' (points to another Sunup, port or notes folder)
 const codeState = () => { const r = registered(); return r && r !== 'ok' ? 'old' : r; };
 
 function runClaude(args) {
@@ -75,7 +75,7 @@ async function connectCode() {
     await runClaude(['mcp', 'add', '--transport', 'http', '-s', 'user', NAME, h.url, '--header', `Authorization: ${h.headers.Authorization}`]);
     return;
   }
-  // the HTTP server could not start: the old way, one Morrow process per Claude session
+  // the HTTP server could not start: the old way, one Sunup process per Claude session
   const c = serverConfig();
   await runClaude(['mcp', 'add', NAME, '-s', 'user', '-e', 'ELECTRON_RUN_AS_NODE=1', '--', c.command, ...c.args]);
 }
@@ -93,7 +93,7 @@ const history = () => (ctx.root ? claudeAccess.readLog(ctx.root, 30) : [])
 
 // ---------- on opening a notes folder ----------
 // brings the areas and the list from the old place (once per folder) and, when Claude Code has this
-// Morrow registered for another folder (or in the old form, without --root), points it to this one
+// Sunup registered for another folder (or in the old form, without --root), points it to this one
 let following = null;
 function followRoot() {
   if (!ctx.root) return;
@@ -104,7 +104,7 @@ function followRoot() {
   syncRegistration();
 }
 
-// Claude Code registered with this Morrow the old way (a process per session) or with a port/token that
+// Claude Code registered with this Sunup the old way (a process per session) or with a port/token that
 // changed: moved to the HTTP server of this app. Only the installed app does it (a dev build has its own
 // data folder and token, and must not take Claude Code from the installed one).
 async function syncRegistration() {

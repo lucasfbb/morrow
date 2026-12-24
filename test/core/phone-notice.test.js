@@ -38,7 +38,7 @@ test('the request of each channel', () => {
   const n = request({ channel: 'ntfy', topic }, 'secret', msg);
   assert.equal(n.url, 'https://ntfy.sh');
   assert.ok(!n.options.headers.authorization, 'the key of the own address never goes to ntfy');
-  assert.deepEqual(JSON.parse(n.options.body), { topic, title: 'A-1: Done', message: 'Morrow' });
+  assert.deepEqual(JSON.parse(n.options.body), { topic, title: 'A-1: Done', message: 'Sunup' });
   const own = request({ channel: 'url', url: 'http://192.168.0.2/a' }, 'secret', msg);
   assert.equal(own.options.headers.authorization, 'Bearer secret');
 });

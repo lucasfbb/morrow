@@ -36,7 +36,7 @@ export function resetText(iso) {
   const h = Math.floor(total / 60), m = total % 60;
   return h >= 24 ? tn(Math.round(h / 24), 'renova em {n} dia', 'renova em {n} dias') : h ? t('renova em {h} h {m} min', { h, m }) : t('renova em {m} min', { m });
 }
-// o número principal da bolinha: o do plano, se a OpenAI mandou; senão, o limite diário do Morrow
+// o número principal da bolinha: o do plano, se a OpenAI mandou; senão, o limite diário do Sunup
 export function usageMain() {
   const plan = S.ai.usage && S.ai.usage.plan && S.ai.usage.plan.primary;
   if (!plan) return { pct: null, text: '' };

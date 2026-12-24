@@ -179,7 +179,7 @@ board.addEventListener('keydown', e => {
   if (!p || i < 0 || i >= STAGES.length) return;
   moveTo(p.file, STAGES[i]);
 });
-// drag and drop between columns (GitHub issues drag only when the account lets Morrow change them)
+// drag and drop between columns (GitHub issues drag only when the account lets Sunup change them)
 let dragging = null;
 board.addEventListener('dragstart', e => {
   const c = e.target.closest('.bcard');

@@ -1,6 +1,6 @@
 // Skill factory: the person says what they want a skill for, picks the context (an area's pending
 // items, notes, pasted text), the ChatGPT writes the SKILL.md with their plan, they review or ask for
-// changes, and Morrow installs it for Claude Code and/or Codex. Below, the skills already installed.
+// changes, and Sunup installs it for Claude Code and/or Codex. Below, the skills already installed.
 import skillText from '../../core/skill-text.js';
 import { t, tn, getLang } from '../../core/i18n/index.js';
 import { aiAreaGate, areaFacts, factsText, inAreaG, readCut } from '../assistant/context.js';
@@ -41,7 +41,7 @@ export function renderSkills() {
   if (!el.querySelector('.sk-inner')) {
     el.innerHTML = `<div class="sk-inner">
       <header class="today-head sk-head"><div><h1>${t('Fábrica de skills')}</h1>
-        <p>${t('Diga o problema que a skill resolve e o contexto. O ChatGPT escreve a skill com o seu plano, você revisa e o Morrow instala no Claude Code e no Codex.')}</p></div></header>
+        <p>${t('Diga o problema que a skill resolve e o contexto. O ChatGPT escreve a skill com o seu plano, você revisa e o Sunup instala no Claude Code e no Codex.')}</p></div></header>
       <div class="sk-main">
         <section class="sk-col sk-ask">
           <label class="sk-l" for="sk-problem">${t('O que a skill deve fazer')}</label>
@@ -150,7 +150,7 @@ function paintList() {
     const list = by[a];
     const sum = list.reduce((n, s) => n + s.tokens, 0);
     return `<section class="sk-agent"><div class="sk-agent-t"><b>${AGENT_NAME[a]}</b><span>${esc(tn(list.length, '{n} skill', '{n} skills'))}${list.length ? ' · ' + esc(tn(sum, '~{n} token sempre carregado', '~{n} tokens sempre carregados')) : ''}</span></div>
-      ${list.length ? `<ul>${list.map(s => `<li class="sk-item"><div class="sk-item-t"><b>${esc(s.folder)}</b>${s.made ? `<span class="sk-badge">${t('Feita no Morrow')}</span>` : ''}<span class="grow"></span>
+      ${list.length ? `<ul>${list.map(s => `<li class="sk-item"><div class="sk-item-t"><b>${esc(s.folder)}</b>${s.made ? `<span class="sk-badge">${t('Feita no Sunup')}</span>` : ''}<span class="grow"></span>
         <button class="linkish" data-open="${a}|${esc(s.folder)}">${t('Abrir')}</button><button class="linkish" data-reveal="${a}|${esc(s.folder)}">${t('Pasta')}</button><button class="linkish danger" data-remove="${a}|${esc(s.folder)}">${t('Remover')}</button></div>
         <p>${esc(s.description || t('(sem descrição)'))}</p></li>`).join('')}</ul>` : `<p class="muted sk-empty">${t('Nenhuma skill instalada.')}</p>`}</section>`;
   }).join('');

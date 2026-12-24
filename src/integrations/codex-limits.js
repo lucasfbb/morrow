@@ -1,6 +1,6 @@
 // Limite do plano do ChatGPT lido pelo próprio Codex instalado no computador.
-// O Morrow inicia o "codex app-server" (modo oficial do Codex para outros apps), pede
-// "account/rateLimits/read" e fecha. Quem lê o limite é o Codex, com o login dele; o Morrow
+// O Sunup inicia o "codex app-server" (modo oficial do Codex para outros apps), pede
+// "account/rateLimits/read" e fecha. Quem lê o limite é o Codex, com o login dele; o Sunup
 // nunca abre nem copia as credenciais do Codex.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -55,7 +55,7 @@ export function readCodexLimits(exe, { timeoutMs = 15000, version = '0' } = {}) 
       }
     });
     (async () => {
-      const init = await send('initialize', { clientInfo: { name: 'morrow', title: 'Morrow', version } });
+      const init = await send('initialize', { clientInfo: { name: 'morrow', title: 'Sunup', version } });
       if (init.error) throw new Error(init.error.message || t('O Codex recusou a conexão'));
       p.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'initialized' }) + '\n');
       const r = await send('account/rateLimits/read', {});

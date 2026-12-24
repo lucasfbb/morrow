@@ -276,7 +276,7 @@ export function createClaudeSessions({ getRoot, getAreas, isEnabled, projectsDir
     };
   }
 
-  // turns one agent on or off; off forgets what Morrow kept from its sessions (the cache holds their text)
+  // turns one agent on or off; off forgets what Sunup kept from its sessions (the cache holds their text)
   async function setEnabled(on_, agent = 'claude') {
     if (!AG[agent]) throw new Error('unknown agent');
     stop();

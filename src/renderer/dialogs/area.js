@@ -28,7 +28,7 @@ export function areaDialog({ edit = null, folder = null } = {}) {
     <input class="area-name" placeholder="${t('Nome. Ex.: Empresa X, Pessoal')}" spellcheck="false">
     <div class="kind-content"><div class="fields one"><label>${t('Plataforma')}<select class="area-platform"><option value="">${t('Várias ou nenhuma')}</option>${Object.entries(PLATFORMS).map(([id, p]) => `<option value="${id}">${esc(p.name)}</option>`).join('')}</select></label></div>
       <div class="yt-field"><div class="fields one"><label>${t('Canal do YouTube (opcional)')}<input class="area-channel" placeholder="${t('Ex.: @meucanal ou o link do canal')}" spellcheck="false"></label></div>
-      <p class="kind-hint">${t('O Morrow lê os vídeos públicos mais recentes e as visualizações, sem pedir login. Eles aparecem no quadro.')}</p></div></div>
+      <p class="kind-hint">${t('O Sunup lê os vídeos públicos mais recentes e as visualizações, sem pedir login. Eles aparecem no quadro.')}</p></div></div>
     <div class="kind-project"><div class="fields"><label>${t('Objetivo')}<input class="area-goal" maxlength="200" placeholder="${t('Ex.: 1.000 inscritos até março')}"></label><label>${t('Prazo')}<input class="area-due" type="date"></label></div>
       <div class="fields one"><label>${t('Repositórios do GitHub (opcional)')}<input class="area-repos" placeholder="${t('Ex.: lucasfbb/morrow')}" spellcheck="false"></label></div>
       <p class="kind-hint">${t('As issues deles entram no quadro do projeto. Separe vários com vírgula.')}</p></div>

@@ -85,7 +85,7 @@ for (const f of FILES) {
   const add = (k, i) => { k = k.trim(); if (k && /[a-zà-ú]/i.test(k) && !/^Ctrl\+/.test(k) && !keys.has(k)) keys.set(k, `src/renderer/index.html:${html.slice(0, i).split('\n').length}`); };
   for (const m of html.matchAll(/>([^<>]+)</g)) add(m[1], m.index);
   for (const m of html.matchAll(/\s(?:title|placeholder|alt)="([^"]+)"/g)) add(m[1], m.index);
-  for (const k of ['Morrow']) keys.delete(k); // brand name, same in every language
+  for (const k of ['Sunup']) keys.delete(k); // brand name, same in every language
 }
 
 const missing = [...keys].filter(([k]) => !Object.prototype.hasOwnProperty.call(en, k));

@@ -23,7 +23,7 @@ const RECENT_DAYS = 2;
 
 S.csess = { enabled: false, available: false, sessions: [], folders: {}, agents: {} };
 
-// the agents Morrow reads (names of products: the same in every language)
+// the agents Sunup reads (names of products: the same in every language)
 export const AGENTS = { claude: { name: 'Claude', product: 'Claude Code', dir: 'Claude' }, codex: { name: 'Codex', product: 'Codex', dir: 'Codex' } };
 export const agentOf = s => AGENTS[s && s.agent] || AGENTS.claude;
 // sessions of more than one agent on screen: each row says whose it is
@@ -161,7 +161,7 @@ export function mountSession(box, id, { close = null } = {}) {
         <span>${cur.area ? t('Manter a nota “Onde parei” desta sessão em {path}', { path: `<code>${esc(cur.area)}/${ag.dir}</code>` }) : t('Escolha a área para manter a nota “Onde parei” desta sessão.')}</span>
         ${typeof cur.note === 'string' ? `<button class="linkish" data-act="open-note">${t('Abrir a nota')}</button>` : ''}
       </label>
-      ${close ? `<div class="actions"><span class="src-legal">${t('Só leitura: o Morrow nunca muda a sessão.')}</span><button class="btn" data-act="close">${t('Fechar')}</button></div>` : `<p class="src-legal ses-legal">${t('Só leitura: o Morrow nunca muda a sessão.')}</p>`}`;
+      ${close ? `<div class="actions"><span class="src-legal">${t('Só leitura: o Sunup nunca muda a sessão.')}</span><button class="btn" data-act="close">${t('Fechar')}</button></div>` : `<p class="src-legal ses-legal">${t('Só leitura: o Sunup nunca muda a sessão.')}</p>`}`;
   };
   paint();
   box.addEventListener('change', async e => {

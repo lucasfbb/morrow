@@ -1,6 +1,6 @@
 'use strict';
 // What Claude can read and change in the notes folder, through the MCP server (src/mcp/index.js).
-// Runs outside the app (works with Morrow closed). Every path is checked: inside the notes folder,
+// Runs outside the app (works with Sunup closed). Every path is checked: inside the notes folder,
 // not hidden, a note (or an artifact page, in save_artifact), and in an area the person shared (<notes folder>/.morrow/claude.json, off by default).
 // It never deletes, moves or renames anything.
 const path = require('path');
@@ -23,8 +23,8 @@ const PAGE = 30000;
 const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const fail = msg => { throw new Error(msg); };
-const NOT_SHARED = 'Not found in the areas shared with Claude. The person chooses the areas in Morrow: Connections > Claude.';
-const READ_ONLY = 'This area is read-only for Claude. The person can allow writing in Morrow: Connections > Claude.';
+const NOT_SHARED = 'Not found in the areas shared with Claude. The person chooses the areas in Sunup: Connections > Claude.';
+const READ_ONLY = 'This area is read-only for Claude. The person can allow writing in Sunup: Connections > Claude.';
 
 function text(value, name) {
   const s = String(value == null ? '' : value).replace(/\r\n?/g, '\n');
@@ -60,7 +60,7 @@ class Vault {
     this.folders = o.folders || null; // where the session works, when the client says
   }
 
-  // settings are read again on every call: what the person changes in Morrow is worth at once
+  // settings are read again on every call: what the person changes in Sunup is worth at once
   load() {
     let config = {};
     if (this.dataDir) {
@@ -69,7 +69,7 @@ class Vault {
     setLang(resolveLang(config.lang, [Intl.DateTimeFormat().resolvedOptions().locale]));
     const root = this.rootArg || config.root;
     if (!root || !fs.existsSync(root)) {
-      fail(this.rootArg ? 'The notes folder Morrow was connected with is gone. Open Morrow: it updates the connection.' : 'Morrow has no notes folder yet. Open Morrow and choose one.');
+      fail(this.rootArg ? 'The notes folder Sunup was connected with is gone. Open Sunup: it updates the connection.' : 'Sunup has no notes folder yet. Open Sunup and choose one.');
     }
     this.root = fs.realpathSync.native(root);
     try { this.areas = readAreas(this.root, { strict: true }); } catch { fail('The list of areas could not be read. Try again.'); }
@@ -101,7 +101,7 @@ class Vault {
   wallNote() {
     if (!this.wall) return '';
     const names = this.areas.filter(a => this.wall.has(a.folder)).map(a => a.name).join(', ');
-    return `This session works in a folder of ${names}, so only ${names} is available here: the other areas are behind the wall between clients (Morrow: Connections > Claude).`;
+    return `This session works in a folder of ${names}, so only ${names} is available here: the other areas are behind the wall between clients (Sunup: Connections > Claude).`;
   }
   notShared() { return this.wall ? `${NOT_SHARED} ${this.wallNote()}` : NOT_SHARED; }
 
@@ -150,7 +150,7 @@ class Vault {
     const hidden = this.groups().length - this.shared().length;
     const out = [];
     for (const g of this.shared()) out.push({ area: g.name, ...(g.kind && g.kind !== 'client' ? { kind: g.kind } : {}), ...(g.platform ? { platform: g.platform } : {}), access: g.level === 'write' ? 'read and write' : 'read only', notes: (await this.files(g)).length });
-    return { areas: out, not_shared: hidden, ...(this.wall ? { folder_wall: this.wallNote() } : {}), ...(out.length ? {} : { how_to_share: 'In Morrow: Connections > Claude.' }) };
+    return { areas: out, not_shared: hidden, ...(this.wall ? { folder_wall: this.wallNote() } : {}), ...(out.length ? {} : { how_to_share: 'In Sunup: Connections > Claude.' }) };
   }
 
   async items(g) {
@@ -349,7 +349,7 @@ class Vault {
       if (!found.length) fail('No open task with this line. Read it again: it may be done already.');
       if (found.length > 1) fail('More than one open task matches. Pass the whole line.');
       const it = found[0];
-      if (it.recur) fail('This reminder repeats: Morrow moves it to the next date by itself. Only end it if the person asked, with edit_note.');
+      if (it.recur) fail('This reminder repeats: Sunup moves it to the next date by itself. Only end it if the person asked, with edit_note.');
       const lines = cur.split('\n');
       lines[it.line] = it.raw.replace(/\[[ /]\]/, '[x]');
       return { text: lines.join('\n'), before: it.raw };
@@ -388,7 +388,7 @@ class Vault {
     if (!isInside(abs, this.root) || this.rel(abs).split('/').some(isHidden) || this.groupOf(abs).key !== g.key) fail(this.notShared());
     const exists = fs.existsSync(abs);
     if (exists && !replace) fail(`This artifact already exists: ${this.rel(abs)}. Pass replace: true to save a new version over it, or use another title.`);
-    // a page without a <title> gets one, so Morrow's gallery shows a name
+    // a page without a <title> gets one, so Sunup's gallery shows a name
     let out = body;
     if (ext === '.html' && !/<title[\s>]/i.test(out)) {
       const tag = `<title>${name.replace(/[<&>]/g, c => ({ '<': '&lt;', '&': '&amp;', '>': '&gt;' }[c]))}</title>`;

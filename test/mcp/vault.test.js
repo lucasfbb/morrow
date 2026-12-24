@@ -96,7 +96,7 @@ test('overview lists what is late, open tasks and meetings', async () => {
   assert.deepEqual(r.last_meetings, ['Acme/Reuniões/2026-12-01 Kickoff.md']);
 });
 
-test('tasks and reminders are written in the format Morrow reads', async () => {
+test('tasks and reminders are written in the format Sunup reads', async () => {
   const s = setup();
   assert.equal((await s.open().addTask({ area: 'Acme', text: '- [ ] Send\nproposal' })).line, '- [ ] Send proposal');
   const r = await s.open().addReminder({ area: 'Acme', text: 'Call Ana', date: '2026-12-10', time: '9:30', repeat: 'weekly' });

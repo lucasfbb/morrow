@@ -2,7 +2,7 @@
 // Which Claude Code session was started from which, read-only. The Claude desktop app keeps one JSON file per
 // session of its Code tab (claude-code-sessions/<account>/<org>/local_<id>.json) and, for a session another
 // session started, the one it came from (spawnedFrom). The app shows those nested under their main session;
-// Morrow uses it to keep them together, in the main session's area. Claude Code's own session id (the name of
+// Sunup uses it to keep them together, in the main session's area. Claude Code's own session id (the name of
 // the .jsonl file under ~/.claude/projects) is cliSessionId; a resumed session lists its earlier ones in
 // priorCliSessionIds. The format is internal and undocumented: anything unexpected just means "no link".
 const fs = require('fs');
@@ -42,7 +42,7 @@ function listDesktopFiles(bases) {
 }
 
 const str = v => (typeof v === 'string' && v ? v : null);
-// the few fields Morrow needs from one session file, or null
+// the few fields Sunup needs from one session file, or null
 function linkOf(j) {
   if (!j || typeof j !== 'object') return null;
   const local = str(j.sessionId), cli = str(j.cliSessionId);

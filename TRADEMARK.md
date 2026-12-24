@@ -2,18 +2,18 @@
 
 ## Português
 
-O código do Morrow é aberto sob a [licença MIT](LICENSE): você pode usar, modificar, distribuir e até vender. A licença vale para o **código**. O **nome "Morrow"**, o **logo**, o ícone e as artes em `docs/brand/`, `assets/brand/` e `build/` identificam o projeto oficial e não fazem parte dela: são de [@lucasfbb](https://github.com/lucasfbb), com todos os direitos reservados.
+O código do Sunup é aberto sob a [licença MIT](LICENSE): você pode usar, modificar, distribuir e até vender. A licença vale para o **código**. O **nome "Sunup"**, o **logo**, o ícone e as artes em `docs/brand/`, `assets/brand/` e `build/` identificam o projeto oficial e não fazem parte dela: são de [@lucasfbb](https://github.com/lucasfbb), com todos os direitos reservados.
 
 **Pode, sem pedir:**
 
-- dizer que o seu projeto é "baseado no Morrow", "um fork do Morrow" ou "compatível com o Morrow", se for verdade;
-- usar o nome e o logo para falar do Morrow: artigo, vídeo, aula, comparação, link para o projeto;
+- dizer que o seu projeto é "baseado no Sunup", "um fork do Sunup" ou "compatível com o Sunup", se for verdade;
+- usar o nome e o logo para falar do Sunup: artigo, vídeo, aula, comparação, link para o projeto;
 - compartilhar o instalador oficial sem alterações;
 - manter o nome e o logo num fork feito para contribuir com este repositório.
 
 **Precisa de autorização:**
 
-- distribuir uma versão modificada com o nome "Morrow", um nome parecido que confunda, ou o logo;
+- distribuir uma versão modificada com o nome "Sunup", um nome parecido que confunda, ou o logo;
 - usar o nome ou o logo em produto, serviço, loja, domínio ou perfil que pareça oficial;
 - sugerir que o projeto apoia ou é parceiro de algo, sem ser.
 
@@ -21,22 +21,22 @@ O código do Morrow é aberto sob a [licença MIT](LICENSE): você pode usar, mo
 
 Para pedir autorização ou relatar um uso indevido, fale com [@lucasfbb](https://github.com/lucasfbb) ou [abra uma issue](https://github.com/lucasfbb/morrow/issues/new/choose).
 
-Jira, Linear, GitHub, Sentry, Datadog, Granola, ChatGPT, Codex, Claude, Obsidian, Windows e os outros nomes e logos citados são dos seus donos. Aparecem só para identificar as integrações e comparações; o Morrow não tem vínculo com eles.
+Jira, Linear, GitHub, Sentry, Datadog, Granola, ChatGPT, Codex, Claude, Obsidian, Windows e os outros nomes e logos citados são dos seus donos. Aparecem só para identificar as integrações e comparações; o Sunup não tem vínculo com eles.
 
 ## English
 
-Morrow's code is open under the [MIT license](LICENSE): you may use, modify, distribute and even sell it. The license covers the **code**. The **name "Morrow"**, the **logo**, the icon and the artwork in `docs/brand/`, `assets/brand/` and `build/` identify the official project and are not part of it: they belong to [@lucasfbb](https://github.com/lucasfbb), all rights reserved.
+Sunup's code is open under the [MIT license](LICENSE): you may use, modify, distribute and even sell it. The license covers the **code**. The **name "Sunup"**, the **logo**, the icon and the artwork in `docs/brand/`, `assets/brand/` and `build/` identify the official project and are not part of it: they belong to [@lucasfbb](https://github.com/lucasfbb), all rights reserved.
 
 **You may, without asking:**
 
-- say that your project is "based on Morrow", "a fork of Morrow" or "compatible with Morrow", if that is true;
-- use the name and the logo to talk about Morrow: an article, a video, a class, a comparison, a link to the project;
+- say that your project is "based on Sunup", "a fork of Sunup" or "compatible with Sunup", if that is true;
+- use the name and the logo to talk about Sunup: an article, a video, a class, a comparison, a link to the project;
 - share the official installer unmodified;
 - keep the name and the logo in a fork made to contribute to this repository.
 
 **You need permission to:**
 
-- distribute a modified version under the name "Morrow", a confusingly similar name, or the logo;
+- distribute a modified version under the name "Sunup", a confusingly similar name, or the logo;
 - use the name or the logo in a product, service, store, domain or profile that looks official;
 - suggest that the project endorses or partners with something when it doesn't.
 
@@ -44,4 +44,4 @@ Morrow's code is open under the [MIT license](LICENSE): you may use, modify, dis
 
 To ask for permission or report misuse, contact [@lucasfbb](https://github.com/lucasfbb) or [open an issue](https://github.com/lucasfbb/morrow/issues/new/choose).
 
-Jira, Linear, GitHub, Sentry, Datadog, Granola, ChatGPT, Codex, Claude, Obsidian, Windows and the other names and logos mentioned belong to their owners. They appear only to identify integrations and comparisons; Morrow is not affiliated with them.
+Jira, Linear, GitHub, Sentry, Datadog, Granola, ChatGPT, Codex, Claude, Obsidian, Windows and the other names and logos mentioned belong to their owners. They appear only to identify integrations and comparisons; Sunup is not affiliated with them.

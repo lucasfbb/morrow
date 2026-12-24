@@ -1,6 +1,6 @@
 # Architecture
 
-Morrow is an Electron app with no UI framework. The code is split by **where it runs** (main process,
+Sunup is an Electron app with no UI framework. The code is split by **where it runs** (main process,
 window) and by **what it depends on** (pure logic, network). Everything lives under `src/`.
 
 ```
@@ -89,7 +89,7 @@ Integrations are **read-only**. Credentials are encrypted with `safeStorage`.
 ## src/mcp — Claude reads and fills in the notes
 
 `index.js` registers the MCP tools over stdio; `vault.js` does the work. The MCP client (Claude Code, Claude
-Desktop…) starts it with Morrow's own executable: `ELECTRON_RUN_AS_NODE=1 Morrow.exe dist/mcp.js --root <notes folder> --data <userData>`,
+Desktop…) starts it with Sunup's own executable: `ELECTRON_RUN_AS_NODE=1 Morrow.exe dist/mcp.js --root <notes folder> --data <userData>`,
 so it works with the app closed. Registrations from before `--root` pass only `--data` (the folder then comes from
 `config.root`); on opening a folder the app re-registers its own server for it. Rules:
 

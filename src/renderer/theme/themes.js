@@ -1,4 +1,4 @@
-// Temas do Morrow. Os três primeiros são os do app; os outros usam as paletas oficiais de temas
+// Temas do Sunup. Os três primeiros são os do app; os outros usam as paletas oficiais de temas
 // conhecidos (todos com licença MIT ou paletas publicadas para uso livre). Cada tema define poucas
 // cores; o resto (hover, seleção, fundo de código) é calculado a partir delas.
 // Names, notes and groups stay in Portuguese as data (groups are lookup keys); the theme dialog shows t(value).
@@ -8,9 +8,9 @@ import { N_ } from '../../core/i18n/index.js';
 //    border, accent, code (código inline) e a sintaxe do editor: kw, str, num, fn, ty.
 
 export const THEMES = [
-  { id: 'system', name: 'Morrow', note: N_('Segue o Windows'), type: 'auto', group: 'Morrow' },
-  { id: 'light', name: N_('Morrow claro'), note: N_('Creme'), type: 'light', group: 'Morrow' },
-  { id: 'dark', name: N_('Morrow escuro'), note: N_('Noite'), type: 'dark', group: 'Morrow' },
+  { id: 'system', name: 'Sunup', note: N_('Segue o Windows'), type: 'auto', group: 'Sunup' },
+  { id: 'light', name: N_('Sunup claro'), note: N_('Papel'), type: 'light', group: 'Sunup' },
+  { id: 'dark', name: N_('Sunup escuro'), note: N_('Noite'), type: 'dark', group: 'Sunup' },
 
   // escuros
   { id: 'one-dark', name: 'One Dark Pro', type: 'dark', group: N_('Escuros'), by: 'Atom / binaryify',
@@ -57,7 +57,7 @@ const lum = h => { const [r, g, b] = hex(h).map(v => { const s = v / 255; return
 
 export const themeById = id => THEMES.find(t => t.id === id) || THEMES[0];
 
-// variáveis CSS do tema (os três do Morrow usam as de styles/tokens.css)
+// variáveis CSS do tema (os três do Sunup usam as de styles/tokens.css)
 export function themeVars(t) {
   if (!t.c) return null;
   const c = t.c;

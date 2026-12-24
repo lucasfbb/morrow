@@ -22,9 +22,9 @@ const PULLS_VARS = {
 };
 
 // As organizações do usuário, numa chamada à parte (se ela falhar, os PRs vêm do mesmo jeito).
-// Uma organização que restringe apps OAuth e não liberou o Morrow some da busca de PRs sem erro
+// Uma organização que restringe apps OAuth e não liberou o Sunup some da busca de PRs sem erro
 // nenhum; é por esta lista que dá para avisar. "private" conta os repositórios privados que o token
-// enxerga (zero numa organização que bloqueou o Morrow).
+// enxerga (zero numa organização que bloqueou o Sunup).
 const ORGS_QUERY = `query {
   viewer { organizations(first: 50) { nodes { login private: repositories(first: 0, privacy: PRIVATE) { totalCount } } } }
 }`;
@@ -109,7 +109,7 @@ function issueMoves(item, to) {
   if (to === 'todo') for (const name of doing) ops.push({ op: 'unlabel', name });
   return ops;
 }
-// a etiqueta de andamento que o repositório já tem; null se não tiver (o Morrow cria "in progress")
+// a etiqueta de andamento que o repositório já tem; null se não tiver (o Sunup cria "in progress")
 const doingLabelOf = names => (names || []).find(n => DOING_LABEL.test(n)) || null;
 const DOING_LABEL_NEW = 'in progress';
 // a issue depois de mudar: com PR aberto ela continua em Fazendo mesmo sem a etiqueta
@@ -194,12 +194,12 @@ function parsePulls(json) {
     items,
     owners,
     blocked: [...blocked].sort((a, b) => a.localeCompare(b)),
-    warning: sso ? t('Uma organização usa SSO e não liberou o Morrow: os PRs dela não aparecem. Autorize o app “Morrow” na página da organização no GitHub.') : null,
+    warning: sso ? t('Uma organização usa SSO e não liberou o Sunup: os PRs dela não aparecem. Autorize o app “Sunup” na página da organização no GitHub.') : null,
   };
 }
 
 // { orgs, noPrivate, blocked }: organizações do usuário, as em que o token não vê nenhum repositório
-// privado (bloqueadas ou só com repositórios públicos) e as que o GitHub disse que bloqueiam o Morrow
+// privado (bloqueadas ou só com repositórios públicos) e as que o GitHub disse que bloqueiam o Sunup
 function parseOrgs(json) {
   const nodes = ((((json && json.data) || {}).viewer || {}).organizations || {}).nodes || [];
   const blocked = new Set();
@@ -212,7 +212,7 @@ function parseOrgs(json) {
   };
 }
 
-// Erro de uma organização que restringe apps OAuth e não liberou o Morrow. O GitHub diz
+// Erro de uma organização que restringe apps OAuth e não liberou o Sunup. O GitHub diz
 // "the `ACME` organization has enabled OAuth App access restrictions"; sem o nome na mensagem,
 // vale o caminho do erro dentro de viewer.organizations. SAML/SSO fica de fora (tem aviso próprio).
 function oauthBlockedOrg(e, orgNodes) {
@@ -229,7 +229,7 @@ function oauthBlockedOrg(e, orgNodes) {
   return null;
 }
 
-// Organizações cujos PRs provavelmente faltam porque não liberaram o Morrow:
+// Organizações cujos PRs provavelmente faltam porque não liberaram o Sunup:
 // - as que o GitHub disse que restringem apps OAuth (certeza);
 // - as marcadas para a área que não trouxeram nenhum PR e em que o token não vê nenhum repositório
 //   privado (é o que sobra quando o acesso é negado em silêncio).
@@ -248,20 +248,20 @@ function blockedOwners(pulls, orgs, chosen = []) {
   return [...out.values()].sort((a, b) => a.localeCompare(b));
 }
 
-// resposta REST de uma organização que restringe apps OAuth e não liberou o Morrow (403 com essa frase).
-// Serve sem a permissão read:org, que o login do Morrow não pede.
+// resposta REST de uma organização que restringe apps OAuth e não liberou o Sunup (403 com essa frase).
+// Serve sem a permissão read:org, que o login do Sunup não pede.
 function oauthRestricted(res) {
   return !!res && res.status === 403 && /oauth app access restrictions/i.test(String((res.json || {}).message || ''));
 }
 
-// página do GitHub em que o usuário pede (ou, se for dono, concede) o acesso da organização ao Morrow
+// página do GitHub em que o usuário pede (ou, se for dono, concede) o acesso da organização ao Sunup
 const accessUrl = clientId => `https://github.com/settings/connections/applications/${encodeURIComponent(clientId)}`;
 
 function accessWarning(orgs) {
   if (!orgs || !orgs.length) return null;
   return orgs.length === 1
-    ? t('A organização {orgs} não liberou o Morrow: os PRs dela não aparecem.', { orgs: orgs[0] })
-    : t('As organizações {orgs} não liberaram o Morrow: os PRs delas não aparecem.', { orgs: orgs.join(', ') });
+    ? t('A organização {orgs} não liberou o Sunup: os PRs dela não aparecem.', { orgs: orgs[0] })
+    : t('As organizações {orgs} não liberaram o Sunup: os PRs delas não aparecem.', { orgs: orgs.join(', ') });
 }
 
 // o que mais importa no PR, numa frase curta (kept in Portuguese as data; the screen shows t(status))

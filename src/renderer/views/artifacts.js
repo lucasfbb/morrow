@@ -1,6 +1,6 @@
 // Artifacts: pages, diagrams and images that Claude made, kept in the notes folder (usually
-// <area>/Artefatos/). The gallery lists them for the current area; the viewer shows one inside Morrow.
-// Pages run in a sandboxed frame served by morrow-art:// (src/main/artifacts.js): no access to Morrow or the disk.
+// <area>/Artefatos/). The gallery lists them for the current area; the viewer shows one inside Sunup.
+// Pages run in a sandboxed frame served by morrow-art:// (src/main/artifacts.js): no access to Sunup or the disk.
 import { t } from '../../core/i18n/index.js';
 import { areaOf, areaPath, inArea } from '../areas/areas.js';
 import { $, api, errMsg, esc, toast } from '../lib/dom.js';
@@ -125,7 +125,7 @@ export function renderArtifacts() {
   el.innerHTML = `<div class="art-inner">
     <div class="art-head">
       <div><h2>${esc(t('Artefatos'))}</h2>
-      <p>${esc(t('Páginas, diagramas e imagens que o Claude gerou, guardados junto das suas notas. Peça ao Claude para salvar um artefato no Morrow, ou adicione um arquivo.'))}</p></div>
+      <p>${esc(t('Páginas, diagramas e imagens que o Claude gerou, guardados junto das suas notas. Peça ao Claude para salvar um artefato no Sunup, ou adicione um arquivo.'))}</p></div>
       <button class="btn primary" id="art-add">${esc(t('Adicionar arquivo'))}</button>
     </div>
     <div class="art-tools">
@@ -147,7 +147,7 @@ export function renderArtifacts() {
   const body = el.querySelector('#art-body');
   seen.disconnect(); // the cards of the last draw are gone
   if (!list.length) {
-    body.innerHTML = `<div class="art-empty">${esc(A.loaded ? (busy ? t('Nenhum artefato com esses filtros.') : t('Nenhum artefato ainda. Quando o Claude gerar uma página ou diagrama, peça: "salva esse artefato no Morrow".')) : t('Carregando…'))}</div>`;
+    body.innerHTML = `<div class="art-empty">${esc(A.loaded ? (busy ? t('Nenhum artefato com esses filtros.') : t('Nenhum artefato ainda. Quando o Claude gerar uma página ou diagrama, peça: "salva esse artefato no Sunup".')) : t('Carregando…'))}</div>`;
   } else if (v.group) {
     // one section per folder: sorted by date they follow the list, otherwise by name; "no folder" last
     const groups = new Map();
@@ -238,7 +238,7 @@ function renderViewer(el) {
   const x = A.list.find(y => samePath(y.path, p));
   const name = x ? displayName(x) : basename(p).replace(/\.[^.]+$/, '');
   const url = `${artifactUrl(p)}?v=${A.stamp}`;
-  // pages and PDFs in a frame; a page gets a sandbox (scripts yes, Morrow and the disk no)
+  // pages and PDFs in a frame; a page gets a sandbox (scripts yes, Sunup and the disk no)
   const body = kind === 'html'
     ? `<iframe class="art-frame" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" referrerpolicy="no-referrer" src="${esc(url)}"></iframe>`
     : kind === 'pdf'

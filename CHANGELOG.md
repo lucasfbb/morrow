@@ -1,10 +1,22 @@
-# Morrow changelog
+# Sunup changelog
+
+The app was called **Morrow** until 0.34 and **Notas** until 0.3. Old entries keep the name of the time.
 
 Each version has **New** (what was added) and **Fixes** (bugs fixed), in English, followed by the
 same in Portuguese: **Novidades** and **Correções**. Keep the Portuguese part last: the update
 dialog shows the part in the app's language, and apps up to 0.14 show everything from the first
 Portuguese heading on. The notes of each GitHub release come from here. Entries up to 0.14.1 are
 only in Portuguese.
+
+## 0.35.0 · December 24, 2026
+
+### New
+- **Morrow is now Sunup.** Same app, same notes, new name: sunup is sunrise, the start of a day that is already organized. Your notes, settings, connections and Claude keep working, with nothing to do. <!-- news: today -->
+- **A new look.** New logo and icon, a night-blue dark theme and a paper light theme, orange only on the main action, blue on links and selection, and titles in a new typeface. The themes you chose, like Dracula and Nord, stay as they are. <!-- news: skip -->
+
+### Novidades
+- **O Morrow agora é Sunup.** O mesmo app, as mesmas notas, nome novo: sunup é o nascer do sol, o começo de um dia que já está organizado. Suas notas, configurações, conexões e o Claude continuam funcionando, sem você fazer nada.
+- **Visual novo.** Logo e ícone novos, tema escuro azul-noite e tema claro cor de papel, laranja só na ação principal, azul em links e seleção, e títulos com uma letra nova. Os temas que você escolheu, como Dracula e Nord, continuam iguais.
 
 ## 0.34.2 · December 15, 2026
 

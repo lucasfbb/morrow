@@ -1,6 +1,6 @@
 'use strict';
 // The MCP server for Claude Code, served by this running app over HTTP (dist/mcp-http.js, from
-// src/mcp/http.js): one server for every Claude session instead of one Morrow process per session.
+// src/mcp/http.js): one server for every Claude session instead of one Sunup process per session.
 // Listens on 127.0.0.1 only, with a random token that only Claude Code's registration knows.
 // The port and token stay in <userData>/mcp-http.json so the registration keeps working across restarts.
 const { app } = require('electron');

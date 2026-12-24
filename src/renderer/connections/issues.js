@@ -201,7 +201,7 @@ export function renderAlertsNav() {
   });
 }
 
-// aviso de organização que não liberou o app OAuth do Morrow, com o link para pedir ou conceder acesso
+// aviso de organização que não liberou o app OAuth do Sunup, com o link para pedir ou conceder acesso
 export const accessNote = (c, cls = 'g-note') => (c && c.access && c.access.orgs && c.access.orgs.length
   ? `<p class="${cls} gh-access">${esc(c.access.text || '')} <a data-act="gh-access" data-url="${esc(c.access.url || '')}">${t('Pedir ou conceder acesso')}</a></p>`
   : '');
@@ -212,12 +212,12 @@ export let issuesPick = null; // serviço escolhendo a área antes do login
 export function connRow(c) {
   if (c.busy && c.step === 'code') {
     return `<div class="conn" data-id="${c.id}"><div class="gh-code">
-      <div class="gh-code-top"><div class="spin"></div><div>${c.areaName ? t('Abrimos o GitHub no navegador. Cole este código lá (já está copiado) e autorize o Morrow com a conta da <b>{area}</b>:', { area: esc(c.areaName) }) : t('Abrimos o GitHub no navegador. Cole este código lá (já está copiado) e autorize o Morrow:')}</div></div>
+      <div class="gh-code-top"><div class="spin"></div><div>${c.areaName ? t('Abrimos o GitHub no navegador. Cole este código lá (já está copiado) e autorize o Sunup com a conta da <b>{area}</b>:', { area: esc(c.areaName) }) : t('Abrimos o GitHub no navegador. Cole este código lá (já está copiado) e autorize o Sunup:')}</div></div>
       <div class="gh-code-row"><code>${esc(c.userCode || '')}</code><button class="btn small" data-act="copy-code">${t('Copiar')}</button><button class="btn small" data-act="open-code">${t('Abrir o GitHub')}</button><button class="btn small" data-act="remove-now">${t('Cancelar')}</button></div>
     </div></div>`;
   }
   if (c.busy && c.step === 'login') {
-    return `<div class="conn" data-id="${c.id}"><div class="g-wait"><div class="spin"></div><div>${c.areaName ? t('Abrimos o {service} no seu navegador. Entre na conta da <b>{area}</b> e autorize o Morrow; depois é só voltar para cá.', { service: esc(c.name), area: esc(c.areaName) }) : t('Abrimos o {service} no seu navegador. Entre na conta e autorize o Morrow; depois é só voltar para cá.', { service: esc(c.name) })}</div><button class="btn small" data-act="remove-now">${t('Cancelar')}</button></div></div>`;
+    return `<div class="conn" data-id="${c.id}"><div class="g-wait"><div class="spin"></div><div>${c.areaName ? t('Abrimos o {service} no seu navegador. Entre na conta da <b>{area}</b> e autorize o Sunup; depois é só voltar para cá.', { service: esc(c.name), area: esc(c.areaName) }) : t('Abrimos o {service} no seu navegador. Entre na conta e autorize o Sunup; depois é só voltar para cá.', { service: esc(c.name) })}</div><button class="btn small" data-act="remove-now">${t('Cancelar')}</button></div></div>`;
   }
   const line = !c.connected ? t('O acesso expirou')
     : c.busy ? t('Sincronizando…')
@@ -238,7 +238,7 @@ export function connRow(c) {
       : `<div class="conn-owners"><em>${t('As organizações aparecem aqui depois da primeira sincronização.')}</em></div>`)
     : '';
   const write = c.service === 'github' && c.connected
-    ? `<label class="conn-write"><input type="checkbox" data-act="write"${c.write ? ' checked' : ''}><span><b>${t('Mover issues no quadro')}</b>${t('Arrastar uma issue no quadro de projeto fecha, reabre ou põe a etiqueta “in progress” nela no GitHub, com esta conta. Desligado, o Morrow só lê.')}</span></label>`
+    ? `<label class="conn-write"><input type="checkbox" data-act="write"${c.write ? ' checked' : ''}><span><b>${t('Mover issues no quadro')}</b>${t('Arrastar uma issue no quadro de projeto fecha, reabre ou põe a etiqueta “in progress” nela no GitHub, com esta conta. Desligado, o Sunup só lê.')}</span></label>`
     : '';
   const area = areaByFolder(c.area);
   return `<div class="conn${c.error || c.needsSite || !c.connected ? ' warn' : ''}" data-id="${c.id}">
@@ -296,13 +296,13 @@ export async function connectIssues(service, area, opts) {
 
 export const ISSUES_DIALOG = {
   cls: 'issues-dialog', icon: ICO_ISSUES, title: t('Issues e PRs'), sources: () => ISSUE_SOURCES,
-  lead: t('Veja no Morrow as issues atribuídas a você e os seus pull requests, separados por empresa. Aparecem na tela Hoje e, quando têm prazo, no calendário. Cada issue pode ganhar uma nota “Onde parei”.'),
-  legal: t('O Morrow só lê o Jira, o Linear e o GitHub. A exceção é a opção “Mover issues no quadro” de uma conta do GitHub, desligada até você ligar. Os nomes e logos identificam as integrações; o Morrow não tem vínculo com esses apps.'),
+  lead: t('Veja no Sunup as issues atribuídas a você e os seus pull requests, separados por empresa. Aparecem na tela Hoje e, quando têm prazo, no calendário. Cada issue pode ganhar uma nota “Onde parei”.'),
+  legal: t('O Sunup só lê o Jira, o Linear e o GitHub. A exceção é a opção “Mover issues no quadro” de uma conta do GitHub, desligada até você ligar. Os nomes e logos identificam as integrações; o Sunup não tem vínculo com esses apps.'),
 };
 export const ALERTS_DIALOG = {
   cls: 'alerts-dialog', icon: ICO_ALERT, title: t('Produção'), sources: () => ALERT_SOURCES,
-  lead: t('Veja no Morrow os alertas de produção de cada empresa: erros do Sentry e monitores e incidentes do Datadog. Aparecem no topo da tela Hoje daquele cliente, e alerta novo vira notificação do Windows (o Morrow confere a cada 5 minutos).'),
-  legal: t('Só leitura: o Morrow nunca muda nada no Sentry ou no Datadog. Os nomes e logos identificam as integrações; o Morrow não tem vínculo com esses apps.'),
+  lead: t('Veja no Sunup os alertas de produção de cada empresa: erros do Sentry e monitores e incidentes do Datadog. Aparecem no topo da tela Hoje daquele cliente, e alerta novo vira notificação do Windows (o Sunup confere a cada 5 minutos).'),
+  legal: t('Só leitura: o Sunup nunca muda nada no Sentry ou no Datadog. Os nomes e logos identificam as integrações; o Sunup não tem vínculo com esses apps.'),
 };
 export const alertsDialog = () => issuesDialog(ALERTS_DIALOG);
 export function issuesDialog(cfg = ISSUES_DIALOG) {
@@ -316,7 +316,7 @@ export function issuesDialog(cfg = ISSUES_DIALOG) {
     const cs = (S.issuesStatus.connections || []).filter(c => ids.includes(c.service));
     box.innerHTML = `<h2>${svg(cfg.icon, 18)} ${esc(cfg.title)}</h2>
       <p class="g-lead">${esc(cfg.lead)}</p>
-      ${cfg === ISSUES_DIALOG ? `<label class="conn-write"><input type="checkbox" data-act="watch"${S.config.statusNotify === false ? '' : ' checked'}><span><b>${t('Avisar quando uma issue mudar de status')}</b>${t('Jira e Linear: notificação do Windows com o status novo. O Morrow confere a cada 5 minutos enquanto está aberto, mesmo só na bandeja.')}</span></label>` : ''}
+      ${cfg === ISSUES_DIALOG ? `<label class="conn-write"><input type="checkbox" data-act="watch"${S.config.statusNotify === false ? '' : ' checked'}><span><b>${t('Avisar quando uma issue mudar de status')}</b>${t('Jira e Linear: notificação do Windows com o status novo. O Sunup confere a cada 5 minutos enquanto está aberto, mesmo só na bandeja.')}</span></label>` : ''}
       <div class="src-list dialog-body">${cfg === ISSUES_DIALOG ? phoneBlock() : ''}${cfg.sources().map(issueSourceCard).join('')}</div>
       <div class="actions"><span class="src-legal">${esc(cfg.legal)}</span>${cs.length ? `<button class="btn" data-act="sync">${t('Sincronizar tudo')}</button>` : ''}<button class="btn" data-act="close">${t('Fechar')}</button></div>`;
   };
@@ -343,7 +343,7 @@ export function issuesDialog(cfg = ISSUES_DIALOG) {
     else if (sel.matches('[data-act=filter]')) S.issuesStatus = await api.issuesUpdate(id, { filter: sel.value.trim() });
     else if (sel.matches('[data-act=write]')) {
       S.issuesStatus = await api.issuesUpdate(id, { write: sel.checked });
-      toast(sel.checked ? t('Pronto: arrastar uma issue no quadro muda ela no GitHub') : t('O Morrow voltou a só ler o GitHub desta conta'));
+      toast(sel.checked ? t('Pronto: arrastar uma issue no quadro muda ela no GitHub') : t('O Sunup voltou a só ler o GitHub desta conta'));
     }
     paint();
     loadReminders();
@@ -378,7 +378,7 @@ export function issuesDialog(cfg = ISSUES_DIALOG) {
       paint();
       connectIssues(svc, area, regionSel ? { region: regionSel.value } : {});
     } else if (act === 'remove' && c) {
-      const ok = await api.confirm(t('Desconectar {name}?', { name: c.label || c.name }), c.alerts ? t('Os alertas desta conta somem do Morrow.') : t('As issues desta conta somem do Morrow. As notas “Onde parei” continuam nas suas pastas.'), t('Desconectar'));
+      const ok = await api.confirm(t('Desconectar {name}?', { name: c.label || c.name }), c.alerts ? t('Os alertas desta conta somem do Sunup.') : t('As issues desta conta somem do Sunup. As notas “Onde parei” continuam nas suas pastas.'), t('Desconectar'));
       if (ok) { await api.issuesDisconnect(c.id); loadReminders(); }
     } else if (act === 'copy-code' && c) { navigator.clipboard.writeText(c.userCode || '').then(() => toast(t('Código copiado')), () => {}); }
     else if (act === 'open-code' && c) api.openLink(c.verifyUrl || 'https://github.com/login/device');

@@ -26,8 +26,8 @@ function createWindow() {
     minWidth: 560,
     minHeight: 360,
     show: false,
-    title: 'Morrow',
-    backgroundColor: config.themeBg || (dark ? '#13111B' : '#FBF7F2'),
+    title: 'Sunup',
+    backgroundColor: config.themeBg || (dark ? '#131726' : '#F8F9FC'),
     icon: ICON,
     autoHideMenuBar: true,
     webPreferences: {
@@ -60,7 +60,7 @@ function createWindow() {
       win.hide();
       if (!cfg.trayHintShown && Notification.isSupported()) {
         new Notification({
-          title: t('O Morrow continua aberto'),
+          title: t('O Sunup continua aberto'),
           body: t('Ele fica no ícone perto do relógio para avisar dos lembretes. Para fechar de vez, clique nele com o botão direito e escolha Sair.'),
           icon: ICON,
         }).show();

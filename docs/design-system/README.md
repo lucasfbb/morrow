@@ -1,4 +1,4 @@
-# Morrow Design System
+# Sunup Design System
 
 The starting point is [`DESIGN.md`](../../DESIGN.md), at the repository root. The details live here:
 

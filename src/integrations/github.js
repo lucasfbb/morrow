@@ -1,6 +1,6 @@
-// Conexão com o GitHub pelo login por código (device flow): o Morrow mostra um código,
+// Conexão com o GitHub pelo login por código (device flow): o Sunup mostra um código,
 // você cola no github.com e autoriza. O GitHub não aceita registro automático de apps, então o
-// Morrow usa o app OAuth "Morrow" do projeto (o Client ID é público; não há segredo no app).
+// Sunup usa o app OAuth "Sunup" do projeto (o Client ID é público; não há segredo no app).
 // O token fica criptografado pelo Windows (safeStorage), como os outros.
 
 import { t } from '../core/i18n/index.js';
@@ -9,11 +9,11 @@ import { cancelledError } from './mcp-connection.js';
 // MORROW_GITHUB_* só são usados nos testes locais (servidor falso)
 const LOGIN = process.env.MORROW_GITHUB_LOGIN || 'https://github.com';
 const API = process.env.MORROW_GITHUB_API || 'https://api.github.com';
-// Client ID do app OAuth "Morrow" (público; o login por código não usa segredo)
+// Client ID do app OAuth "Sunup" (público; o login por código não usa segredo)
 const MORROW_CLIENT_ID = 'Ov23lio2wPqExblivbF3';
 export const GITHUB_CLIENT_ID = process.env.MORROW_GITHUB_CLIENT_ID || MORROW_CLIENT_ID;
 // "repo" é o único jeito de ler PRs de repositórios privados num app OAuth (o GitHub não tem
-// permissão só de leitura para eles). O Morrow só lê, a não ser que você ligue "Mover issues no
+// permissão só de leitura para eles). O Sunup só lê, a não ser que você ligue "Mover issues no
 // quadro" na conta: aí ele fecha, reabre e etiqueta as issues que você arrasta no quadro de projeto.
 const SCOPE = 'repo';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -22,7 +22,7 @@ export function createGithubConnection({ store, openExternal, version = '0' }) {
   let auth = store.load();
   let cancelled = false;
   const save = () => store.save(auth);
-  const headers = extra => ({ Accept: 'application/json', 'Content-Type': 'application/json', 'User-Agent': `Morrow/${version}`, ...extra });
+  const headers = extra => ({ Accept: 'application/json', 'Content-Type': 'application/json', 'User-Agent': `Sunup/${version}`, ...extra });
 
   async function post(url, body) {
     const res = await fetch(url, { method: 'POST', headers: headers(), body: JSON.stringify(body) });
@@ -35,7 +35,7 @@ export function createGithubConnection({ store, openExternal, version = '0' }) {
 
   // onCode({ userCode, url }) mostra o código na tela enquanto espera a autorização
   async function login(onCode) {
-    if (!GITHUB_CLIENT_ID) throw new Error(t('Esta versão do Morrow ainda não tem o app do GitHub configurado.'));
+    if (!GITHUB_CLIENT_ID) throw new Error(t('Esta versão do Sunup ainda não tem o app do GitHub configurado.'));
     cancelled = false;
     const d = await post(`${LOGIN}/login/device/code`, { client_id: GITHUB_CLIENT_ID, scope: SCOPE });
     if (cancelled) throw cancelledError();

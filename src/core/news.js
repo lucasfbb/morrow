@@ -6,6 +6,8 @@
 
 // releases before this one are not announced
 const FROM = '0.28.0';
+// the app's name until 0.34: older items are shown with the current one
+const RENAMED = '0.35.0';
 const PLACES = ['issues', 'today', 'claude', 'meetings', 'artifacts', 'office', 'skills', 'sessions'];
 const MAX = 6;
 
@@ -55,7 +57,8 @@ function releaseItems(markdown) {
 function newsFrom(markdown, lang = 'pt-BR') {
   return releaseItems(markdown).filter(r => r.tag !== 'skip').slice(0, MAX).map(r => {
     const side = lang === 'en' || !r.pt ? r.en : r.pt;
-    return { id: r.id, version: r.version, date: r.date, go: PLACES.includes(r.tag) ? r.tag : null, title: side.title, text: side.text };
+    const name = s => (older(r.version, RENAMED) ? s.replace(/\bMorrow\b/g, 'Sunup') : s);
+    return { id: r.id, version: r.version, date: r.date, go: PLACES.includes(r.tag) ? r.tag : null, title: name(side.title), text: name(side.text) };
   });
 }
 

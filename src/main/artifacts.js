@@ -1,6 +1,6 @@
 'use strict';
 // Artifacts (src/core/artifacts.js): the list, adding files, and the morrow-art:// protocol that
-// serves them to the viewer. An artifact page runs in a sandboxed frame: it can't reach Morrow,
+// serves them to the viewer. An artifact page runs in a sandboxed frame: it can't reach Sunup,
 // Node or the disk, and the protocol only hands out files that aren't notes, from inside the notes folder.
 const { app, protocol, dialog, ipcMain } = require('electron');
 const fs = require('fs');

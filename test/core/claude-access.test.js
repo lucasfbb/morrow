@@ -132,7 +132,7 @@ test('server arguments: --root, --data, and the old form with --data only', () =
   assert.deepEqual(ca.parseServerArgs(node), { root: '', data: '' });
 });
 
-test('registration: same Morrow and folder is ok; same Morrow elsewhere is "folder"; another install is "old"', () => {
+test('registration: same Sunup and folder is ok; same Sunup elsewhere is "folder"; another install is "old"', () => {
   const want = { command: 'C:\\Morrow\\Morrow.exe', args: ['C:\\Morrow\\dist\\mcp.js', '--root', 'C:\\Notes', '--data', 'D'] };
   assert.equal(ca.registrationState(undefined, want), false);
   assert.equal(ca.registrationState({ ...want, args: [...want.args] }, want), 'ok');
@@ -150,7 +150,7 @@ test('httpRegistrationState: Claude Code talking to the running app', () => {
   assert.equal(ca.httpRegistrationState({ ...want }, want, stdio), 'ok');
   assert.equal(ca.httpRegistrationState({ type: 'http', url: 'http://127.0.0.1:50000/mcp', headers: { Authorization: 'Bearer abc' } }, want, stdio), 'stale');
   assert.equal(ca.httpRegistrationState({ ...want, headers: { Authorization: 'Bearer old' } }, want, stdio), 'stale');
-  // the old way (a Morrow process per session), this same Morrow: moved to HTTP
+  // the old way (a Sunup process per session), this same Sunup: moved to HTTP
   assert.equal(ca.httpRegistrationState({ ...stdio }, want, stdio), 'stdio');
   assert.equal(ca.httpRegistrationState({ command: stdio.command, args: [stdio.args[0], '--data', 'D'] }, want, stdio), 'stdio');
   // someone else's server under the same name: left alone

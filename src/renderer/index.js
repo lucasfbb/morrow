@@ -1,4 +1,4 @@
-// Morrow window (renderer). entry point: loads every part of the window in order and starts it.
+// Sunup window (renderer). entry point: loads every part of the window in order and starts it.
 // The order below matters: lib/lang sets the language before any module builds text with t().
 import './lib/lang.js';
 import './lib/dom.js';

@@ -1,6 +1,6 @@
 // Board of a project area: A fazer, Fazendo, Feito. The cards are the checkboxes of the area's notes
 // ("[ ]", "[/]", "[x]") and the issues of the GitHub repositories linked to the area. Moving a task
-// rewrites its checkbox in the note; GitHub issues move on GitHub (Morrow only reads them).
+// rewrites its checkbox in the note; GitHub issues move on GitHub (Sunup only reads them).
 import { t, tn } from '../../core/i18n/index.js';
 import core from '../../core/reminders/parse.js';
 import { api, errMsg, esc, toast } from '../lib/dom.js';

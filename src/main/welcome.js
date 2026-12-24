@@ -2,7 +2,7 @@
 // First note of a brand-new notes folder ("Notas/Bem-vindo.md" or "Notes/Welcome.md"), in the app's language.
 const { getLang } = require('../core/i18n');
 
-const WELCOME_MD = `# Bem-vindo ao Morrow
+const WELCOME_MD = `# Bem-vindo ao Sunup
 
 *Organização do presente e planejamento do amanhã.*
 
@@ -44,7 +44,7 @@ console.log('bloco de código com cor');
 > Clique com o botão direito na barra lateral para criar, renomear, mover para a Lixeira.
 `;
 
-const WELCOME_MD_EN = `# Welcome to Morrow
+const WELCOME_MD_EN = `# Welcome to Sunup
 
 *Organize today. Plan tomorrow.*
 

@@ -7,7 +7,7 @@ All of them are in [`src/renderer/styles/app.css`](../../src/renderer/styles/app
 | Class | When |
 | :--- | :--- |
 | `.btn` | Common action. `--panel` background, `--border-strong` border, height 32. |
-| `.btn.primary` | The main action of the context. **One per screen or dialog.** `--accent-solid`. |
+| `.btn.primary` | The main action of the context. **One per screen or dialog.** `--accent-solid` (orange) with `--accent-text` (night). |
 | `.btn.small` | Actions in card and calendar headers. Height 26. |
 | `.btn[disabled]` | Opacity .55, no cursor. |
 | `.icon-btn` | Icon only, 28×28. Always with a `title` (and an `aria-label` when the `title` doesn't describe it). |
@@ -33,8 +33,8 @@ const close = overlay(box, onClose);
 ```
 
 - `overlay()` puts the dialog in `#overlay`, closes it on an outside click (mousedown) and returns focus.
-- `--raised` background, `--border` border, radius 12, `--shadow-3`. Enters with `pop-in` (220 ms).
-- `h2` header (15 px, 600). An icon in the title uses `--accent`.
+- `--raised` background, `--border` border, radius `--r-xl` (16), `--shadow-3`. Enters with `pop-in` (220 ms).
+- `h2` header (`--font-display`, 16 px, 600). An icon in the title uses `--accent`.
 - Supporting text: `.g-lead`. Note: `.g-note`/`.g-foot` (`--faint`). Error: `.g-error` (`--danger`).
 - Actions: `.actions`, aligned right; legal text or a hint on the left in `.src-legal`.
 - Long content goes in a `.dialog-body` between the header and `.actions` (it can carry its own class too, as in `src-list dialog-body`). The title and the footer stay put and only the body scrolls, with a stable scrollbar gutter and room below the last item. A dialog without a `.dialog-body` scrolls as a whole, with `.actions` pinned at the bottom. Nothing is ever cut off: dialogs stop `--sp-6` above the bottom of the window.
@@ -49,7 +49,7 @@ const close = overlay(box, onClose);
 
 - Footer: "Skip the tour" (`.linkish`) on the left, a progress bar, Back and the primary Next / Finish. "Step n of N" on top, as text.
 - Keyboard: Esc skips, ← and → move, Tab stays inside the balloon, and app shortcuts wait until the tour closes.
-- Shown once, after the notes folder is chosen (`onboardingDone` in `config.json`; people who used Morrow before the tour existed don't get it on their own). Help › See the tour again and the About dialog replay it.
+- Shown once, after the notes folder is chosen (`onboardingDone` in `config.json`; people who used Sunup before the tour existed don't get it on their own). Help › See the tour again and the About dialog replay it.
 
 ## Lists and rows
 
@@ -114,8 +114,8 @@ Counters: `.cnt.hot` and `.cs-count.hot` (solid danger, white text), `.cnt.warn`
 - `.brand-logo` (welcome, About) and `.brand-mark` (empty screen), always as a `.brand-dark` + `.brand-light` pair:
 
 ```html
-<img class="brand-logo brand-dark" src="assets/brand/logo-dark.png" alt="Morrow">
-<img class="brand-logo brand-light" src="assets/brand/logo-light.png" alt="Morrow">
+<img class="brand-logo brand-dark" src="assets/brand/logo-dark.png" alt="Sunup">
+<img class="brand-logo brand-light" src="assets/brand/logo-light.png" alt="Sunup">
 ```
 
 ## Editor (CodeMirror)

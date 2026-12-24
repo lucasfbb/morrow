@@ -1,5 +1,5 @@
 'use strict';
-// Morrow main process: startup. Each part lives in its own module and registers its own IPC:
+// Sunup main process: startup. Each part lives in its own module and registers its own IPC:
 //   context.js   shared state (window, notes folder, config, areas, integrations)
 //   config.js    config.json          language.js  app language
 //   vault.js     the notes folder     files.js     file IPC (read, write, rename, search…)
@@ -12,7 +12,11 @@
 const { app, globalShortcut, session } = require('electron');
 const fs = require('fs');
 
-if (!app.isPackaged && process.env.NOTAS_USERDATA) app.setPath('userData', process.env.NOTAS_USERDATA);
+// The app was called Morrow until 0.34. Its data stays in %APPDATA%\Morrow: settings, connections and the
+// Claude configs already registered point there. Has to run before anything reads userData.
+app.setPath('userData', !app.isPackaged && process.env.NOTAS_USERDATA
+  ? process.env.NOTAS_USERDATA
+  : require('path').join(app.getPath('appData'), 'Morrow'));
 
 // "Usar menos memória": without the GPU process the app uses ~85 MB less; drawing goes to the processor.
 // Only before the app is ready, so it is read straight from config.json and takes effect on the next start.

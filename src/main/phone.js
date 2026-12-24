@@ -63,7 +63,7 @@ ipcMain.handle('phone:set', (e, patch = {}) => {
   return state();
 });
 ipcMain.handle('phone:test', async () => {
-  const ok = await send({ title: 'Morrow', body: t('Teste: o aviso chegou ao celular.'), url: '', tag: 'morrow-test' });
+  const ok = await send({ title: 'Sunup', body: t('Teste: o aviso chegou ao celular.'), url: '', tag: 'morrow-test' });
   return { ...state(), ok };
 });
 

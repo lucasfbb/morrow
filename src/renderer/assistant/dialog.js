@@ -15,7 +15,7 @@ export function aiWelcome() {
   const box = document.createElement('div');
   box.className = 'dialog ai-dialog ai-welcome';
   box.innerHTML = `<h2>${svg(ICO_AI, 18)} ${t('Você está usando o seu plano do ChatGPT')}</h2>
-    <p class="g-lead">${t('O que você pedir à IA no Morrow usa o seu plano do ChatGPT. Você acompanha e limita o uso nas configurações do ChatGPT.')}</p>
+    <p class="g-lead">${t('O que você pedir à IA no Sunup usa o seu plano do ChatGPT. Você acompanha e limita o uso nas configurações do ChatGPT.')}</p>
     <div class="actions"><button class="linkish" data-ai-act="usage">${t('Gerenciar uso')}</button><span class="grow"></span><button class="btn primary" data-ai-act="ok">${t('Entendi')}</button></div>`;
   const close = overlay(box);
   box.addEventListener('click', async e => {
@@ -57,9 +57,9 @@ export function aiDialog() {
     const plan = a.usage && a.usage.plan;
     const head = `<div class="ai-head"><div class="ai-logo">${svg(ICO_AI, 22)}</div><div class="ai-who"><b>ChatGPT</b><span class="${a.connected ? 'ok' : ''}">${a.connected ? esc(a.email || t('Conectado')) : t('Não conectado')}</span></div>${a.connected ? `<button class="linkish" data-ai-act="disconnect">${t('Desconectar')}</button>` : ''}</div>`;
     let secs;
-    if (a.busy === 'login') secs = `<div class="ai-sec"><div class="g-wait"><div class="spin"></div><div>${t('Abrimos o ChatGPT no navegador. Entre na sua conta e autorize o Morrow a usar o seu plano; depois é só voltar para cá.')}</div><button class="btn small" data-ai-act="cancel">${t('Cancelar')}</button></div></div>`;
-    else if (!a.connected) secs = `<div class="ai-sec"><p class="ai-muted">${t('Sem chave de API: o Morrow usa o seu plano do ChatGPT (Plus ou Pro), pelo login oficial da OpenAI para apps de código aberto. Nada é enviado sem você pedir, e cada área precisa ser liberada uma a uma.')}</p><div><button class="btn primary" data-ai-act="connect">${t('Continuar com o ChatGPT')}</button></div></div>`;
-    else if (!a.plan) secs = `<div class="ai-sec"><p class="ai-muted">${t('O Morrow precisa da sua permissão para usar o plano do ChatGPT.')}</p><div><button class="btn primary" data-ai-act="connect">${t('Autorizar o uso do plano')}</button></div></div>`;
+    if (a.busy === 'login') secs = `<div class="ai-sec"><div class="g-wait"><div class="spin"></div><div>${t('Abrimos o ChatGPT no navegador. Entre na sua conta e autorize o Sunup a usar o seu plano; depois é só voltar para cá.')}</div><button class="btn small" data-ai-act="cancel">${t('Cancelar')}</button></div></div>`;
+    else if (!a.connected) secs = `<div class="ai-sec"><p class="ai-muted">${t('Sem chave de API: o Sunup usa o seu plano do ChatGPT (Plus ou Pro), pelo login oficial da OpenAI para apps de código aberto. Nada é enviado sem você pedir, e cada área precisa ser liberada uma a uma.')}</p><div><button class="btn primary" data-ai-act="connect">${t('Continuar com o ChatGPT')}</button></div></div>`;
+    else if (!a.plan) secs = `<div class="ai-sec"><p class="ai-muted">${t('O Sunup precisa da sua permissão para usar o plano do ChatGPT.')}</p><div><button class="btn primary" data-ai-act="connect">${t('Autorizar o uso do plano')}</button></div></div>`;
     else secs = `
       <div class="ai-sec"><div class="ai-sec-t">${t('Uso do plano')}${plan && plan.planType ? `<span class="ai-plan">${esc(String(plan.planType).toUpperCase())}</span>` : ''}<span class="grow"></span><button class="linkish" data-ai-act="usage">${t('Gerenciar uso')}</button></div>${planMeters()}</div>
       <div class="ai-sec"><div class="ai-sec-t">${t('Modelo')}</div><select id="ai-model">${models.length ? models.map(m => `<option value="${esc(m.slug)}"${m.slug === a.model ? ' selected' : ''}>${esc(m.name)}</option>`).join('') : `<option>${esc(a.model || t('carregando…'))}</option>`}</select>${modelsError ? `<p class="ai-muted ai-models-err">${t('Não consegui atualizar a lista de modelos: {error}', { error: esc(modelsError) })} <button class="linkish" data-ai-act="models">${t('Tentar de novo')}</button></p>` : ''}</div>
@@ -68,9 +68,9 @@ export function aiDialog() {
     const body = box.querySelector('.dialog-body');
     const scrolled = body ? body.scrollTop : 0;
     box.innerHTML = `<h2>${svg(ICO_AI, 18)} ${t('Assistente')}</h2>
-      <p class="g-lead">${t('Escreva a daily de cada cliente e pergunte sobre as notas, atas e pendências de uma área. Sem conectar, o Morrow continua montando a daily por regras.')}</p>
+      <p class="g-lead">${t('Escreva a daily de cada cliente e pergunte sobre as notas, atas e pendências de uma área. Sem conectar, o Sunup continua montando a daily por regras.')}</p>
       <div class="dialog-body"><div class="ai-panel">${head}${secs}</div></div>
-      <div class="actions"><span class="src-legal">${t('Usa o login oficial da OpenAI. O Morrow não tem vínculo com a OpenAI.')}</span><button class="btn" data-ai-act="close">${t('Fechar')}</button></div>`;
+      <div class="actions"><span class="src-legal">${t('Usa o login oficial da OpenAI. O Sunup não tem vínculo com a OpenAI.')}</span><button class="btn" data-ai-act="close">${t('Fechar')}</button></div>`;
     box.querySelector('.dialog-body').scrollTop = scrolled;
   };
   paint();
@@ -128,7 +128,7 @@ export function aiDialog() {
       paint();
       loadModels();
     } else if (act === 'disconnect') {
-      const ok = await api.confirm(t('Desconectar o ChatGPT?'), t('O Morrow para de usar o seu plano. A daily continua funcionando por regras.'), t('Desconectar'));
+      const ok = await api.confirm(t('Desconectar o ChatGPT?'), t('O Sunup para de usar o seu plano. A daily continua funcionando por regras.'), t('Desconectar'));
       if (ok) { const r = await api.aiDisconnect(); if (r.ok) S.ai = r; paint(); }
     }
   });

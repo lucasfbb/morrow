@@ -34,7 +34,7 @@ function buildAppMenu() {
     submenu: [
       { label: t('Ver o tour de novo'), click: () => command('tour') },
       { label: t('Procurar atualizações'), click: () => command('check-update') },
-      { label: t('Sobre o Morrow'), click: () => { showWindow(); command('about'); } },
+      { label: t('Sobre o Sunup'), click: () => { showWindow(); command('about'); } },
     ],
   }]));
 }

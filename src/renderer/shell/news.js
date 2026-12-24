@@ -1,4 +1,4 @@
-// "What's new": the news are a checklist of things to try, the Morrow way. A card at the foot of the
+// "What's new": the news are a checklist of things to try, the Sunup way. A card at the foot of the
 // sidebar shows how many are left; it grows into a window in the middle of the screen and shrinks back
 // into the card. Each item, once tried, is ticked off and the ring fills. The pictures are drawn with
 // the person's own areas (names and colours), so they show their clients, not a stock screenshot.
@@ -156,7 +156,7 @@ export function newsDialog() {
   box.tabIndex = -1; // takes the focus (so Esc works) without drawing a ring on a button
   box.innerHTML = `<section class="news-side">
       <span class="news-kicker">${t('Novidades de {month}', { month: monthName(list) })}</span>
-      <h2 id="news-title">${t('O que o Morrow faz agora')}</h2>
+      <h2 id="news-title">${t('O que o Sunup faz agora')}</h2>
       <p class="news-lead">${t('O que chegou nas últimas versões. Marque cada uma indo até ela.')}</p>
       <div class="news-stage" aria-hidden="true"></div>
       <div class="news-progress"></div>

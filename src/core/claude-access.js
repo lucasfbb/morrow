@@ -63,7 +63,7 @@ function setWall(root, on, legacyConfig) {
   writeFile(root, { areas: readAccess(root, legacyConfig), ...(on ? { wall: true } : {}) });
 }
 
-// the working folders the person gave to a client (Morrow: Connections > Agent sessions)
+// the working folders the person gave to a client (Sunup: Connections > Agent sessions)
 function readFolders(root) {
   try { return JSON.parse(fs.readFileSync(fileIn(root, FOLDERS_FILE), 'utf8')).folders || {}; } catch { return {}; }
 }
@@ -199,9 +199,9 @@ function parseServerArgs(argv) {
   return { root: get('--root'), data: get('--data') };
 }
 
-// how a registered server ({ command, args }) compares with the one this Morrow would register:
-// false (none), 'ok', 'folder' (this same Morrow, but another notes folder or the old form without --root:
-// the app may fix it by itself) or 'old' (another installation of Morrow: left alone)
+// how a registered server ({ command, args }) compares with the one this Sunup would register:
+// false (none), 'ok', 'folder' (this same Sunup, but another notes folder or the old form without --root:
+// the app may fix it by itself) or 'old' (another installation of Sunup: left alone)
 function registrationState(registered, wanted) {
   if (!registered) return false;
   const args = registered.args || [];
@@ -210,8 +210,8 @@ function registrationState(registered, wanted) {
 }
 
 // Claude Code talking to the running app over HTTP (src/mcp/http.js). How a registration compares with
-// { url, headers } of this Morrow: false (none), 'ok', 'stale' (HTTP to Morrow on this machine, other port or
-// token), 'stdio' (the old way, this same Morrow: worth moving to HTTP) or 'old' (anything else: left alone)
+// { url, headers } of this Sunup: false (none), 'ok', 'stale' (HTTP to Sunup on this machine, other port or
+// token), 'stdio' (the old way, this same Sunup: worth moving to HTTP) or 'old' (anything else: left alone)
 function httpRegistrationState(registered, wanted, stdioWanted) {
   if (!registered) return false;
   if (registered.type === 'http') {

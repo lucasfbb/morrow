@@ -55,7 +55,7 @@ function request(settings, key, msg) {
   const post = (url, headers, body) => ({ url, options: { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) } });
   if (settings.channel === 'ntfy') {
     if (!validTopic(settings.topic)) return null;
-    return post(NTFY, {}, { topic: settings.topic, title: msg.title, message: msg.body || 'Morrow', ...(msg.url ? { click: msg.url } : {}) });
+    return post(NTFY, {}, { topic: settings.topic, title: msg.title, message: msg.body || 'Sunup', ...(msg.url ? { click: msg.url } : {}) });
   }
   if (settings.channel === 'url') {
     const url = cleanUrl(settings.url);

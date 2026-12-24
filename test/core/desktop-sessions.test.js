@@ -8,7 +8,7 @@ const ds = require('../../src/core/desktop-sessions');
 
 const rec = (local, cli, extra = {}) => ({ recordKind: 'ccd', sessionId: `local_${local}`, cliSessionId: cli, title: `T ${local}`, cwd: `C:/work/${local}`, ...extra });
 
-test('linkOf keeps only what Morrow needs and ignores anything unexpected', () => {
+test('linkOf keeps only what Sunup needs and ignores anything unexpected', () => {
   assert.equal(ds.linkOf(null), null);
   assert.equal(ds.linkOf({ sessionId: 'local_a' }), null);
   const l = ds.linkOf(rec('b', 'CLI-B', { spawnedFrom: { sessionId: 'local_a', title: 'x' }, priorCliSessionIds: ['OLD', 3] }));

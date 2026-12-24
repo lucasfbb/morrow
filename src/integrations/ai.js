@@ -1,4 +1,4 @@
-// IA opcional do Morrow com o plano do ChatGPT do usuário ("Continuar com o ChatGPT").
+// IA opcional do Sunup com o plano do ChatGPT do usuário ("Continuar com o ChatGPT").
 // Usa o fluxo oficial da OpenAI para apps de código aberto rodando no computador do usuário:
 // registro dinâmico do app no primeiro login (client_id=dynamic_agent_client), PKCE, retorno em
 // 127.0.0.1 e permissão "chatgpt.tokens.use.direct". Sem chave de API e sem segredo.
@@ -49,7 +49,7 @@ export function createAI({ userData, safeStorage, openExternal, onStatus = () =>
 
   const planEnabled = () => (auth.scopes || []).includes(PLAN_SCOPE);
 
-  // ---------- uso: o que o Morrow gastou e os limites que você definiu ----------
+  // ---------- uso: o que o Sunup gastou e os limites que você definiu ----------
   // A OpenAI não expõe o saldo do plano neste login; contamos os tokens de cada resposta
   // e, se a resposta trouxer os números do plano nos cabeçalhos, guardamos também.
   const usageFile = path.join(userData, 'ai-usage.json');
@@ -172,9 +172,9 @@ export function createAI({ userData, safeStorage, openExternal, onStatus = () =>
           const code = u.searchParams.get('code');
           const ok = okState && code && !err;
           res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-          res.end(`<!doctype html><html lang="${getLang()}"><meta charset="utf-8"><title>Morrow</title><body style="font-family:Segoe UI,sans-serif;background:#1b1b1f;color:#e7e5e0;display:grid;place-items:center;height:100vh;margin:0"><div style="text-align:center"><h2>${ok ? t('Pronto! O ChatGPT está conectado ao Morrow.') : t('O login não foi concluído.')}</h2><p style="color:#a29e97">${ok ? t('Pode fechar esta aba e voltar para o Morrow.') : t('Volte para o Morrow e tente de novo.')}</p></div>`);
+          res.end(`<!doctype html><html lang="${getLang()}"><meta charset="utf-8"><title>Sunup</title><body style="font-family:Segoe UI,sans-serif;background:#1b1b1f;color:#e7e5e0;display:grid;place-items:center;height:100vh;margin:0"><div style="text-align:center"><h2>${ok ? t('Pronto! O ChatGPT está conectado ao Sunup.') : t('O login não foi concluído.')}</h2><p style="color:#a29e97">${ok ? t('Pode fechar esta aba e voltar para o Sunup.') : t('Volte para o Sunup e tente de novo.')}</p></div>`);
           if (!okState) done.rej(fail('state', t('O retorno do login não confere. Tente de novo.')));
-          else if (err) done.rej(fail(err, err === 'access_denied' ? t('Você não autorizou o Morrow no ChatGPT.') : (u.searchParams.get('error_description') || err)));
+          else if (err) done.rej(fail(err, err === 'access_denied' ? t('Você não autorizou o Sunup no ChatGPT.') : (u.searchParams.get('error_description') || err)));
           else if (!code) done.rej(fail('no_code', t('O ChatGPT não devolveu o código de login.')));
           else done.res({ code, clientId: u.searchParams.get('client_id') });
         });
@@ -192,7 +192,7 @@ export function createAI({ userData, safeStorage, openExternal, onStatus = () =>
   }
 
   async function postForm(url, fields) {
-    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json', 'User-Agent': `Morrow/${version}` }, body: new URLSearchParams(fields).toString() });
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json', 'User-Agent': `Sunup/${version}` }, body: new URLSearchParams(fields).toString() });
     const text = await res.text();
     let json = {};
     try { json = text ? JSON.parse(text) : {}; } catch { /* corpo não JSON */ }
@@ -250,7 +250,7 @@ export function createAI({ userData, safeStorage, openExternal, onStatus = () =>
         code_challenge_method: 'S256',
         code_challenge: challenge,
       });
-      if (firstTime) q.set('agent_name_hint', 'Morrow');
+      if (firstTime) q.set('agent_name_hint', 'Sunup');
       if (auth.id_token) q.set('id_token_hint', auth.id_token);
       if (auth.email) q.set('login_hint', auth.email);
       openExternal(`${AUTH}/api/accounts/authorize?${q.toString()}`);
@@ -258,7 +258,7 @@ export function createAI({ userData, safeStorage, openExternal, onStatus = () =>
       stop();
       let clientId = auth.client_id;
       if (firstTime) {
-        if (!issued || issued === 'dynamic_agent_client') throw fail('registration', t('O ChatGPT não concluiu o registro do Morrow. Tente de novo.'));
+        if (!issued || issued === 'dynamic_agent_client') throw fail('registration', t('O ChatGPT não concluiu o registro do Sunup. Tente de novo.'));
         clientId = issued;
       } else if (issued && issued !== auth.client_id) {
         throw fail('registration', t('O ChatGPT devolveu outro registro do app. Tente de novo.'));
@@ -360,7 +360,7 @@ export function createAI({ userData, safeStorage, openExternal, onStatus = () =>
     const e = (body && body.error) || {};
     const code = e.code || (httpStatus === 401 ? 'unauthorized' : httpStatus === 403 ? 'forbidden' : httpStatus === 503 ? 'unavailable' : 'http_' + httpStatus);
     const msgs = {
-      subscription_sharing_usage_limit_exceeded: t('Você chegou ao limite de uso do ChatGPT para o Morrow (do plano ou deste app).'),
+      subscription_sharing_usage_limit_exceeded: t('Você chegou ao limite de uso do ChatGPT para o Sunup (do plano ou deste app).'),
       subscription_sharing_user_not_eligible: t('O seu plano ou workspace do ChatGPT não permite usar o plano neste app.'),
       subscription_sharing_usage_unavailable: t('O ChatGPT não conseguiu conferir o seu uso agora. Tente de novo em instantes.'),
       subscription_sharing_user_unavailable: t('O ChatGPT está indisponível agora. Tente de novo em instantes.'),
@@ -373,9 +373,9 @@ export function createAI({ userData, safeStorage, openExternal, onStatus = () =>
   }
 
   // ---------- respostas (Responses API em streaming) ----------
-  // instructions: orientação do app; input: texto do usuário com o contexto montado pelo Morrow.
+  // instructions: orientação do app; input: texto do usuário com o contexto montado pelo Sunup.
   async function ask({ instructions, input, onDelta = () => {}, model = null, timeout = 0 }) {
-    if (!planEnabled()) throw fail('plan_disabled', t('O Morrow não tem permissão para usar o seu plano do ChatGPT. Conecte de novo e autorize o uso do plano.'));
+    if (!planEnabled()) throw fail('plan_disabled', t('O Sunup não tem permissão para usar o seu plano do ChatGPT. Conecte de novo e autorize o uso do plano.'));
     const token = await accessToken();
     if (!auth.model) await models().catch(() => {});
     const body = {
@@ -385,7 +385,7 @@ export function createAI({ userData, safeStorage, openExternal, onStatus = () =>
       store: false,
       stream: true,
     };
-    const res = await fetch(`${API}/responses`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', Accept: 'text/event-stream', 'User-Agent': `Morrow/${version}` }, body: JSON.stringify(body), signal: timeout ? AbortSignal.timeout(timeout) : undefined });
+    const res = await fetch(`${API}/responses`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', Accept: 'text/event-stream', 'User-Agent': `Sunup/${version}` }, body: JSON.stringify(body), signal: timeout ? AbortSignal.timeout(timeout) : undefined });
     if (!res.ok) {
       const json = await res.json().catch(() => ({}));
       if (res.status === 401) { auth.expires_at = 0; save(); }

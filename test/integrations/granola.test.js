@@ -1,5 +1,5 @@
 // Granola sync against a fake Granola MCP server: a meeting caught while still recording must not
-// get stuck; once it is final, its title, summary and folder reach Morrow.
+// get stuck; once it is final, its title, summary and folder reach Sunup.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -136,7 +136,7 @@ test('a meeting still recording is not imported; once final it comes, then follo
   assert.doesNotMatch(read(rel), /### Novo|Outro título/);
 });
 
-test('a note an older Morrow left stuck with "No summary yet" is repaired and routed', async () => {
+test('a note an older Sunup left stuck with "No summary yet" is repaired and routed', async () => {
   // as 0.24 left it: in the inbox, with the notice as summary, no hash in the state
   const inbox = path.join(root, 'Reuniões a classificar');
   fs.mkdirSync(inbox, { recursive: true });
@@ -179,7 +179,7 @@ test('a note you deleted does not come back', async () => {
   assert.equal(fs.existsSync(path.join(root, rel)), false);
 });
 
-test('on the free plan the note comes without the transcript, and Morrow stops asking for a day', async () => {
+test('on the free plan the note comes without the transcript, and Sunup stops asking for a day', async () => {
   put('not_free', { title: 'Planning da Vertice', updated: '2026-12-07T16:00:00-03:00', folder: 'fol_nimbus', summary: '### Escopo\n\n- checkout' });
   fake.calls = 0;
   let r = await granola.sync();
