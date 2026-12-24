@@ -4,6 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const LICENSE_FILE = /^(licen[cs]e|copying|notice)([-._].*)?$/i;
+// packages published without their license file: the text comes from the repository they are built in
+const TEXTS = [[/^@fugood\/node-whisper-/, new URL('./licenses/whisper.node.txt', import.meta.url)]];
+const missingText = name => { const t = TEXTS.find(([re]) => re.test(name)); return t ? fs.readFileSync(t[1], 'utf8').replace(/\r\n/g, '\n').trim() : ''; };
 const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 
 /** "node_modules/a/node_modules/@b/c/dist/x.js" -> "node_modules/a/node_modules/@b/c" (null outside node_modules) */
@@ -60,7 +63,7 @@ export function collect(root, metafiles) {
       license: typeof pkg.license === 'string' ? pkg.license : pkg.license?.type || 'see the text below',
       url: pkg.homepage || (repo || '').replace(/^git\+/, '').replace(/\.git$/, '') || `https://www.npmjs.com/package/${pkg.name}`,
       author: typeof pkg.author === 'string' ? pkg.author : pkg.author?.name || '',
-      text: files.map(f => fs.readFileSync(path.join(abs, f), 'utf8').replace(/\r\n/g, '\n').trim()).join('\n\n'),
+      text: files.map(f => fs.readFileSync(path.join(abs, f), 'utf8').replace(/\r\n/g, '\n').trim()).join('\n\n') || missingText(pkg.name),
     });
   }
   return [...found.values()].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : a.version < b.version ? -1 : 1));

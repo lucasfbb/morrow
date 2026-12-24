@@ -6,7 +6,7 @@
 
 // releases before this one are not announced
 const FROM = '0.28.0';
-const PLACES = ['issues', 'today', 'claude', 'meetings', 'artifacts', 'office', 'skills', 'sessions'];
+const PLACES = ['issues', 'today', 'claude', 'meetings', 'artifacts', 'office', 'skills', 'sessions', 'button'];
 const MAX = 6;
 
 const older = (a, b) => {

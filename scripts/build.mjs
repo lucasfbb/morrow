@@ -66,14 +66,29 @@ const mcpHttp = await esbuild.context({
   metafile: true,
 });
 
+// o botão flutuante e o painel dele (janelas próprias, sem o resto da interface)
+const quick = await esbuild.context({
+  entryPoints: ['src/renderer/quick/ball.js', 'src/renderer/quick/panel.js'],
+  bundle: true,
+  outdir: 'dist/quick',
+  format: 'iife',
+  platform: 'browser',
+  target: 'chrome120',
+  minify: !watch,
+  logLevel: 'info',
+  legalComments: 'none',
+  metafile: true,
+});
+
 if (watch) {
   await renderer.watch();
   await granola.watch();
   await mcp.watch();
   await mcpHttp.watch();
+  await quick.watch();
 } else {
   const metafiles = [];
-  for (const ctx of [renderer, granola, mcp, mcpHttp]) { metafiles.push((await ctx.rebuild()).metafile); await ctx.dispose(); }
+  for (const ctx of [renderer, granola, mcp, mcpHttp, quick]) { metafiles.push((await ctx.rebuild()).metafile); await ctx.dispose(); }
   const packages = writeNotices(process.cwd(), metafiles, 'dist/THIRD-PARTY-NOTICES.txt');
   console.log(`third-party notices: ${packages.length} packages`);
 }

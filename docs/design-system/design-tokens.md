@@ -73,6 +73,7 @@ Source: [`src/renderer/styles/tokens.css`](../../src/renderer/styles/tokens.css)
 | `--highlight` | yellow 38% | yellow 28% | `==mark==`, search result |
 | `--code`, `--code-bg`, `--syn-*` | see file | see file | Inline code, blocks and syntax |
 | `--shadow-1/2/3`, `--overlay` | light shadows | darker shadows | Elevation and dialog backdrop |
+| `--shadow-float` | ink 18% | black 45% | Over other programs: the floating button and its panel |
 | `--scrollbar`, `--scrollbar-hover` | ink 20/34% | cool white 16/28% | Scrollbar (shows on hover) |
 | `--ring` | | | `0 0 0 2px var(--bg), 0 0 0 4px var(--focus)` |
 
@@ -90,7 +91,7 @@ Old aliases (`--ui`, `--prose`, `--mono`, `--shadow`) still work and point to th
 | Line height | `--lh-tight` 1.25 · `--lh-ui` 1.4 · `--lh-prose` 1.7 |
 | Controls | `--ctrl-xs` 22 · `--ctrl-sm` 26 · `--ctrl-md` 32 · `--ctrl-lg` 36 |
 | Icons | `--icon-sm` 14 · `--icon-md` 16 · `--icon-lg` 18 |
-| Dimensions | `--rail-w` 52 · `--toolbar-h` 44 · `--statusbar-h` 24 · `--side-w` 260 (user-adjustable) · `--content-w` 760 · `--tour-w` 360 (first-run tour balloon) · `--news-w` 920 and `--news-art-h` 156 ("What's new" window) · `--editor-size` 16 |
+| Dimensions | `--rail-w` 52 · `--toolbar-h` 44 · `--statusbar-h` 24 · `--side-w` 260 (user-adjustable) · `--content-w` 760 · `--tour-w` 360 (first-run tour balloon) · `--news-w` 920 and `--news-art-h` 156 ("What's new" window) · `--quick-ball` 52, `--quick-rec-w` 112 and `--quick-panel-w` 344 (floating button, listening, its panel) · `--editor-size` 16 |
 | Time | `--dur-1` 90 ms · `--dur-2` 140 ms · `--dur-3` 220 ms · `--dur-4` 420 ms · `--dur-spring` 560 ms · `--dur-spring-out` 380 ms · `--ease-out` · `--ease-in-out` |
 | Layers | `--z-rail` 3 · `--z-welcome` 20 · `--z-overlay` 30 · `--z-tour` 35 · `--z-toast` 40 |
 

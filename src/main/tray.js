@@ -32,6 +32,7 @@ function updateTrayMenu() {
     { label: t('Hoje'), click: () => command('today') },
     { label: t('Novo lembrete…  ({key})', { key: QUICK_KEY.replace('CommandOrControl', 'Ctrl') }), click: () => command('new-reminder') },
     { label: t('Calendário'), click: () => command('calendar') },
+    { label: t('Botão na tela'), type: 'checkbox', checked: require('./quick').isOn(), click: mi => require('./quick').setOn(mi.checked) },
     { type: 'separator' },
     { label: t('Abrir junto com o Windows'), type: 'checkbox', checked: loginEnabled(), enabled: app.isPackaged, click: mi => { setLogin(mi.checked); updateTrayMenu(); } },
     { label: t('Fechar a janela deixa na bandeja'), type: 'checkbox', checked: ctx.config.closeToTray !== false, click: mi => { ctx.config.closeToTray = mi.checked; saveConfig(); } },

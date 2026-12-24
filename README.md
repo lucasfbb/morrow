@@ -154,6 +154,26 @@ No card de cada cliente na tela Hoje há dois botões:
 - **Daily**: monta "Ontem, Hoje e Bloqueios" daquele cliente com as reuniões, notas, lembretes, issues, PRs e alertas. Funciona sem IA, por regras. Com o ChatGPT conectado, **Escrever com o ChatGPT** transforma isso num texto pronto para falar na call ou colar no Slack.
 - **Perguntar**: "o que combinamos sobre o prazo da API?". O ChatGPT responde só com as notas, atas e pendências daquela área e diz de qual nota tirou a resposta.
 
+#### O botão na tela
+
+Um botão do Sunup que fica por cima de todos os programas, para você não parar o que está fazendo. Ele vem desligado: ligue em **Assistente › Botão na tela**.
+
+<img src="docs/botao.png" alt="O botão do Sunup, a caixa para escrever o pedido, o recibo do lembrete criado com Desfazer e a pergunta de qual cliente" width="100%">
+
+- **Clique e escreva**, ou aperte `Ctrl+Alt+S` de qualquer programa: "me lembra amanhã às nove de cobrar o QA", "anota no deploy que a flag só liga depois da migração", "o que eu tenho para hoje?".
+- **Segure e fale**, e solte para enviar.
+- O ChatGPT entende e o Sunup faz na hora: lembrete, tarefa, nota nova, mudança numa nota ou resposta. Um cartão mostra o que mudou e em qual cliente, com **Desfazer**. Se não der para saber de qual cliente é, ele pergunta.
+- Ele só lê e escreve nas áreas liberadas para a IA, nunca apaga uma nota e some quando você compartilha a tela.
+
+**A voz vira texto no seu computador.** O áudio não é enviado para ninguém: só o texto do pedido vai para o ChatGPT. Quem transcreve é o [Whisper](https://github.com/ggml-org/whisper.cpp), num arquivo que não vem no instalador. Na primeira vez que você segura o botão, o Sunup oferece o download, uma vez só, e sugere o tamanho certo para o seu computador:
+
+| Arquivo | Para quem | Uma frase curta leva |
+| :--- | :--- | :--- |
+| Completo, 547 MB | Placa de vídeo dedicada | uns 3 segundos |
+| Menor, 181 MB | Vídeo integrado no processador | de 3 a 6 segundos |
+
+Sem nenhum vídeo compatível a voz ainda funciona, mas leva perto de meio minuto, e o Sunup avisa. O arquivo pode ser trocado ou apagado no Assistente.
+
 #### Conectar o ChatGPT
 
 Clique em **Assistente**, no rodapé da barra lateral, e em **Continuar com o ChatGPT**. O navegador abre, você entra na sua conta e autoriza. O Sunup usa o **login oficial da OpenAI para apps de código aberto** ("Sign in with ChatGPT"): não tem chave de API, o consumo sai do seu plano (Plus ou Pro) e você acompanha e limita o uso do Sunup nas configurações do ChatGPT. Dá para escolher o modelo no próprio Assistente.
@@ -166,7 +186,7 @@ Esses números vêm do **Codex** instalado no seu computador (o app do Codex ou 
 
 #### Privacidade
 
-Cada área precisa ser liberada uma a uma, e todas começam desligadas: só o que é daquela área vai para o ChatGPT, e só quando você pede. Confira o contrato de cada cliente (NDA) antes de ligar. Sunup não tem vínculo com a OpenAI.
+Cada área precisa ser liberada uma a uma, e todas começam desligadas: só o que é daquela área vai para o ChatGPT, e só quando você pede. O botão na tela segue a mesma lista, para ler e para escrever, e o áudio da sua voz nunca sai do computador. Confira o contrato de cada cliente (NDA) antes de ligar. Sunup não tem vínculo com a OpenAI.
 
 ### 👾 O Escritório das suas sessões do Claude Code e do Codex
 
@@ -400,7 +420,7 @@ As suas notas, não. O app só lê e escreve arquivos na pasta que você escolhe
 
 A única conversa com a internet é com as integrações que você mesmo conectar (Granola, Jira, Linear, GitHub, Sentry, Datadog): o Sunup busca nelas as suas reuniões, issues, PRs e alertas, direto do seu computador, e nunca envia as suas notas para elas.
 
-A exceção é o **Assistente**, se você conectar o ChatGPT: quando você pede uma daily ou faz uma pergunta numa área que você liberou, as notas e pendências daquela área vão para a OpenAI para gerar a resposta. Áreas não liberadas nunca são enviadas.
+A exceção é o **Assistente**, se você conectar o ChatGPT: quando você pede uma daily, faz uma pergunta ou usa o botão na tela, o seu pedido e o que for preciso das notas e pendências das áreas que você liberou vão para a OpenAI para gerar a resposta. O áudio da sua voz não vai: ele vira texto no seu computador. Áreas não liberadas nunca são enviadas.
 
 O mesmo vale para o **Claude**, se você conectar: ele só lê as áreas que você liberar para ele, e o que ele lê vai para a Anthropic.
 </details>

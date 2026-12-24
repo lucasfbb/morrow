@@ -29,6 +29,7 @@ function applyLang(pref) {
   if (app.isReady()) {
     require('./menu').buildAppMenu();
     require('./tray').updateTrayMenu();
+    require('./quick').reload();
   }
 }
 

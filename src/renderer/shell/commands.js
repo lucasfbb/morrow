@@ -1,5 +1,6 @@
 // commands from the main process (tray, menus, notifications)
 import { aboutDialog } from '../dialogs/about.js';
+import { aiDialog } from '../assistant/dialog.js';
 import { overlay } from '../dialogs/overlay.js';
 import { reminderDialog } from '../dialogs/reminder.js';
 import { reminderAlert } from '../dialogs/reminder-alert.js';
@@ -8,6 +9,7 @@ import { $, api } from '../lib/dom.js';
 import { editLine } from '../reminders/actions.js';
 import { loadReminders } from '../reminders/data.js';
 import { setLanguage } from '../theme/theme-dialog.js';
+import { openFile } from '../notes/open.js';
 import { startTour } from './tour.js';
 import { setView } from '../views/view.js';
 
@@ -22,6 +24,8 @@ api.onCommand((name, payload) => {
   else if (name === 'calendar') setView('calendar');
   else if (name === 'today') setView('today');
   else if (name === 'reminder-alert' && payload) reminderAlert(payload);
+  else if (name === 'open-note' && payload) openFile(payload).then(() => setView('notes'));
+  else if (name === 'assistant') aiDialog({ at: payload });
   else if (name === 'update') updateDialog();
   else if (name === 'about') aboutDialog();
   else if (name === 'tour') startTour();

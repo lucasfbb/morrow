@@ -14,11 +14,11 @@ Include the Sunup version, steps to reproduce and the impact. You'll get an answ
 
 - As notas ficam só no computador do usuário; o Sunup não tem servidor, conta nem telemetria.
 - Credenciais das integrações (Granola, Jira, Linear, GitHub, Sentry, Datadog, ChatGPT) ficam criptografadas pelo Windows (`safeStorage`) na pasta de dados do app.
-- Interessam em especial: vazamento dessas credenciais, execução de código a partir de uma nota ou link (o editor renderiza Markdown e HTML com DOMPurify), escrita fora da pasta de notas, o servidor MCP ler ou mudar notas de uma área não liberada e o mecanismo de atualização.
+- Interessam em especial: vazamento dessas credenciais, execução de código a partir de uma nota ou link (o editor renderiza Markdown e HTML com DOMPurify), escrita fora da pasta de notas, o servidor MCP ou o botão na tela ler ou mudar notas de uma área não liberada, o áudio da voz sair do computador e o mecanismo de atualização.
 
 - Notes stay only on the user's computer; Sunup has no server, account or telemetry.
 - Integration credentials (Granola, Jira, Linear, GitHub, Sentry, Datadog, ChatGPT) are encrypted by Windows (`safeStorage`) in the app's data folder.
-- Of particular interest: leaking those credentials, running code from a note or link (the editor renders Markdown and HTML with DOMPurify), writing outside the notes folder, the MCP server reading or changing notes of an area that isn't shared, and the update mechanism.
+- Of particular interest: leaking those credentials, running code from a note or link (the editor renders Markdown and HTML with DOMPurify), writing outside the notes folder, the MCP server or the floating button reading or changing notes of an area that isn't shared, the voice recording leaving the computer, and the update mechanism.
 
 ## Versões com correção / Supported versions
 

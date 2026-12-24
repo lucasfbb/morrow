@@ -56,6 +56,7 @@ async function askRestart() {
 ipcMain.handle('config:set', (e, key, value) => {
   ctx.config[key] = value;
   saveConfig();
+  if (key === 'theme') require('./quick').refreshLook();
 });
 
 ipcMain.handle('dialog:confirm', async (e, message, detail, okLabel) => {

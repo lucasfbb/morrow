@@ -838,6 +838,9 @@ img.mark.card { width: 22px; height: 22px; border-radius: 6px; margin-right: 8px
 .meter em { font-style: normal; font-size: var(--fs-xs); color: var(--faint); }
 .ai-check { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-md); font-weight: 400; color: var(--text); cursor: pointer; }
 .ai-check input { width: auto; flex: none; margin: 0; }
+.quick-acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.quick-bar { height: 6px; border-radius: var(--r-pill); background: var(--sunken); overflow: hidden; }
+.quick-bar i { display: block; height: 100%; border-radius: var(--r-pill); background: var(--accent-2); transition: width var(--dur-4) linear; }
 .claude-dialog .ai-check { margin-top: 8px; }
 .ai-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .ai-chips .own { display: flex; align-items: center; gap: 7px; padding: 5px 11px 5px 8px; border: 1px solid var(--border-strong); border-radius: var(--r-pill); background: var(--panel); cursor: pointer; white-space: nowrap; font-size: var(--fs-md); transition: border-color var(--dur-1) var(--ease-out); }
@@ -1461,6 +1464,11 @@ body.view-artifacts #artifacts { display: flex; flex-direction: column; }
 .news-item .news-txt > span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .ns-toast { display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-3); background: var(--panel); border: 1px solid var(--border-strong); border-left: 3px solid var(--c); border-radius: var(--r-md); box-shadow: var(--shadow-1); }
 .ns-toast b { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-strong); }
+.ns-quick { display: flex; align-items: center; gap: var(--sp-3); }
+.ns-quick .ns-toast { flex: 1; min-width: 0; border-left-width: 1px; border-left-color: var(--border-strong); }
+.ns-ball { flex: none; display: grid; place-items: center; width: var(--quick-ball); height: var(--quick-ball); border: 1px solid var(--border-strong); border-radius: 50%; background: var(--panel); box-shadow: var(--shadow-1); }
+.ns-ball svg { width: 30px; fill: var(--text-strong); }
+.ns-ball .sun { fill: var(--sunup-sun); }
 .ns-toast em { font-style: normal; color: var(--faint); font-size: var(--fs-sm); }
 .ns-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); align-items: start; }
 .ns-board > div { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }

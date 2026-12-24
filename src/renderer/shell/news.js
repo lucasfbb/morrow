@@ -8,6 +8,7 @@ import changelog from '../../../CHANGELOG.md';
 import news from '../../core/news.js';
 import { getLang, locale, t, tn } from '../../core/i18n/index.js';
 import motion from '../../core/spring.js';
+import { aiDialog } from '../assistant/dialog.js';
 import { claudeDialog } from '../connections/claude.js';
 import { issuesDialog } from '../connections/issues.js';
 import { meetingsDialog } from '../connections/meetings.js';
@@ -36,6 +37,7 @@ const PLACES = {
   office: { where: () => t('Escritório'), go: () => setView('office') },
   skills: { where: () => t('Fábrica de skills'), go: () => setView('skills') },
   sessions: { where: () => t('Sessões dos agentes'), go: () => sessionsDialog() },
+  button: { where: () => t('Assistente › Botão na tela'), go: () => aiDialog({ at: 'button' }) },
 };
 const items = () => news.newsFrom(changelog, getLang()).map(n => ({ ...n, key: n.id, place: n.go, ...(PLACES[n.go] || { where: () => n.version, go: null }) }));
 
@@ -94,6 +96,9 @@ const PICTURES = {
   sessions: cs => `<div class="ns-list">${cs.map((a, i) => `<div class="ns-row" style="--c:${a.c}"><i class="ns-dot"></i><b>${esc(a.name)}</b>
       <span>${[t('corrigindo o teste do login'), t('quer saber qual banco usar'), t('terminou o resumo da semana')][i]}</span>
       ${st(['run', 'wait', ''][i], [t('trabalhando'), t('espera você'), t('parada')][i])}</div>`).join('')}</div>`,
+  button: cs => `<div class="ns-quick"><div class="ns-toast" style="--c:${cs[0].c}"><em>“${t('Me lembra amanhã às nove de cobrar os testes')}”</em>
+      <b>${t('Lembrete criado')}</b><span>${t('Cobrar os testes')}</span><em class="ns-row"><i class="ns-dot"></i>${esc(cs[0].name)}</em></div>
+    <span class="ns-ball"><svg viewBox="2 6 60 56" aria-hidden="true"><path class="sun" d="M10 28a22 22 0 0 1 44 0z"/><rect x="2" y="33" width="60" height="7" rx="3.5"/><rect x="12" y="44" width="40" height="7" rx="3.5"/><rect x="22" y="55" width="20" height="7" rx="3.5"/></svg></span></div>`,
 };
 
 // ---------- the card in the sidebar ----------
