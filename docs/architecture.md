@@ -8,6 +8,7 @@ src/
 ├─ main/            Electron main process (Node, CommonJS). Loaded as is, not bundled.
 ├─ core/            Pure logic: no Electron, no network. Used by main, integrations and the window. Tested in test/core.
 ├─ mcp/             MCP server: Claude reads and fills in the notes. No Electron, no network. Bundled to dist/mcp.js.
+│                   Its tools (tools.js, vault.js) are also what the floating button's agent uses.
 ├─ integrations/    Network and sign-in (MCP, OAuth, GitHub, ChatGPT). Bundled to dist/integrations.js.
 └─ renderer/        The window (ES modules). Bundled to dist/renderer.js; index.html and styles/ load as they are.
 test/core, test/mcp Tests for src/core and src/mcp (node:test).
@@ -17,9 +18,10 @@ build/              Installer and window icons.
 docs/               Screenshots, brand kit, design system and this file.
 ```
 
-`npm run build` (`scripts/build.mjs`, esbuild) writes `dist/renderer.js`, `dist/integrations.js`, `dist/mcp.js` and `dist/mcp-http.js`, plus `dist/THIRD-PARTY-NOTICES.txt` (the license of every package in the app, by `scripts/third-party.mjs`; installed next to `Sunup.exe`).
-The installer ships `src/main`, `src/core`, `src/renderer/index.html`, `src/renderer/styles`, `dist`,
-`assets` and `build/icon.png` (see `build.files` in `package.json`).
+`npm run build` (`scripts/build.mjs`, esbuild) writes `dist/renderer.js`, `dist/quick/` (the floating button's two pages), `dist/integrations.js`, `dist/mcp.js` and `dist/mcp-http.js`, plus `dist/THIRD-PARTY-NOTICES.txt` (the license of every package in the app, by `scripts/third-party.mjs`; installed next to `Sunup.exe`).
+The installer ships `src/main`, `src/core`, `src/renderer/index.html`, `src/renderer/quick/*.html`, `src/renderer/styles`, `dist`,
+`assets` and `build/icon.png` (see `build.files` in `package.json`). The speech engine (`@fugood/node-whisper-*`, native code,
+optional dependencies) stays out of `app.asar` (`asarUnpack`).
 
 ## How the pieces talk
 
@@ -56,6 +58,8 @@ The installer ships `src/main`, `src/core`, `src/renderer/index.html`, `src/rend
 | `window.js` | The window, close-to-tray, text context menu, `command()` to the window |
 | `tray.js`, `menu.js` | Tray icon menu, app menu (View → Language, Help) |
 | `settings.js` | Settings IPC, confirm dialogs, native context menus |
+| `quick/` | The floating button. `index.js`: what it is doing (idle, listening, thinking, done, asking, error), what the panel shows, the shortcut, the IPC. `windows.js`: the button's and the panel's windows (on top, never in a screen capture, the button never takes the focus), dragging and docking. `preload.js`: `window.quick`, the bridge of those two pages |
+| `voice/` | Speech to text on this computer. `index.js`: which model is here, downloading, getting ready, transcribing. `download.js`: resumable download checked by SHA-256. `worker.js`: Whisper in a process of its own (`utilityProcess`), closed after 3 idle minutes |
 | `smoke.js` | Local test script (`NOTAS_SMOKE`) |
 | `welcome.js` | First note of a new notes folder |
 | `preload.js` | `window.notas`: the only bridge between the window and the main process |
@@ -72,13 +76,17 @@ The installer ships `src/main`, `src/core`, `src/renderer/index.html`, `src/rend
 | `codex-sessions.js` | Reads Codex conversations (`~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl`, or `.jsonl.zst` once compressed) into the same state, so the summary, notes and folder rules are shared |
 | `vault-files.js` | Which files are notes, names, walking the notes folder, reading `areas.json` (main process and MCP server) |
 | `merge.js` | A note changed in the editor and on disk at the same time |
+| `quick-agent.js`, `quick-place.js` | The floating button: what the model is told, the receipt and undoing it; where the button and its panel go on the screen |
+| `voice.js` | The Whisper files one can choose and which suits the computer, the hint with the area names, cleaning the transcript |
 | `updates.js` | Release notes shown in the update dialog, version comparison |
 
 ## src/integrations — network
 
 `index.js` exports `createGranola`, `createIssues`, `createAI`. `mcp-connection.js` is the MCP client with
 OAuth (Granola, Jira, Linear, Sentry, Datadog); `github.js` is GitHub's device sign-in; `ai.js` is the
-ChatGPT plan sign-in and the Responses API; `codex-limits.js` reads the plan limits through Codex;
+ChatGPT plan sign-in and the Responses API; `agent.js` is the floating button's agent: it gives ChatGPT the
+tools of `src/mcp/tools.js`, runs what it calls in the areas open to the AI, stops to ask which area when it has to, and can undo;
+`codex-limits.js` reads the plan limits through Codex;
 `claude-sessions.js` follows the Claude Code and Codex sessions on this computer (folder watchers + a check every
 minute, offsets cached in `.sunup/claude-sessions-cache.json`, folder → area rules in `.sunup/claude-sessions.json`;
 each agent off until turned on, `config.claudeSessions` and `config.codexSessions`). Codex titles come from its
@@ -103,6 +111,20 @@ so it works with the app closed. Registrations from before `--root` pass only `-
 - It never deletes, moves or renames. Changes are made one at a time (`claude.lock`) and logged in `.sunup/claude-log.jsonl`, in the notes folder.
 - The window picks the changes up from the folder watcher; `absorbExternal()` (`editor/save.js`) merges them into a note being typed in.
 
+## The floating button, from a voice to a receipt
+
+1. `renderer/quick/ball.js` records while the button is held and hands over 16 kHz samples; `main/voice` turns them into text
+   in the worker process. Nothing of the sound is written to disk or sent.
+2. `main/quick/index.js` gives the text to `integrations/agent.js`, which asks ChatGPT with the tools of `mcp/tools.js`.
+   `mcp/vault.js` applies them with the areas open to the AI (`config.aiAreas`), under the same path rules as Claude.
+3. Each change comes back as before/after text, which becomes the receipt. Undo takes out only the lines the button wrote,
+   so what the person typed since then stays; when both touched the same lines, it says so and leaves the note alone.
+
+Whisper's files come from `huggingface.co/ggerganov/whisper.cpp`, only when the person asks, to `<userData>/voice`. After the
+download the engine runs twice on silence: once so the graphics driver compiles and keeps its shaders (10 s that would otherwise be in the
+first request), once to measure this computer (`config.voicePace`), which decides the shorter audio window and the warning.
+To test with local files: `SUNUP_VOICE_TEST='{"source":"http://127.0.0.1:1234/"}'` (outside the installer only).
+
 ## src/renderer — the window
 
 `index.js` imports every part in order (`lib/lang.js` first: it sets the language before any text is
@@ -119,9 +141,10 @@ built) and then starts the app.
 | `dialogs/` | `overlay()` and every dialog: quick open/search, reminder, area, about, update… |
 | `connections/` | Meetings (Granola), Issues and PRs, Production alerts, Claude (MCP), Claude Code and Codex sessions |
 | `assistant/` | The ChatGPT Assistant: state and usage, context sent to the AI, daily, ask, settings |
+| `quick/` | The floating button's own two pages (`ball.html`, `panel.html`): the button and its microphone, the panel beside it. Bundled apart, they talk to `src/main/quick` |
 | `theme/` | Themes (`themes.js`) and the Theme and language dialog |
 | `shell/` | The window's top strip (`titlebar.js`: the window has no title bar; the CSS makes the strip drag it and Windows draws the three buttons over it), layout, keyboard shortcuts, toolbar buttons, commands from the main process, the first-run tour and "What's new" (`news.js`: sidebar card and the window it grows into; the motion is `src/core/spring.js`) |
-| `styles/` | `tokens.css` (Design System) and `app.css` (components) |
+| `styles/` | `tokens.css` (Design System), `app.css` (components) and `quick.css` (the floating button's pages) |
 
 Rules for modules in the window:
 

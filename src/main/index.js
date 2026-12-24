@@ -7,6 +7,7 @@
 //   claude.js    Claude (MCP): access per area, connecting Claude Code
 //   skills.js    skill factory: Claude Code and Codex skills on this computer
 //   integrations.js  Granola, issues/PRs/alerts, ChatGPT    updater.js  updates from GitHub
+//   quick/       the floating button and its panel        voice/     speech to text on this computer
 //   window.js    the window           tray.js / menu.js  tray icon and app menu
 //   settings.js  settings, dialogs, context menus          smoke.js  local test script
 //   old-name.js  the data folder, and what versions with the old name left
@@ -43,6 +44,7 @@ require('./content');
 require('./board');
 require('./youtube');
 require('./settings');
+const quick = require('./quick');
 
 setChromiumLocale();
 // Instalado, o atalho do menu Iniciar usa este id e as notificações aparecem com o nome do app.
@@ -75,6 +77,7 @@ if (!app.requestSingleInstanceLock()) {
     try { session.defaultSession.setSpellCheckerLanguages(['pt-BR', 'en-US']); } catch { /* idioma indisponível */ }
     buildAppMenu();
     createWindow();
+    quick.setup();
     // the MCP server for Claude Code, one for every session (src/main/mcp-http.js)
     require('./mcp-http').startMcpHttp().then(() => require('./claude').syncRegistration());
   });

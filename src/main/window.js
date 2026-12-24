@@ -100,7 +100,10 @@ function createWindow() {
       }
     }
   });
-  win.on('closed', () => { if (ctx.win === win) ctx.win = null; });
+  win.on('closed', () => {
+    if (ctx.win === win) ctx.win = null;
+    require('./quick').stop(); // the app only ends when no window is left
+  });
   // coming back to the window brings the issues and PRs up to date (at most every 3 minutes)
   win.on('focus', () => require('./integrations').syncIssuesIfStale());
 

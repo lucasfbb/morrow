@@ -6,6 +6,18 @@ dialog shows the part in the app's language, and apps up to 0.14 show everything
 Portuguese heading on. The notes of each GitHub release come from here. Entries up to 0.14.1 are
 only in Portuguese.
 
+## 0.36.0 · December 24, 2026
+
+### New
+- **A Sunup button on your screen.** It stays on top of every program. Click it and type, and your ChatGPT does it inside Sunup right away: a reminder, a task, a new note, a line in a note you already have, or an answer about your day. A card shows what changed and in which client, with Undo. If it can't tell which client it is, it asks. Drag it anywhere, or press Ctrl+Alt+S from any program. It starts off: turn it on in the Assistant. <!-- news: button -->
+- **Hold the button and talk.** Your voice becomes text on your own computer: the sound is never sent anywhere. The first time, Sunup offers to download the voice file, once (547 MB, or 181 MB for simpler computers), and suggests the right one for yours. You can delete it whenever you want. <!-- news: button -->
+- **Good to know about the button.** It only reads and writes in the areas you opened to the AI in the Assistant, it never deletes a note, and it disappears when you share your screen. <!-- news: skip -->
+
+### Novidades
+- **Um botão do Sunup na sua tela.** Ele fica por cima de todos os programas. Clique e escreva, e o seu ChatGPT faz na hora dentro do Sunup: um lembrete, uma tarefa, uma nota nova, uma linha numa nota que já existe ou uma resposta sobre o seu dia. Um cartão mostra o que mudou e em qual cliente, com Desfazer. Se não der para saber de qual cliente é, ele pergunta. Arraste para onde quiser, ou aperte Ctrl+Alt+S de qualquer programa. Ele vem desligado: ligue no Assistente.
+- **Segure o botão e fale.** A sua voz vira texto no seu próprio computador: o áudio não é enviado para lugar nenhum. Na primeira vez, o Sunup oferece baixar o arquivo da voz, uma vez só (547 MB, ou 181 MB para computadores mais simples), e sugere o certo para o seu. Dá para apagar quando quiser.
+- **Bom saber sobre o botão.** Ele só lê e escreve nas áreas que você liberou para a IA no Assistente, nunca apaga uma nota e some quando você compartilha a tela.
+
 ## 0.35.1 · December 24, 2026
 
 ### New

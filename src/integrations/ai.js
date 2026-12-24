@@ -373,26 +373,25 @@ export function createAI({ userData, safeStorage, openExternal, onStatus = () =>
   }
 
   // ---------- respostas (Responses API em streaming) ----------
-  // instructions: orientação do app; input: texto do usuário com o contexto montado pelo Sunup.
-  async function ask({ instructions, input, onDelta = () => {}, model = null, timeout = 0 }) {
+  // One request. body: what the caller adds to it (instructions, input, tools…).
+  // Returns { text, items }: the text and every finished output item (messages, reasoning, function calls).
+  async function stream(body, { onDelta = () => {}, signal } = {}) {
     if (!planEnabled()) throw fail('plan_disabled', t('O Sunup não tem permissão para usar o seu plano do ChatGPT. Conecte de novo e autorize o uso do plano.'));
     const token = await accessToken();
     if (!auth.model) await models().catch(() => {});
-    const body = {
-      model: model || auth.model || 'gpt-5',
-      instructions,
-      input: [{ role: 'user', content: input }],
-      store: false,
-      stream: true,
-    };
-    const res = await fetch(`${API}/responses`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', Accept: 'text/event-stream', 'User-Agent': `Sunup/${version}` }, body: JSON.stringify(body), signal: timeout ? AbortSignal.timeout(timeout) : undefined });
+    const res = await fetch(`${API}/responses`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', Accept: 'text/event-stream', 'User-Agent': `Sunup/${version}` },
+      body: JSON.stringify({ ...body, model: body.model || auth.model || 'gpt-5', store: false, stream: true }),
+      signal,
+    });
     if (!res.ok) {
       const json = await res.json().catch(() => ({}));
       if (res.status === 401) { auth.expires_at = 0; save(); }
-      throw apiError(res.status, json);
+      throw Object.assign(apiError(res.status, json), { status: res.status, param: (json.error && json.error.param) || null, raw: String((json.error && json.error.message) || json.detail || '') });
     }
     try { recordPlanHeaders(res.headers); } catch { /* informativo */ }
-    let text = '', completed = false, buffer = '', usage = null;
+    let text = '', completed = false, buffer = '', usage = null, items = [];
     const decoder = new TextDecoder();
     for await (const chunk of res.body) {
       buffer += decoder.decode(chunk, { stream: true });
@@ -405,8 +404,12 @@ export function createAI({ userData, safeStorage, openExternal, onStatus = () =>
         let ev;
         try { ev = JSON.parse(data); } catch { continue; }
         if (ev.type === 'response.output_text.delta' && ev.delta) { text += ev.delta; onDelta(ev.delta); }
-        else if (ev.type === 'response.completed') { completed = true; usage = ev.response && ev.response.usage; }
-        else if (ev.type === 'codex.rate_limits') { try { recordPlanEvent(ev); } catch { /* informativo */ } }
+        else if (ev.type === 'response.output_item.done' && ev.item) items.push(ev.item);
+        else if (ev.type === 'response.completed') {
+          completed = true;
+          usage = ev.response && ev.response.usage;
+          if (!items.length && ev.response && Array.isArray(ev.response.output)) items = ev.response.output;
+        } else if (ev.type === 'codex.rate_limits') { try { recordPlanEvent(ev); } catch { /* informativo */ } }
         else if (ev.type === 'response.failed' || ev.type === 'error') {
           const err = (ev.response && ev.response.error) || ev.error || ev;
           throw apiError(429, { error: err });
@@ -419,8 +422,14 @@ export function createAI({ userData, safeStorage, openExternal, onStatus = () =>
     try { recordUsage(usage); } catch { /* informativo */ }
     emit({});
     refreshPlan().catch(() => {});
-    return text;
+    return { text, items };
   }
 
-  return { status, connect, cancelLogin, disconnect, models, setModel, setWelcomed, setLimits, refreshPlan, ask, usageUrl: USAGE_URL };
+  // instructions: orientação do app; input: texto do usuário com o contexto montado pelo Sunup.
+  async function ask({ instructions, input, onDelta = () => {}, model = null, timeout = 0 }) {
+    const r = await stream({ model, instructions, input: [{ role: 'user', content: input }] }, { onDelta, signal: timeout ? AbortSignal.timeout(timeout) : undefined });
+    return r.text;
+  }
+
+  return { status, connect, cancelLogin, disconnect, models, setModel, setWelcomed, setLimits, refreshPlan, ask, stream, usageUrl: USAGE_URL };
 }

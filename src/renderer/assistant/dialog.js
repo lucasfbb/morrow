@@ -3,6 +3,7 @@ import { t, tn } from '../../core/i18n/index.js';
 import { cheapModel } from '../../core/meeting-tasks.js';
 import { loadReminders } from '../reminders/data.js';
 import { areaMark } from '../areas/areas.js';
+import { loadQuick, quickBlock, quickChange, quickClick, watchQuick } from './quick.js';
 import { aiAllowed, aiKey, areaName, renderAiNav, resetText, setAiAllowed, usageRing } from './state.js';
 import { overlay } from '../dialogs/overlay.js';
 import { api, esc, toast } from '../lib/dom.js';
@@ -33,7 +34,8 @@ export function planMeters() {
   return `<div class="meters">${plan.primary ? meter(t('Janela de {h} horas', { h: plan.primary.windowMinutes ? Math.round(plan.primary.windowMinutes / 60) : 5 }), plan.primary) : ''}${plan.secondary ? meter(t('Semanal'), plan.secondary) : ''}</div>`;
 }
 
-export function aiDialog() {
+// at: the section to open on ('button', from the floating button's menu)
+export function aiDialog({ at } = {}) {
   const box = document.createElement('div');
   box.className = 'dialog meetings-dialog ai-dialog';
   let models = (S.ai && S.ai.models) || [];
@@ -63,19 +65,21 @@ export function aiDialog() {
     else secs = `
       <div class="ai-sec"><div class="ai-sec-t">${t('Uso do plano')}${plan && plan.planType ? `<span class="ai-plan">${esc(String(plan.planType).toUpperCase())}</span>` : ''}<span class="grow"></span><button class="linkish" data-ai-act="usage">${t('Gerenciar uso')}</button></div>${planMeters()}</div>
       <div class="ai-sec"><div class="ai-sec-t">${t('Modelo')}</div><select id="ai-model">${models.length ? models.map(m => `<option value="${esc(m.slug)}"${m.slug === a.model ? ' selected' : ''}>${esc(m.name)}</option>`).join('') : `<option>${esc(a.model || t('carregando…'))}</option>`}</select>${modelsError ? `<p class="ai-muted ai-models-err">${t('Não consegui atualizar a lista de modelos: {error}', { error: esc(modelsError) })} <button class="linkish" data-ai-act="models">${t('Tentar de novo')}</button></p>` : ''}</div>
-      <div class="ai-sec"><div class="ai-sec-t">${t('Áreas que a IA pode ler')}</div><div class="ai-chips">${groups.map(g => `<label class="own"><input type="checkbox" data-ai-area="${esc(aiKey(g))}"${aiAllowed(g) ? ' checked' : ''}>${g ? areaMark(g, 'mark conn-mark') : ''}${esc(areaName(g))}</label>`).join('')}</div><p class="ai-muted">${t('Todas começam desligadas. Só o que é de uma área liberada vai para o ChatGPT, e só quando você pede ou liga as tarefas das reuniões, abaixo. Confira o contrato de cada cliente (NDA) antes.')}</p></div>${meetingTasks(a)}`;
+      <div class="ai-sec"><div class="ai-sec-t">${t('Áreas liberadas para a IA')}</div><div class="ai-chips">${groups.map(g => `<label class="own"><input type="checkbox" data-ai-area="${esc(aiKey(g))}"${aiAllowed(g) ? ' checked' : ''}>${g ? areaMark(g, 'mark conn-mark') : ''}${esc(areaName(g))}</label>`).join('')}</div><p class="ai-muted">${t('Todas começam desligadas. Só o que é de uma área liberada vai para o ChatGPT, e só quando você pede ou liga as tarefas das reuniões, abaixo. O botão na tela também escreve nelas. Confira o contrato de cada cliente (NDA) antes.')}</p></div>${meetingTasks(a)}`;
     // repainting (an option turned on, a status update) keeps the place you scrolled to
     const body = box.querySelector('.dialog-body');
     const scrolled = body ? body.scrollTop : 0;
     box.innerHTML = `<h2>${svg(ICO_AI, 18)} ${t('Assistente')}</h2>
       <p class="g-lead">${t('Escreva a daily de cada cliente e pergunte sobre as notas, atas e pendências de uma área. Sem conectar, o Sunup continua montando a daily por regras.')}</p>
-      <div class="dialog-body"><div class="ai-panel">${head}${secs}</div></div>
+      <div class="dialog-body"><div class="ai-panel">${head}${secs}${a.busy === 'login' ? '' : quickBlock()}</div></div>
       <div class="actions"><span class="src-legal">${t('Usa o login oficial da OpenAI. O Sunup não tem vínculo com a OpenAI.')}</span><button class="btn" data-ai-act="close">${t('Fechar')}</button></div>`;
     box.querySelector('.dialog-body').scrollTop = scrolled;
   };
   paint();
   aiBox = { paint };
-  const close = overlay(box, () => { aiBox = null; });
+  const close = overlay(box, () => { aiBox = null; watchQuick(null); });
+  watchQuick(paint);
+  loadQuick().then(() => { paint(); if (at === 'button') box.querySelector('[data-sec="button"]')?.scrollIntoView({ block: 'start' }); }).catch(() => {});
   const loadModels = async () => {
     const r = await api.aiModels();
     if (r.ok) { models = r.models; modelsError = ''; S.ai = await api.aiStatus(); }
@@ -84,6 +88,7 @@ export function aiDialog() {
   };
   if (S.ai.connected && S.ai.plan) { loadModels(); api.aiRefreshPlan(false).then(st => { S.ai = st; renderAiNav(); paint(); }).catch(() => {}); }
   box.addEventListener('change', async e => {
+    if (await quickChange(e.target, paint)) return;
     if (e.target.id === 'ai-model') { S.ai = await api.aiSetModel(e.target.value); e.target.blur(); paint(); }
     else if (e.target.id === 'ai-meet' || e.target.id === 'ai-task-model') {
       const key = e.target.id === 'ai-meet' ? 'aiMeetingTasks' : 'aiTaskModel';
@@ -98,6 +103,7 @@ export function aiDialog() {
     }
   });
   box.addEventListener('click', async e => {
+    if (await quickClick(e.target.closest('[data-quick]'), paint)) return;
     const b = e.target.closest('[data-ai-act]');
     if (!b) return;
     const act = b.dataset.aiAct;

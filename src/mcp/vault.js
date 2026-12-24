@@ -25,6 +25,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const fail = msg => { throw new Error(msg); };
 const NOT_SHARED = 'Not found in the areas shared with Claude. The person chooses the areas in Sunup: Connections > Claude.';
 const READ_ONLY = 'This area is read-only for Claude. The person can allow writing in Sunup: Connections > Claude.';
+const HOW_TO_SHARE = 'In Sunup: Connections > Claude.';
+// the app's own assistant has another list of areas (config.aiAreas)
+const NOT_SHARED_AI = 'Not found in the areas shared with the assistant. The person chooses the areas in Sunup: Assistant.';
 
 function text(value, name) {
   const s = String(value == null ? '' : value).replace(/\r\n?/g, '\n');
@@ -53,11 +56,16 @@ class Vault {
   // in registrations made before --root existed, for the notes folder. A string is the old form (dataDir).
   // Under the Store build of Claude that data folder may be a stale copy (see src/core/claude-access.js):
   // what Claude may see does not depend on it once the notes folder has its .sunup/claude.json.
+  // access: the areas and levels to use instead of Claude's ({ <area folder or __geral__>: 'read' | 'write' }), for
+  // the app's own assistant. onChange: receives each change ({ tool, area, path, summary, before, after }, texts as
+  // they are on the disk, before null for a new note) in place of the log of what Claude changed.
   constructor(opts) {
     const o = typeof opts === 'string' ? { dataDir: opts } : (opts || {});
     this.dataDir = o.dataDir || '';
     this.rootArg = o.root || '';
     this.folders = o.folders || null; // where the session works, when the client says
+    this.accessArg = o.access || null;
+    this.onChange = o.onChange || null;
   }
 
   // settings are read again on every call: what the person changes in Sunup is worth at once
@@ -66,14 +74,15 @@ class Vault {
     if (this.dataDir) {
       try { config = JSON.parse(fs.readFileSync(path.join(this.dataDir, 'config.json'), 'utf8')) || {}; } catch { /* never opened */ }
     }
-    setLang(resolveLang(config.lang, [Intl.DateTimeFormat().resolvedOptions().locale]));
+    // inside the app the language is already set
+    if (!this.accessArg) setLang(resolveLang(config.lang, [Intl.DateTimeFormat().resolvedOptions().locale]));
     const root = this.rootArg || config.root;
     if (!root || !fs.existsSync(root)) {
       fail(this.rootArg ? 'The notes folder Sunup was connected with is gone. Open Sunup: it updates the connection.' : 'Sunup has no notes folder yet. Open Sunup and choose one.');
     }
     this.root = fs.realpathSync.native(root);
     try { this.areas = readAreas(this.root, { strict: true }); } catch { fail('The list of areas could not be read. Try again.'); }
-    this.access = access.readAccess(root, config);
+    this.access = this.accessArg || access.readAccess(root, config);
     this.wall = this.folders && access.readWall(root) ? access.wallAreas(this.root, this.folders, this.areas.map(a => a.folder)) : null;
     return this;
   }
@@ -103,7 +112,7 @@ class Vault {
     const names = this.areas.filter(a => this.wall.has(a.folder)).map(a => a.name).join(', ');
     return `This session works in a folder of ${names}, so only ${names} is available here: the other areas are behind the wall between clients (Sunup: Connections > Claude).`;
   }
-  notShared() { return this.wall ? `${NOT_SHARED} ${this.wallNote()}` : NOT_SHARED; }
+  notShared() { return this.accessArg ? NOT_SHARED_AI : this.wall ? `${NOT_SHARED} ${this.wallNote()}` : NOT_SHARED; }
 
   // ---------- paths ----------
   rel(abs) { return path.relative(this.root, abs).split(path.sep).join('/'); }
@@ -150,7 +159,7 @@ class Vault {
     const hidden = this.groups().length - this.shared().length;
     const out = [];
     for (const g of this.shared()) out.push({ area: g.name, ...(g.kind && g.kind !== 'client' ? { kind: g.kind } : {}), ...(g.platform ? { platform: g.platform } : {}), access: g.level === 'write' ? 'read and write' : 'read only', notes: (await this.files(g)).length });
-    return { areas: out, not_shared: hidden, ...(this.wall ? { folder_wall: this.wallNote() } : {}), ...(out.length ? {} : { how_to_share: 'In Sunup: Connections > Claude.' }) };
+    return { areas: out, not_shared: hidden, ...(this.wall ? { folder_wall: this.wallNote() } : {}), ...(out.length ? {} : { how_to_share: this.accessArg ? 'In Sunup: Assistant.' : HOW_TO_SHARE }) };
   }
 
   async items(g) {
@@ -255,9 +264,11 @@ class Vault {
       const before = cur == null ? header : cur.replace(/\r\n/g, '\n');
       const r = change(before);
       await fsp.mkdir(path.dirname(abs), { recursive: true });
-      await fsp.writeFile(abs, r.text.replace(/\n/g, eol), { encoding: 'utf8', flag: cur == null ? 'wx' : 'w' });
+      const after = r.text.replace(/\n/g, eol);
+      await fsp.writeFile(abs, after, { encoding: 'utf8', flag: cur == null ? 'wx' : 'w' });
       const g = this.groupOf(abs);
-      this.log({ tool, area: g.key, path: this.rel(abs), summary: String(summary).slice(0, 300), ...(r.before ? { before: r.before } : {}) });
+      if (this.onChange) this.onChange({ tool, area: g.key, areaName: g.name, path: this.rel(abs), summary: String(summary).slice(0, 300), before: cur, after });
+      else this.log({ tool, area: g.key, path: this.rel(abs), summary: String(summary).slice(0, 300), ...(r.before ? { before: r.before } : {}) });
       return { ok: true, area: g.name, path: this.rel(abs) };
     });
   }

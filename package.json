@@ -1,7 +1,7 @@
 {
   "name": "sunup",
   "productName": "Sunup",
-  "version": "0.35.1",
+  "version": "0.36.0",
   "description": "Organize today, plan tomorrow. Markdown notes, tasks and reminders separated by client, for freelance developers.",
   "author": "lucasfbb",
   "license": "MIT",
@@ -42,11 +42,15 @@
       "src/main/**",
       "src/core/**",
       "src/renderer/index.html",
+      "src/renderer/quick/*.html",
       "src/renderer/styles/**",
       "dist/**",
       "!dist/THIRD-PARTY-NOTICES.txt",
       "build/icon.png",
       "assets/**"
+    ],
+    "asarUnpack": [
+      "node_modules/@fugood/**"
     ],
     "extraFiles": [
       {
@@ -120,5 +124,9 @@
   },
   "dependencies": {
     "electron-updater": "^6.8.11"
+  },
+  "optionalDependencies": {
+    "@fugood/node-whisper-win32-x64": "1.2.0-rc.3",
+    "@fugood/node-whisper-win32-x64-vulkan": "1.2.0-rc.3"
   }
 }
