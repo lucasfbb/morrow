@@ -58,7 +58,8 @@ export function refuse(req, { token, port }) {
 
 // the session id says what the client offered, so nothing has to be remembered between requests (and a
 // restart of Sunup changes nothing for the sessions that are open)
-const WITH_ROOTS = 'morrow-roots-';
+const WITH_ROOTS = 'sunup-roots-';
+const offersRoots = session => /^[a-z]+-roots-/.test(session); // any app name: ids outlive an update of Sunup
 const folderOf = uri => { try { return fileURLToPath(uri); } catch { return ''; } };
 const toolError = (id, message) => ({ jsonrpc: '2.0', id, result: { isError: true, content: [{ type: 'text', text: message }] } });
 const NO_FOLDER = "Sunup has the wall between clients on and could not learn this session's folder, so nothing was read or written. Try again, or turn the wall off in Sunup: Connections > Claude.";
@@ -86,7 +87,7 @@ export function startHttpServer({ root, dataDir, token, port = 0, host = '127.0.
   async function behindWall(res, session, message) {
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' });
     const event = m => res.write(`event: message\ndata: ${JSON.stringify(m)}\n\n`);
-    const id = `morrow-folders-${++seq}`;
+    const id = `sunup-folders-${++seq}`;
     const key = `${session} ${id}`;
     const folders = await new Promise(resolve => {
       const done = value => { clearTimeout(timer); asked.delete(key); resolve(value); };
@@ -116,9 +117,9 @@ export function startHttpServer({ root, dataDir, token, port = 0, host = '127.0.
       }
       if (body && body.method === 'initialize') {
         const offers = body.params && body.params.capabilities && body.params.capabilities.roots;
-        res.setHeader('mcp-session-id', (offers ? WITH_ROOTS : 'morrow-') + crypto.randomBytes(16).toString('hex'));
+        res.setHeader('mcp-session-id', (offers ? WITH_ROOTS : 'sunup-') + crypto.randomBytes(16).toString('hex'));
       }
-      if (session.startsWith(WITH_ROOTS) && wallOn()) {
+      if (offersRoots(session) && wallOn()) {
         if (Array.isArray(body)) { send(res, 400, 'One request at a time'); return; }
         if (body && body.method === 'tools/call' && body.id !== undefined) { await behindWall(res, session, body); return; }
       }

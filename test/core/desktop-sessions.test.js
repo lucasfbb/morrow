@@ -43,7 +43,7 @@ test('resolveArea: own choice, then the top session, then the own folder', () =>
 });
 
 test('listDesktopFiles finds local_*.json two folders under claude-code-sessions', () => {
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'morrow-desk-'));
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'sunup-desk-'));
   const org = path.join(base, 'claude-code-sessions', 'acct', 'org');
   fs.mkdirSync(path.join(org, 'backlog'), { recursive: true });
   fs.writeFileSync(path.join(org, 'local_a.json'), JSON.stringify(rec('a', 'ca')));
@@ -52,6 +52,6 @@ test('listDesktopFiles finds local_*.json two folders under claude-code-sessions
   const files = ds.listDesktopFiles([base, path.join(base, 'missing')]);
   assert.deepEqual(files.map(f => path.basename(f.path)), ['local_a.json']);
   assert.equal(ds.readLink(files[0].path).cli, 'ca');
-  assert.deepEqual(ds.desktopBases({ env: { MORROW_CLAUDE_DESKTOP: base } }), [base]);
+  assert.deepEqual(ds.desktopBases({ env: { SUNUP_CLAUDE_DESKTOP: base } }), [base]);
   fs.rmSync(base, { recursive: true, force: true });
 });

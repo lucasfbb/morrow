@@ -14,7 +14,7 @@ test('packageDir finds the innermost package, scoped or not', () => {
 });
 
 test('collect lists what was bundled and the runtime dependencies, and nothing else', t => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'morrow-notices-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sunup-notices-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const add = (dir, pkg, license) => {
     fs.mkdirSync(path.join(root, dir), { recursive: true });

@@ -12,9 +12,9 @@ import { secretStore } from './mcp-connection.js';
 import { findCodex, readCodexLimits } from './codex-limits.js';
 import { t, getLang } from '../core/i18n/index.js';
 
-// MORROW_OPENAI_* só são usados nos testes locais (servidor falso)
-const AUTH = (process.env.MORROW_OPENAI_AUTH || 'https://auth.openai.com').replace(/\/+$/, '');
-const API = (process.env.MORROW_OPENAI_API || 'https://api.openai.com/v1').replace(/\/+$/, '');
+// SUNUP_OPENAI_* só são usados nos testes locais (servidor falso)
+const AUTH = (process.env.SUNUP_OPENAI_AUTH || 'https://auth.openai.com').replace(/\/+$/, '');
+const API = (process.env.SUNUP_OPENAI_API || 'https://api.openai.com/v1').replace(/\/+$/, '');
 const RESOURCE = 'https://api.openai.com/v1';
 const SCOPES = 'openid profile email offline_access resource.invoke chatgpt.tokens.use.direct';
 const PLAN_SCOPE = 'chatgpt.tokens.use.direct';
@@ -117,7 +117,7 @@ export function createAI({ userData, safeStorage, openExternal, onStatus = () =>
     if (!force && Date.now() - lastProbe < 5 * 60 * 1000) return usageSummary();
     lastProbe = Date.now();
     let probe;
-    const exe = process.env.MORROW_CODEX_EXE || findCodex();
+    const exe = process.env.SUNUP_CODEX_EXE || findCodex();
     if (!exe) probe = { ok: false, reason: 'no_codex', at: new Date().toISOString() };
     else {
       try {

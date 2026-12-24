@@ -73,7 +73,7 @@ const sorter = { fn: async () => null, asked: [] };
 const areas = [{ folder: 'Nimbus Log', name: 'Nimbus Log' }];
 const files = dir => { try { return fs.readdirSync(path.join(root, dir)).sort(); } catch { return []; } };
 const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
-const state = () => JSON.parse(fs.readFileSync(path.join(root, '.morrow', 'granola.json'), 'utf8'));
+const state = () => JSON.parse(fs.readFileSync(path.join(root, '.sunup', 'granola.json'), 'utf8'));
 
 test.before(async () => {
   httpServer = http.createServer((req, res) => {
@@ -87,12 +87,13 @@ test.before(async () => {
       res.on('close', () => { transport.close(); s.close(); });
     });
   });
+  httpServer.keepAliveTimeout = 60000; // on a busy machine 5 s go by between two calls and the reused connection is gone
   await new Promise(r => httpServer.listen(0, '127.0.0.1', r));
   const url = `http://127.0.0.1:${httpServer.address().port}/mcp`;
-  process.env.MORROW_GRANOLA_MCP = url;
+  process.env.SUNUP_GRANOLA_MCP = url;
   const { createGranola } = await import('../../src/integrations/granola.js');
-  root = fs.mkdtempSync(path.join(os.tmpdir(), 'morrow-granola-'));
-  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'morrow-granola-ud-'));
+  root = fs.mkdtempSync(path.join(os.tmpdir(), 'sunup-granola-'));
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'sunup-granola-ud-'));
   granola = createGranola({
     userData, getRoot: () => root, getAreas: () => areas, safeStorage: null, openExternal: () => assert.fail('no browser'), onStatus: () => {},
     testAuth: { server: url, tokens: { access_token: 'a' }, email: 'lucas@exemplo.dev' },
@@ -144,7 +145,7 @@ test('a note an older Sunup left stuck with "No summary yet" is repaired and rou
   fs.writeFileSync(path.join(inbox, '2026-12-07 New note.md'), stuck);
   const st = state();
   st.imported.not_stuck = { file: 'Reuniões a classificar/2026-12-07 New note.md', at: '2026-12-07T13:27:45.809Z' };
-  fs.writeFileSync(path.join(root, '.morrow', 'granola.json'), JSON.stringify(st));
+  fs.writeFileSync(path.join(root, '.sunup', 'granola.json'), JSON.stringify(st));
 
   put('not_stuck', { title: 'Distribuição de tarefas do CRM', updated: '2026-12-07T10:34:25-03:00', folder: 'fol_nimbus', summary: '### Cards\n\n- CRM-77 com o Lucas' });
   const r = await granola.sync();
@@ -197,7 +198,7 @@ test('with a paid plan the whole transcript comes in, page by page, also into no
   fake.plan = 'paid';
   // a day later
   const st = state(); st.transcriptsLocked = new Date(Date.now() - 25 * 3600 * 1000).toISOString();
-  fs.writeFileSync(path.join(root, '.morrow', 'granola.json'), JSON.stringify(st));
+  fs.writeFileSync(path.join(root, '.sunup', 'granola.json'), JSON.stringify(st));
   const turns = [];
   for (let i = 0; i < 40; i++) turns.push(`[16:${String(i).padStart(2, '0')}:05] ${i % 2 ? 'Ana' : 'Lucas'}: fala número ${i} sobre o checkout`);
   transcripts.set('not_free', turns.join('\n'));

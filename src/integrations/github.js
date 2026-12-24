@@ -6,12 +6,12 @@
 import { t } from '../core/i18n/index.js';
 import { cancelledError } from './mcp-connection.js';
 
-// MORROW_GITHUB_* só são usados nos testes locais (servidor falso)
-const LOGIN = process.env.MORROW_GITHUB_LOGIN || 'https://github.com';
-const API = process.env.MORROW_GITHUB_API || 'https://api.github.com';
+// SUNUP_GITHUB_* só são usados nos testes locais (servidor falso)
+const LOGIN = process.env.SUNUP_GITHUB_LOGIN || 'https://github.com';
+const API = process.env.SUNUP_GITHUB_API || 'https://api.github.com';
 // Client ID do app OAuth "Sunup" (público; o login por código não usa segredo)
-const MORROW_CLIENT_ID = 'Ov23lio2wPqExblivbF3';
-export const GITHUB_CLIENT_ID = process.env.MORROW_GITHUB_CLIENT_ID || MORROW_CLIENT_ID;
+const SUNUP_CLIENT_ID = 'Ov23lio2wPqExblivbF3';
+export const GITHUB_CLIENT_ID = process.env.SUNUP_GITHUB_CLIENT_ID || SUNUP_CLIENT_ID;
 // "repo" é o único jeito de ler PRs de repositórios privados num app OAuth (o GitHub não tem
 // permissão só de leitura para eles). O Sunup só lê, a não ser que você ligue "Mover issues no
 // quadro" na conta: aí ele fecha, reabre e etiqueta as issues que você arrasta no quadro de projeto.

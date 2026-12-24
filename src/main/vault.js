@@ -9,6 +9,8 @@ const { saveConfig } = require('./config');
 const { t } = require('../core/i18n');
 const { NOTE_EXT, isHidden, isNotePath, isInside, cleanName, uniquePath, collectFiles } = require('../core/vault-files');
 const { isArtifactPath, kindOf } = require('../core/artifacts');
+const { moveVaultFolder } = require('../core/old-name');
+const { mayMoveVault } = require('./old-name');
 
 const BLOCKED_OPEN = new Set(['.exe', '.bat', '.cmd', '.com', '.ps1', '.vbs', '.js', '.jse', '.wsf', '.msi', '.lnk', '.scr', '.reg', '.hta']);
 // ---------- paths ----------
@@ -79,6 +81,7 @@ async function findByName(name, fromDir) {
 // ---------- pasta de notas ----------
 function setRoot(p) {
   ctx.root = path.resolve(p);
+  if (mayMoveVault()) moveVaultFolder(ctx.root); // before anything reads or watches it
   nameIndex = null;
   ctx.config.root = ctx.root;
   ctx.config.recentRoots = [ctx.root, ...(ctx.config.recentRoots || []).filter(r => r.toLowerCase() !== ctx.root.toLowerCase())].slice(0, 8);

@@ -1,6 +1,6 @@
 // Artifacts: pages, diagrams and images that Claude made, kept in the notes folder (usually
 // <area>/Artefatos/). The gallery lists them for the current area; the viewer shows one inside Sunup.
-// Pages run in a sandboxed frame served by morrow-art:// (src/main/artifacts.js): no access to Sunup or the disk.
+// Pages run in a sandboxed frame served by sunup-art:// (src/main/artifacts.js): no access to Sunup or the disk.
 import { t } from '../../core/i18n/index.js';
 import { areaOf, areaPath, inArea } from '../areas/areas.js';
 import { $, api, errMsg, esc, toast } from '../lib/dom.js';
@@ -41,9 +41,9 @@ const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'bas
 // thumbnails of pages, made by the main process (src/main/artifact-thumbs.js): path|mtime → data URL
 const THUMBS = new Map();
 
-// morrow-art://vault/<path inside the notes folder>
+// sunup-art://vault/<path inside the notes folder>
 export function artifactUrl(p) {
-  return 'morrow-art://vault/' + relPath(p).split(/[\\/]/).map(encodeURIComponent).join('/');
+  return 'sunup-art://vault/' + relPath(p).split(/[\\/]/).map(encodeURIComponent).join('/');
 }
 const kindOf = p => {
   const ext = (/\.[^.\\/]+$/.exec(p) || [''])[0].toLowerCase();

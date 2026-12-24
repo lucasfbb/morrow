@@ -10,7 +10,7 @@ const path = require('path');
 
 // where the desktop app may keep its data on each system (the newer Windows installer uses Claude-Data)
 function desktopBases({ env = process.env, home = require('os').homedir(), platform = process.platform } = {}) {
-  if (env.MORROW_CLAUDE_DESKTOP) return [env.MORROW_CLAUDE_DESKTOP];
+  if (env.SUNUP_CLAUDE_DESKTOP) return [env.SUNUP_CLAUDE_DESKTOP];
   if (platform === 'darwin') return [path.join(home, 'Library', 'Application Support', 'Claude')];
   if (platform !== 'win32') return [path.join(env.XDG_CONFIG_HOME || path.join(home, '.config'), 'Claude')];
   const roaming = env.APPDATA || path.join(home, 'AppData', 'Roaming');

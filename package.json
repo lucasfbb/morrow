@@ -1,17 +1,17 @@
 {
-  "name": "morrow",
+  "name": "sunup",
   "productName": "Sunup",
   "version": "0.35.0",
   "description": "Organize today, plan tomorrow. Markdown notes, tasks and reminders separated by client, for freelance developers.",
   "author": "lucasfbb",
   "license": "MIT",
-  "homepage": "https://github.com/lucasfbb/morrow#readme",
+  "homepage": "https://github.com/lucasfbb/sunup#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lucasfbb/morrow.git"
+    "url": "git+https://github.com/lucasfbb/sunup.git"
   },
   "bugs": {
-    "url": "https://github.com/lucasfbb/morrow/issues"
+    "url": "https://github.com/lucasfbb/sunup/issues"
   },
   "keywords": [
     "markdown",
@@ -36,9 +36,8 @@
     "fonts": "node scripts/copy-fonts.mjs"
   },
   "build": {
-    "appId": "local.morrow.app",
+    "appId": "local.sunup.app",
     "productName": "Sunup",
-    "executableName": "Morrow",
     "files": [
       "src/main/**",
       "src/core/**",
@@ -69,6 +68,7 @@
       "icon": "build/icon.ico"
     },
     "nsis": {
+      "guid": "3039c501-3e56-5e5b-b909-0533bc048312",
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
@@ -93,7 +93,7 @@
       {
         "provider": "github",
         "owner": "lucasfbb",
-        "repo": "morrow"
+        "repo": "sunup"
       }
     ]
   },

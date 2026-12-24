@@ -30,7 +30,7 @@ export function areaDialog({ edit = null, folder = null } = {}) {
       <div class="yt-field"><div class="fields one"><label>${t('Canal do YouTube (opcional)')}<input class="area-channel" placeholder="${t('Ex.: @meucanal ou o link do canal')}" spellcheck="false"></label></div>
       <p class="kind-hint">${t('O Sunup lê os vídeos públicos mais recentes e as visualizações, sem pedir login. Eles aparecem no quadro.')}</p></div></div>
     <div class="kind-project"><div class="fields"><label>${t('Objetivo')}<input class="area-goal" maxlength="200" placeholder="${t('Ex.: 1.000 inscritos até março')}"></label><label>${t('Prazo')}<input class="area-due" type="date"></label></div>
-      <div class="fields one"><label>${t('Repositórios do GitHub (opcional)')}<input class="area-repos" placeholder="${t('Ex.: lucasfbb/morrow')}" spellcheck="false"></label></div>
+      <div class="fields one"><label>${t('Repositórios do GitHub (opcional)')}<input class="area-repos" placeholder="${t('Ex.: lucasfbb/sunup')}" spellcheck="false"></label></div>
       <p class="kind-hint">${t('As issues deles entram no quadro do projeto. Separe vários com vírgula.')}</p></div>
     <div class="swatches">${AREA_COLORS.map(c => `<button class="sw" data-c="${c}" style="--c:${c}" title="${c}"></button>`).join('')}</div>
     <div class="emblem-row">
@@ -106,7 +106,7 @@ export function areaDialog({ edit = null, folder = null } = {}) {
     if (!name) { $n.focus(); return; }
     const words = kind === 'project' ? $repos.value.split(/[\s,;]+/).filter(Boolean) : [];
     const bad = words.find(w => !normRepo(w));
-    if (bad) { toast(t('Não entendi o repositório “{name}”. Use dono/nome, como lucasfbb/morrow.', { name: bad })); $repos.focus(); return; }
+    if (bad) { toast(t('Não entendi o repositório “{name}”. Use dono/nome, como lucasfbb/sunup.', { name: bad })); $repos.focus(); return; }
     const repos = [...new Set(words.map(normRepo))];
     // the channel is looked up on YouTube only when it changed
     let channel = null;

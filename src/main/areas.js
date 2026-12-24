@@ -1,6 +1,6 @@
 'use strict';
 // ---------- áreas (uma por empresa, mais a pessoal): pastas principais com nome e cor ----------
-// Ficam em <pasta de notas>/.morrow/areas.json para irem junto com as notas
+// Ficam em <pasta de notas>/.sunup/areas.json para irem junto com as notas
 // (versões antigas, ainda com o nome Notas, usavam .notas/; ela continua sendo lida).
 const { ipcMain, dialog, nativeImage } = require('electron');
 const path = require('path');
@@ -9,13 +9,14 @@ const fsp = fs.promises;
 const { ctx } = require('./context');
 const { cleanName } = require('./vault');
 const { readAreas, areaOfFile } = require('../core/vault-files');
+const { vaultDirName } = require('../core/old-name');
 const { t } = require('../core/i18n');
 const { KINDS, PLATFORMS } = require('../core/content');
 const { CHANNEL_ID } = require('../core/youtube');
 const { normRepo } = require('../core/github');
 
 const AREA_COLORS = ['#5b5bd6', '#e5484d', '#30a46c', '#f76b15', '#0090ff', '#d6409f', '#12a594', '#e2a336'];
-const areasPath = () => path.join(ctx.root, '.morrow', 'areas.json');
+const areasPath = () => path.join(ctx.root, vaultDirName(ctx.root), 'areas.json');
 // { style, color } chosen in Customize the office; 0.19.10 kept just "suit". Everyday clothes are no outfit.
 const OUTFITS = ['suit', 'coat', 'uniform'];
 function cleanOutfit(o) {
@@ -77,11 +78,12 @@ ipcMain.handle('areas:set', async (e, list) => {
 });
 
 // ---------- emblema da área (logo da empresa) ----------
-// Copiado para <pasta de notas>/.morrow/icons/, reduzido para no máximo 256 px.
+// Copiado para <pasta de notas>/.sunup/icons/, reduzido para no máximo 256 px.
 const ICON_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.ico', '.bmp']);
-const iconsDir = () => path.join(ctx.root, '.morrow', 'icons');
+const iconsDir = () => path.join(ctx.root, vaultDirName(ctx.root), 'icons');
+const iconRel = name => `${vaultDirName(ctx.root)}/icons/${name}`;
 function validIcon(rel) {
-  return typeof rel === 'string' && /^\.morrow\/icons\/[\w.-]+$/.test(rel) && fs.existsSync(path.join(ctx.root, rel));
+  return typeof rel === 'string' && /^[\w.-]+$/.test(path.basename(rel)) && rel === iconRel(path.basename(rel)) && fs.existsSync(path.join(ctx.root, rel));
 }
 async function importIcon(src) {
   if (!ctx.root) throw new Error(t('Nenhuma pasta aberta'));
@@ -97,11 +99,11 @@ async function importIcon(src) {
     const max = Math.max(width, height);
     if (max > 256) img = img.resize({ width: Math.round((width * 256) / max), height: Math.round((height * 256) / max), quality: 'best' });
     await fsp.writeFile(path.join(iconsDir(), `${base}.png`), img.toPNG());
-    return `.morrow/icons/${base}.png`;
+    return iconRel(`${base}.png`);
   }
   // SVG, WEBP e outros que o Electron não decodifica: copia como está
   await fsp.copyFile(src, path.join(iconsDir(), base + ext));
-  return `.morrow/icons/${base}${ext}`;
+  return iconRel(base + ext);
 }
 ipcMain.handle('areas:importImage', (e, src) => importIcon(path.resolve(String(src))));
 ipcMain.handle('areas:pickImage', async () => {

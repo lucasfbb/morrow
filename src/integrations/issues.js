@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import core from '../core/issues.js';
+import { vaultDirName } from '../core/old-name.js';
 import { createMcpConnection, secretStore, friendly, cancelledError, isCancelled } from './mcp-connection.js';
 import gh from '../core/github.js';
 import { createGithubConnection, GITHUB_CLIENT_ID } from './github.js';
@@ -12,18 +13,18 @@ import al from '../core/alerts.js';
 import ch from '../core/issue-changes.js';
 import { t } from '../core/i18n/index.js';
 
-// MORROW_JIRA_MCP e MORROW_LINEAR_MCP só são usados nos testes locais (servidor falso)
+// SUNUP_JIRA_MCP e SUNUP_LINEAR_MCP só são usados nos testes locais (servidor falso)
 export const SERVICES = {
   jira: {
     name: 'Jira',
-    servers: process.env.MORROW_JIRA_MCP ? [process.env.MORROW_JIRA_MCP] : ['https://mcp.atlassian.com/v1/mcp', 'https://mcp.atlassian.com/v2/mcp'],
+    servers: process.env.SUNUP_JIRA_MCP ? [process.env.SUNUP_JIRA_MCP] : ['https://mcp.atlassian.com/v1/mcp', 'https://mcp.atlassian.com/v2/mcp'],
     // se o servidor anunciar permissões, pede só as de leitura do Jira
     scopes: ['read:me', 'read:account', 'offline_access', 'read:jira-work', 'read:jira-user', 'read:jira:agent-interface', 'search:jira:agent-interface'],
     askScope: false,
   },
   linear: {
     name: 'Linear',
-    servers: process.env.MORROW_LINEAR_MCP ? [process.env.MORROW_LINEAR_MCP] : ['https://mcp.linear.app/mcp/readonly', 'https://mcp.linear.app/mcp'],
+    servers: process.env.SUNUP_LINEAR_MCP ? [process.env.SUNUP_LINEAR_MCP] : ['https://mcp.linear.app/mcp/readonly', 'https://mcp.linear.app/mcp'],
     scopes: ['read'],
     askScope: true,
   },
@@ -32,7 +33,7 @@ export const SERVICES = {
   sentry: {
     name: 'Sentry',
     alerts: true,
-    servers: process.env.MORROW_SENTRY_MCP ? [process.env.MORROW_SENTRY_MCP] : ['https://mcp.sentry.dev/mcp'],
+    servers: process.env.SUNUP_SENTRY_MCP ? [process.env.SUNUP_SENTRY_MCP] : ['https://mcp.sentry.dev/mcp'],
     scopes: null,
     askScope: false,
   },
@@ -40,7 +41,7 @@ export const SERVICES = {
     name: 'Datadog',
     alerts: true,
     // o servidor muda com a região da conta (US1, US5, EU...)
-    serversFor: site => (process.env.MORROW_DATADOG_MCP ? [process.env.MORROW_DATADOG_MCP] : [al.datadogMcp(site || 'datadoghq.com')]),
+    serversFor: site => (process.env.SUNUP_DATADOG_MCP ? [process.env.SUNUP_DATADOG_MCP] : [al.datadogMcp(site || 'datadoghq.com')]),
     scopes: null,
     askScope: false,
   },
@@ -56,7 +57,7 @@ export function createIssues({ userData, getRoot, getAreas, safeStorage, openExt
   let syncing = null;
 
   // ---------- lista de conexões (na pasta de notas) e cache das issues ----------
-  const vaultFile = name => path.join(getRoot(), '.morrow', name);
+  const vaultFile = name => path.join(getRoot(), vaultDirName(getRoot()), name);
   function readJson(file, fallback) { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; } }
   function writeJson(file, data) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(data, null, 2)); }
   const loadList = () => (getRoot() ? readJson(vaultFile('connections.json'), []) : []);

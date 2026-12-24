@@ -121,7 +121,7 @@ test('everything shown goes through redact', () => {
 });
 
 // ---------------------------------------------------------------- files
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'morrow-cs-'));
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'sunup-cs-'));
 
 test('scanFile reads only the end of a big file, then only what was appended', async () => {
   const dir = tmp();

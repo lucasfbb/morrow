@@ -56,7 +56,7 @@ export async function loadAreas() {
   loadClaude();
 }
 
-// emblema (logo) da área, guardado em .morrow/icons dentro da pasta de notas
+// emblema (logo) da área, guardado em .sunup/icons dentro da pasta de notas
 export const areaImgUrl = a => (a && a.image && S.root ? toFileUrl(trimSep(S.root) + '\\' + a.image.replace(/\//g, '\\')) : '');
 export const areaMark = (a, cls = 'mark') => {
   const url = areaImgUrl(a);

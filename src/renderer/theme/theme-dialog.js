@@ -30,7 +30,7 @@ export function applyTheme(id, { preview = false } = {}) {
 }
 
 // cores da miniatura de cada tema
-export const MORROW_PREVIEW = {
+export const SUNUP_PREVIEW = {
   light: { bg: '#F8F9FC', side: '#ECEFF6', panel: '#FFFFFF', text: '#171B2E', muted: '#525A73', accent: '#FF6A3D', kw: '#4A4FD0', str: '#1F7A4D', fn: '#0F6A93' },
   dark: { bg: '#131726', side: '#0E111D', panel: '#1A1F31', text: '#E3E8F1', muted: '#AAB3CB', accent: '#FF6A3D', kw: '#A9B4FF', str: '#8FD6A8', fn: '#7CCBEE' },
 };
@@ -39,8 +39,8 @@ export function themeThumb(th) {
       <i class="tp-side"><b></b><b></b><b></b></i>
       <div class="tp-main"><i class="tp-l w1"></i><i class="tp-l m w2"></i><div class="tp-card"><i class="tp-k"></i><i class="tp-g"></i><i class="tp-f"></i></div><span class="tp-btn"></span></div>
     </div>`;
-  if (th.type === 'auto') return `<div class="tp-split">${one(MORROW_PREVIEW.light)}${one(MORROW_PREVIEW.dark)}</div>`;
-  return one(th.c || MORROW_PREVIEW[th.type]);
+  if (th.type === 'auto') return `<div class="tp-split">${one(SUNUP_PREVIEW.light)}${one(SUNUP_PREVIEW.dark)}</div>`;
+  return one(th.c || SUNUP_PREVIEW[th.type]);
 }
 
 export function themeDialog() {

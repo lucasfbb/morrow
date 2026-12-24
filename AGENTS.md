@@ -21,7 +21,7 @@ Map, file by file: [`docs/architecture.md`](docs/architecture.md). In short:
 - The UI is bilingual (pt-BR and English) through a small i18n layer. User-facing strings go through `t('Portuguese source text', { vars })` from `src/core/i18n` (gettext style: the Portuguese text is the key). English translations live in `src/core/i18n/locales/en.js`, and `npm run check` lists strings missing an English translation.
 - Plurals: `tn(n, '{n} nota', '{n} notas')`. Values kept in Portuguese as data (PR and alert statuses, theme groups, recurrence labels) are marked with `N_('…')` and shown with `t(value)` / `tv(value)`. Dates and numbers use `locale()` / `fmtDate()`, never a hard-coded `'pt-BR'`. Watch out for local variables named `t`: they shadow the function.
 - Folder and file names the app creates inside the notes folder (`Lembretes.md`, `Diário/`, `Reuniões/`, `Reuniões a classificar/`, `Issues/`, `Claude/`, `anexos/`) are data paths and stay the same in both languages.
-- `src/renderer/index.html` is written in Portuguese and translated at startup (text, `title`, `placeholder`, `alt`); `MORROW_LANG=en` forces a language in local smoke tests.
+- `src/renderer/index.html` is written in Portuguese and translated at startup (text, `title`, `placeholder`, `alt`); `SUNUP_LANG=en` forces a language in local smoke tests.
 - The language defaults to the OS locale (`pt*` → Portuguese, anything else → English) and can be switched in the Theme and language dialog (theme button in the sidebar footer) or the View → Language menu. It is saved as `lang` in `config.json`.
 
 ## Interface: follow the Design System
@@ -37,7 +37,7 @@ Before touching anything visual, read [`DESIGN.md`](DESIGN.md). The minimum:
 
 ## Do not change without explicit request
 
-- `appId`, product name, data paths (`userData`, `.morrow/`), `.md` file association and the update mechanism (`electron-updater`, `build.publish`).
+- `appId`, product name, data paths (`userData`, `.sunup/`), `.md` file association and the update mechanism (`electron-updater`, `build.publish`).
 - The format of the user's Markdown files (appearance in the editor is solved with decorations, not by rewriting the file).
 - The Markdown reminder syntax `(@YYYY-MM-DD HH:mm)` and the 🔁 recurrence words: they must stay parseable in both languages.
 - Sign-in flows (OAuth, MCP, GitHub device-code login, ChatGPT) and where secrets are kept (`safeStorage`).

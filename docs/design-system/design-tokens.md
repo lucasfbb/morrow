@@ -96,7 +96,7 @@ Old aliases (`--ui`, `--prose`, `--mono`, `--shadow`) still work and point to th
 
 ## Client colors
 
-Area colors (`AREA_COLORS` in `src/renderer/areas/areas.js`) belong to the user and are saved in `.morrow/areas.json`. They are not tokens and don't change with the theme. Use them only for identification: the bar on top of the card, a dot, the area button, the chip border in the calendar.
+Area colors (`AREA_COLORS` in `src/renderer/areas/areas.js`) belong to the user and are saved in `.sunup/areas.json`. They are not tokens and don't change with the theme. Use them only for identification: the bar on top of the card, a dot, the area button, the chip border in the calendar.
 
 ## Pixel art (Office)
 

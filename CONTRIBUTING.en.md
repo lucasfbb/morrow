@@ -7,7 +7,7 @@ Thanks for wanting to help! Sunup is a small app with a single maintainer, so th
 ## Before you start
 
 - **Small bug, wording, translation, docs:** open the PR right away.
-- **New feature, screen change, new integration or new dependency:** open an [issue](https://github.com/lucasfbb/morrow/issues/new/choose) first and wait for a go-ahead, so nobody spends time on something that won't be merged.
+- **New feature, screen change, new integration or new dependency:** open an [issue](https://github.com/lucasfbb/sunup/issues/new/choose) first and wait for a go-ahead, so nobody spends time on something that won't be merged.
 - **Security issue:** don't open a public issue. See [SECURITY.md](SECURITY.md).
 - Look for issues labeled `good first issue` if you want a place to start.
 
@@ -16,15 +16,15 @@ Thanks for wanting to help! Sunup is a small app with a single maintainer, so th
 You need Windows, [Node.js 22](https://nodejs.org) and Git.
 
 ```powershell
-git clone https://github.com/<your-user>/morrow.git
-cd morrow
+git clone https://github.com/<your-user>/sunup.git
+cd sunup
 npm ci
 npm start        # builds src/ into dist/ and opens the app
 ```
 
 - `npm run build` only builds; `npm run dist` makes the installer in `release/` (not needed to contribute).
-- To keep your real notes separate, run with its own data folder: `$env:NOTAS_USERDATA="C:\temp\morrow-test"; npm start`.
-- `$env:MORROW_LANG="en"` forces the app into English (outside the installer only).
+- Outside the installer the app uses `%APPDATA%\Sunup-dev`, separate from the installed Sunup. For another data folder: `$env:NOTAS_USERDATA="C:\temp\sunup-test"; npm start`. Open a test notes folder, not your own.
+- `$env:SUNUP_LANG="en"` forces the app into English (outside the installer only).
 
 ## Where things are
 
@@ -46,7 +46,7 @@ The full map, file by file, is in [docs/architecture.md](docs/architecture.md). 
 
 1. **Two languages.** Every user-facing text goes through `t('Portuguese text')` and gets its translation in `src/core/i18n/locales/en.js`. Plurals with `tn(n, '{n} nota', '{n} notas')`. Dates and numbers with `locale()`/`fmtDate()`, never a hard-coded `'pt-BR'`.
 2. **Design System.** No literal colors or sizes in CSS or generated HTML: use the tokens from `src/renderer/styles/tokens.css`. Icons through the `svg()` helper, no emoji as icons and no new icon library.
-3. **Don't change without agreeing first** (open an issue): `appId`, product name, data paths (`userData`, `.morrow/`), `.md` file association, the update mechanism, the format of the user's Markdown files, the reminder syntax, sign-in flows and where secrets are kept.
+3. **Don't change without agreeing first** (open an issue): `appId`, product name, data paths (`userData`, `.sunup/`), `.md` file association, the update mechanism, the format of the user's Markdown files, the reminder syntax, sign-in flows and where secrets are kept.
 4. **No telemetry**, no account and no cloud. Sunup sends nothing anywhere unless the user asks.
 5. **New dependencies** only with a strong reason, agreed in the issue. The app is small on purpose.
 6. **Integrations are read-only.** Sunup never changes anything in Jira, Linear, GitHub, Sentry, Datadog or Granola.

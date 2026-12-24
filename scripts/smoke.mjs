@@ -17,12 +17,12 @@ const SHOTS = path.join(APP, 'smoke-shots');
 const langs = process.argv[2] ? [process.argv[2]] : ['pt-BR', 'en'];
 
 function makeVault() {
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'morrow-smoke-'));
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'sunup-smoke-'));
   const vault = path.join(base, 'notas'), ud = path.join(base, 'userdata');
   const w = (p, c) => { fs.mkdirSync(path.dirname(path.join(vault, p)), { recursive: true }); fs.writeFileSync(path.join(vault, p), c); };
   w('Cliente Teste/Notas.md', '# Notas\n\n- [ ] Revisar o contrato\n- [ ] Ligar para o suporte (@2030-01-10 09:00)\n');
   w('Pessoal/Casa.md', '# Casa\n\n- [x] Pagar a conta\n');
-  w('.morrow/areas.json', JSON.stringify({ areas: [
+  w('.sunup/areas.json', JSON.stringify({ areas: [
     { name: 'Cliente Teste', folder: 'Cliente Teste', color: '#5b5bd6' },
     { name: 'Pessoal', folder: 'Pessoal', color: '#d6409f' }] }));
   fs.mkdirSync(ud, { recursive: true });
@@ -66,7 +66,7 @@ async function run(lang) {
   const { base, vault, ud } = makeVault();
   const stepsFile = path.join(base, 'steps.json');
   fs.writeFileSync(stepsFile, JSON.stringify(steps(lang)));
-  const env = { ...process.env, NOTAS_SMOKE: stepsFile, NOTAS_USERDATA: ud, MORROW_LANG: lang, ELECTRON_ENABLE_LOGGING: '1' };
+  const env = { ...process.env, NOTAS_SMOKE: stepsFile, NOTAS_USERDATA: ud, SUNUP_LANG: lang, ELECTRON_ENABLE_LOGGING: '1' };
   delete env.ELECTRON_RUN_AS_NODE;
   const child = spawn(electron, [APP], { env, stdio: ['ignore', 'pipe', 'pipe'] });
   let out = '';

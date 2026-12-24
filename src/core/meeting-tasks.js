@@ -61,7 +61,7 @@ function hasMyName(text, me) {
 // leaves the computer. Product names ("(Datadog)") and acronyms ("(PR)") are not people.
 const PERSON = /^(?=.*\p{Ll})\p{Lu}[\p{L}'’-]{1,19}(?:\s+\p{Lu}[\p{L}'’-]{1,19})?$/u;
 const NOT_PEOPLE = new Set(('datadog jira linear github gitlab slack notion metabase postgres postgresql mysql redis docker aws rds sentry figma stripe pagarme clicksign zapsign '
-  + 'salesforce configcat claude chatgpt openai morrow granola cloud kafka lambda terraform kubernetes pix boleto vip hml prod dev staging sprint board backlog front back web api').split(' '));
+  + 'salesforce configcat claude chatgpt openai sunup granola cloud kafka lambda terraform kubernetes pix boleto vip hml prod dev staging sprint board backlog front back web api').split(' '));
 function ownedByOther(text, me) {
   const owner = /\(([^()]*)\)\s*\.?$/.exec(String(text || ''));
   if (!owner || hasMyName(text, me)) return false;

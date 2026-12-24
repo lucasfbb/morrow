@@ -1,7 +1,7 @@
 'use strict';
 // Roteiro de teste local: NOTAS_SMOKE=arquivo.json com [{ js, wait, shot }]
 // Runs each step in the window (js), waits (ms), saves a screenshot (shot) and quits.
-// Only outside the installer; use NOTAS_USERDATA for a separate data folder and MORROW_LANG for the language.
+// Only outside the installer; use NOTAS_USERDATA for a separate data folder and SUNUP_LANG for the language.
 const { app } = require('electron');
 const fs = require('fs');
 

@@ -124,11 +124,11 @@ const issue = (over = {}) => ({
 });
 
 test('normRepo accepts owner/name or the repository link, and refuses the rest', () => {
-  assert.equal(gh.normRepo('lucasfbb/morrow'), 'lucasfbb/morrow');
-  assert.equal(gh.normRepo(' https://github.com/lucasfbb/morrow.git '), 'lucasfbb/morrow');
-  assert.equal(gh.normRepo('https://github.com/lucasfbb/morrow/issues/3'), 'lucasfbb/morrow');
+  assert.equal(gh.normRepo('lucasfbb/sunup'), 'lucasfbb/sunup');
+  assert.equal(gh.normRepo(' https://github.com/lucasfbb/sunup.git '), 'lucasfbb/sunup');
+  assert.equal(gh.normRepo('https://github.com/lucasfbb/sunup/issues/3'), 'lucasfbb/sunup');
   assert.equal(gh.normRepo('git@github.com:acme/api.git'), 'acme/api');
-  assert.equal(gh.normRepo('morrow'), null);
+  assert.equal(gh.normRepo('sunup'), null);
   assert.equal(gh.normRepo('a/b/c'), null);
   assert.equal(gh.normRepo(''), null);
 });

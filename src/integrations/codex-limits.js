@@ -55,7 +55,7 @@ export function readCodexLimits(exe, { timeoutMs = 15000, version = '0' } = {}) 
       }
     });
     (async () => {
-      const init = await send('initialize', { clientInfo: { name: 'morrow', title: 'Sunup', version } });
+      const init = await send('initialize', { clientInfo: { name: 'sunup', title: 'Sunup', version } });
       if (init.error) throw new Error(init.error.message || t('O Codex recusou a conexão'));
       p.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'initialized' }) + '\n');
       const r = await send('account/rateLimits/read', {});

@@ -10,9 +10,9 @@ import { Vault } from './vault.js';
 // folders: where the client's session works, when it says: with the wall between clients on, it limits the areas
 export function createServer({ root: rootOf, dataDir, folders = null }) {
   const currentRoot = () => (typeof rootOf === 'function' ? rootOf() : rootOf);
-  const server = new McpServer({ name: 'morrow', version }, {
+  const server = new McpServer({ name: 'sunup', version }, {
     instructions: [
-      "Sunup (called Morrow until December 2026, still the name of this server) is the person's notes app: Markdown notes, tasks and reminders, split by area (one per client, plus a personal one).",
+      "Sunup is the person's notes app: Markdown notes, tasks and reminders, split by area (one per client, plus a personal one).",
       'Use it on your own initiative when the conversation produces something worth keeping: a task the person took on, a deadline, a decision, where they left off. Also use it to get context on a client before working (area_overview).',
       'Start with list_areas and write in the area the subject belongs to. If you cannot tell which area it is, ask. Never put what belongs to one client in the area of another.',
       'Before adding a task, reminder or note, check that it is not there already (list_tasks, search_notes). Prefer adding to an existing note over creating a new one, and edit only what you need to.',

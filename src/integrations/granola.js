@@ -6,11 +6,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import core from '../core/granola.js';
 import owners from '../core/meeting-tasks.js';
+import { vaultDirName } from '../core/old-name.js';
 import { createMcpConnection, secretStore, friendly, cancelledError } from './mcp-connection.js';
 import { t } from '../core/i18n/index.js';
 
-// MORROW_GRANOLA_MCP só é usado nos testes locais (servidor falso)
-const SERVER = new URL(process.env.MORROW_GRANOLA_MCP || 'https://mcp.granola.ai/mcp');
+// SUNUP_GRANOLA_MCP só é usado nos testes locais (servidor falso)
+const SERVER = new URL(process.env.SUNUP_GRANOLA_MCP || 'https://mcp.granola.ai/mcp');
 // folder names are data paths inside the notes folder: they stay the same in every language
 const INBOX = 'Reuniões a classificar';
 const NO_AREAS = 'Reuniões';
@@ -26,8 +27,8 @@ export function createGranola({ userData, getRoot, getAreas, safeStorage, openEx
 
   const emit = patch => { status = { ...status, ...patch }; onStatus({ ...status, ...vaultInfo() }); };
 
-  // ---------- estado por pasta de notas (.morrow/granola.json) ----------
-  const stateFile = () => path.join(getRoot(), '.morrow', 'granola.json');
+  // ---------- estado por pasta de notas (.sunup/granola.json) ----------
+  const stateFile = () => path.join(getRoot(), vaultDirName(getRoot()), 'granola.json');
   function loadState() {
     try { return { imported: {}, domains: {}, ...JSON.parse(fs.readFileSync(stateFile(), 'utf8')) }; } catch { return { imported: {}, domains: {}, lastSync: null }; }
   }

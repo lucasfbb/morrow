@@ -2,9 +2,9 @@
 
 ## Como relatar uma falha / How to report a vulnerability
 
-**Não abra issue pública.** Use o relato privado do GitHub: [Security → Report a vulnerability](https://github.com/lucasfbb/morrow/security/advisories/new). Escreva em português ou em inglês.
+**Não abra issue pública.** Use o relato privado do GitHub: [Security → Report a vulnerability](https://github.com/lucasfbb/sunup/security/advisories/new). Escreva em português ou em inglês.
 
-**Don't open a public issue.** Use GitHub's private reporting: [Security → Report a vulnerability](https://github.com/lucasfbb/morrow/security/advisories/new). Write in Portuguese or English.
+**Don't open a public issue.** Use GitHub's private reporting: [Security → Report a vulnerability](https://github.com/lucasfbb/sunup/security/advisories/new). Write in Portuguese or English.
 
 Inclua a versão do Sunup, os passos para reproduzir e o impacto. Você recebe uma resposta em até 7 dias, e a correção sai numa versão nova com o crédito para você, se quiser.
 

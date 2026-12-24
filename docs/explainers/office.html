@@ -172,7 +172,7 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
       <li>The first time it reads only the end (1 MB). If there is no title there, the window grows up to 16 MB and, last, it looks at the start of the file.</li>
       <li>The first line cut by the window is dropped; the last one, if it is still being written, waits for the next read.</li>
       <li>Huge lines (pasted images, over 32 MB) are skipped without being read.</li>
-      <li>Each file’s read position is kept in <code>.morrow/claude-sessions-cache.json</code>. If the file shrinks, it starts over.</li>
+      <li>Each file’s read position is kept in <code>.sunup/claude-sessions-cache.json</code>. If the file shrinks, it starts over.</li>
     </ul>
   </div>
   <div>
@@ -248,7 +248,7 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
     <thead><tr><th>File</th><th>What it does</th></tr></thead>
     <tbody>
       <tr><td><code>src/core/claude-sessions.js</code></td><td>Reader: reads by offsets, folds the records, decides the state, hides secrets, maps folders to clients, builds the “Where I left off” note. It also keeps the last tool and the open helpers.</td></tr>
-      <tr><td><code>src/integrations/claude-sessions.js</code></td><td>Folder watcher, a check every minute, cache and folder rules in <code>.morrow/</code>.</td></tr>
+      <tr><td><code>src/integrations/claude-sessions.js</code></td><td>Folder watcher, a check every minute, cache and folder rules in <code>.sunup/</code>.</td></tr>
       <tr><td><code>src/renderer/views/office.js</code></td><td>The Office: rooms, characters, paths, bubbles, clicks. New, 530 lines.</td></tr>
       <tr><td><code>src/renderer/connections/sessions.js</code></td><td>Rows on Today, the session panel, the folders dialog and the sidebar badge.</td></tr>
       <tr><td><code>src/renderer/styles/tokens.css</code></td><td>Section 4, the scene’s <code>--px-*</code> palette, documented in <code>design-tokens.md</code>.</td></tr>

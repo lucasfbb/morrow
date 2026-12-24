@@ -1,7 +1,7 @@
 'use strict';
 // What Claude can read and change in the notes folder, through the MCP server (src/mcp/index.js).
 // Runs outside the app (works with Sunup closed). Every path is checked: inside the notes folder,
-// not hidden, a note (or an artifact page, in save_artifact), and in an area the person shared (<notes folder>/.morrow/claude.json, off by default).
+// not hidden, a note (or an artifact page, in save_artifact), and in an area the person shared (<notes folder>/.sunup/claude.json, off by default).
 // It never deletes, moves or renames anything.
 const path = require('path');
 const fs = require('fs');
@@ -52,7 +52,7 @@ class Vault {
   // root: the notes folder (--root). dataDir: the app's data folder (--data), only for the language and,
   // in registrations made before --root existed, for the notes folder. A string is the old form (dataDir).
   // Under the Store build of Claude that data folder may be a stale copy (see src/core/claude-access.js):
-  // what Claude may see does not depend on it once the notes folder has its .morrow/claude.json.
+  // what Claude may see does not depend on it once the notes folder has its .sunup/claude.json.
   constructor(opts) {
     const o = typeof opts === 'string' ? { dataDir: opts } : (opts || {});
     this.dataDir = o.dataDir || '';

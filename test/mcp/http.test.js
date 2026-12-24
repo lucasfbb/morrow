@@ -10,12 +10,12 @@ const bundle = path.join(__dirname, '..', '..', 'dist', 'mcp-http.js');
 const TOKEN = 'a'.repeat(64);
 
 function setup() {
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'morrow-http-'));
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'sunup-http-'));
   const root = path.join(base, 'notes');
-  fs.mkdirSync(path.join(root, '.morrow'), { recursive: true });
+  fs.mkdirSync(path.join(root, '.sunup'), { recursive: true });
   fs.mkdirSync(path.join(root, 'Acme'));
-  fs.writeFileSync(path.join(root, '.morrow', 'areas.json'), JSON.stringify({ areas: [{ name: 'Acme', folder: 'Acme' }] }));
-  fs.writeFileSync(path.join(root, '.morrow', 'claude.json'), JSON.stringify({ areas: { Acme: 'write' } }));
+  fs.writeFileSync(path.join(root, '.sunup', 'areas.json'), JSON.stringify({ areas: [{ name: 'Acme', folder: 'Acme' }] }));
+  fs.writeFileSync(path.join(root, '.sunup', 'claude.json'), JSON.stringify({ areas: { Acme: 'write' } }));
   fs.writeFileSync(path.join(root, 'Acme', 'Notas.md'), '# Notas\n\n- [ ] Ligar para a Ana\n');
   return { root, data: path.join(base, 'data') };
 }
@@ -47,7 +47,7 @@ test('HTTP server: token, origin and host are checked; the tools work', { skip: 
 
     const r = await rpc(srv.port, init);
     assert.equal(r.status, 200);
-    assert.equal((await r.json()).result.serverInfo.name, 'morrow');
+    assert.equal((await r.json()).result.serverInfo.name, 'sunup');
     const callRaw = async (name, args) => (await (await rpc(srv.port, { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name, arguments: args } })).json()).result;
     const call = async (name, args) => JSON.parse((await callRaw(name, args)).content[0].text);
     assert.equal((await call('list_tasks', { area: 'Acme' })).tasks[0].title, 'Ligar para a Ana');
@@ -72,11 +72,11 @@ test('HTTP server: with the wall on, the folder is asked to the session before a
   const { pathToFileURL } = require('node:url');
   const s = setup();
   fs.mkdirSync(path.join(s.root, 'Beta'));
-  fs.writeFileSync(path.join(s.root, '.morrow', 'areas.json'), JSON.stringify({ areas: [{ name: 'Acme', folder: 'Acme' }, { name: 'Beta', folder: 'Beta' }] }));
-  const share = wall => fs.writeFileSync(path.join(s.root, '.morrow', 'claude.json'), JSON.stringify({ areas: { Acme: 'write', Beta: 'write' }, wall }));
+  fs.writeFileSync(path.join(s.root, '.sunup', 'areas.json'), JSON.stringify({ areas: [{ name: 'Acme', folder: 'Acme' }, { name: 'Beta', folder: 'Beta' }] }));
+  const share = wall => fs.writeFileSync(path.join(s.root, '.sunup', 'claude.json'), JSON.stringify({ areas: { Acme: 'write', Beta: 'write' }, wall }));
   const work = path.join(path.dirname(s.root), 'My Project ção #1'); // a name that has to be encoded in a file URI
   fs.mkdirSync(work);
-  fs.writeFileSync(path.join(s.root, '.morrow', 'claude-sessions.json'), JSON.stringify({ folders: { [work]: 'Beta' } }));
+  fs.writeFileSync(path.join(s.root, '.sunup', 'claude-sessions.json'), JSON.stringify({ folders: { [work]: 'Beta' } }));
   share(true);
   const srv = await startHttpServer({ root: () => s.root, dataDir: s.data, token: TOKEN, port: 0, rootsTimeout: 700 });
   let answer = true;

@@ -13,7 +13,7 @@ const en = require('./locales/en.js');
 
 const TABLES = { en };
 const LANGS = ['pt-BR', 'en'];
-const state = globalThis.__morrowI18n || (globalThis.__morrowI18n = { lang: 'pt-BR' });
+const state = globalThis.__sunupI18n || (globalThis.__sunupI18n = { lang: 'pt-BR' });
 
 // 'auto' (or anything unknown) follows the system: pt* -> Portuguese, everything else -> English
 function resolveLang(pref, systemLocales) {

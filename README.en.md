@@ -11,14 +11,12 @@
 Inspired by Obsidian and simplified to what matters day to day when you work for several clients: Markdown notes, tasks, reminders that show up at the right time and a screen that shows your day split by company. If you want, it also brings in each client's Granola meetings, Jira and Linear issues, GitHub PRs and Sentry and Datadog production alerts. And if you work with Claude Code or Codex, it shows every session at work in a pixel-art office.<br>
 **Free, open source, no account and no cloud. For Windows.**
 
-<sub>It was called Morrow until version 0.34.</sub>
-
-[![Latest version](https://img.shields.io/github/v/release/lucasfbb/morrow?label=version&color=ff6a3d)](https://github.com/lucasfbb/morrow/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/lucasfbb/morrow/total?label=downloads&color=30a46c)](https://github.com/lucasfbb/morrow/releases)
-[![MIT License](https://img.shields.io/github/license/lucasfbb/morrow?label=license&color=5b74f0)](LICENSE)
+[![Latest version](https://img.shields.io/github/v/release/lucasfbb/sunup?label=version&color=ff6a3d)](https://github.com/lucasfbb/sunup/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/lucasfbb/sunup/total?label=downloads&color=30a46c)](https://github.com/lucasfbb/sunup/releases)
+[![MIT License](https://img.shields.io/github/license/lucasfbb/sunup?label=license&color=5b74f0)](LICENSE)
 ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20and%2011-171b2e)
 
-<a href="https://github.com/lucasfbb/morrow/releases/latest"><img src="https://img.shields.io/badge/%E2%AC%87%20Download%20for%20Windows-free-ff6a3d?style=for-the-badge" alt="Download for Windows" height="44"></a>
+<a href="https://github.com/lucasfbb/sunup/releases/latest"><img src="https://img.shields.io/badge/%E2%AC%87%20Download%20for%20Windows-free-ff6a3d?style=for-the-badge" alt="Download for Windows" height="44"></a>
 
 [Features](#what-it-does) · [What's new](CHANGELOG.md) · [ChatGPT and Codex](#-assistant-with-your-chatgpt-and-codex) · [Agent Office](#-the-office-for-your-claude-code-and-codex-sessions) · [For freelance devs](#for-freelance-devs-with-several-clients) · [FAQ](#faq) · [Build](#build-from-source)
 
@@ -194,7 +192,7 @@ The same sessions show on each client's card in **Today**, the ones waiting for 
 
 To turn it on, click **Agent sessions** under Connections, turn on Claude Code, Codex or both, and tell Sunup which folder belongs to which client (a folder covers its subfolders and worktrees). Read-only and only on your computer: Sunup reads what Claude Code and Codex write, never changes anything and sends nothing out. Passwords, tokens and keys that show up in the conversations are hidden, and turning it off deletes what it kept.
 
-Curious how it works inside? [A page with the animated room, one record at a time](https://lucasfbb.github.io/morrow/explainers/office.html) ([em português](https://lucasfbb.github.io/morrow/explainers/escritorio.html)).
+Curious how it works inside? [A page with the animated room, one record at a time](https://lucasfbb.github.io/sunup/explainers/office.html) ([em português](https://lucasfbb.github.io/sunup/explainers/escritorio.html)).
 
 ### 🔌 Your Claude fills in Sunup
 
@@ -317,13 +315,13 @@ Notes/
 
 - **Don't keep passwords, tokens or keys in your notes.** They are plain text files that go along with any backup or sync. Use a password manager and write down only *where* the access is.
 - **Check the contract before syncing the folder to a cloud.** Many clients have confidentiality clauses. The app itself sends nothing off your computer.
-- **Integrations keep a local copy.** Granola minutes become notes, and the list of issues, PRs and alerts lives in `.morrow/issues.json`, inside the notes folder. If the folder goes to a cloud, that goes along. Sign-ins are kept outside it, encrypted by Windows.
+- **Integrations keep a local copy.** Granola minutes become notes, and the list of issues, PRs and alerts lives in `.sunup/issues.json`, inside the notes folder. If the folder goes to a cloud, that goes along. Sign-ins are kept outside it, encrypted by Windows.
 
 <br>
 
 ## Install
 
-1. Download `Sunup-Setup-x.y.z.exe` from the [releases page](https://github.com/lucasfbb/morrow/releases/latest).
+1. Download `Sunup-Setup-x.y.z.exe` from the [releases page](https://github.com/lucasfbb/sunup/releases/latest).
 2. Open the installer. Since it isn't digitally signed yet, Windows shows **"Windows protected your PC"**: click **More info → Run anyway**.
 3. On first launch, choose the notes folder. It can be a new one ("Create a Sunup folder in your user folder", which is `C:\Users\<you>\Sunup`) or one you already use.
 4. Optional: right-click the Sunup icon near the clock and turn on **Start with Windows**, so you don't miss any reminder.
@@ -382,9 +380,9 @@ Any task line with `(@date time)`, in any note:
 - **Reminders created by the app:** in the chosen area's `Lembretes.md` (the file name is the same in both languages).
 - **Daily notes:** in `Diário/YYYY-MM-DD.md` inside the area.
 - **Pasted images:** in an `anexos/` folder next to the note.
-- **Area list:** in `.morrow/areas.json`, inside the notes folder, so it goes along if you sync.
-- **Area images:** in `.morrow/icons/`, downscaled to at most 256 px.
-- **App preferences** (theme, language, window size, reminder state): in `%APPDATA%\Morrow` (the app's old name, kept so nobody loses their settings).
+- **Area list:** in `.sunup/areas.json`, inside the notes folder, so it goes along if you sync.
+- **Area images:** in `.sunup/icons/`, downscaled to at most 256 px.
+- **App preferences** (theme, language, window size, reminder state): in `%APPDATA%\Sunup`.
 </details>
 
 <br>
@@ -440,8 +438,8 @@ Because the installer isn't digitally signed, which costs money. All the code is
 You need [Node.js](https://nodejs.org/) 20 or newer.
 
 ```powershell
-git clone https://github.com/lucasfbb/morrow.git
-cd morrow
+git clone https://github.com/lucasfbb/sunup.git
+cd sunup
 npm install
 npm start          # runs the app
 npm run dist       # builds the installer in release/
@@ -467,7 +465,7 @@ The full map, file by file, is in [`docs/architecture.md`](docs/architecture.md)
 
 ## Contributing
 
-Issues and pull requests are welcome, in English or Portuguese. Before your first PR, read [**CONTRIBUTING.en.md**](CONTRIBUTING.en.md): how to run the app, the project rules and what to check before opening the PR. Found a problem or have an idea? [Open an issue](https://github.com/lucasfbb/morrow/issues/new/choose); for big changes, agree on it in the issue before starting. Security issues go privately, through [SECURITY.md](SECURITY.md).
+Issues and pull requests are welcome, in English or Portuguese. Before your first PR, read [**CONTRIBUTING.en.md**](CONTRIBUTING.en.md): how to run the app, the project rules and what to check before opening the PR. Found a problem or have an idea? [Open an issue](https://github.com/lucasfbb/sunup/issues/new/choose); for big changes, agree on it in the issue before starting. Security issues go privately, through [SECURITY.md](SECURITY.md).
 
 Working on the interface? Follow [`DESIGN.md`](DESIGN.md): tokens, components, accessibility and logo usage. Using an AI agent (Claude Code, Codex)? [`AGENTS.md`](AGENTS.md) already points to it.
 

@@ -26,26 +26,26 @@ if (!old && (maj > 0 || min > 15 || (min === 15 && patch >= 2))) {
   if (en < 0 || pt < 0) { console.error(`The ${version} section needs the English part (### New / ### Fixes) and the Portuguese part (### Novidades / ### Correções).`); process.exit(1); }
   if (pt < en) { console.error(`In the ${version} section the Portuguese part must come after the English part.`); process.exit(1); }
 }
-const exe = `${atLeast(0, 35) ? 'Sunup' : atLeast(0, 4) ? 'Morrow' : 'Notas'}-Setup-${version}.exe`;
+const exe = `Sunup-Setup-${version}.exe`;
 const hasUpdater = atLeast(0, 12);
 
 let head;
 if (old) {
   head = `## Old version
 
-This is an old version${atLeast(0, 35) ? '' : `, still named ${atLeast(0, 4) ? 'Morrow' : 'Notas'}`}. To install Sunup, download the newest version from **[Releases → Latest](https://github.com/lucasfbb/morrow/releases/latest)**${hasUpdater ? '' : '; from 0.12 on, the app itself tells you when a new version is out'}.
+This is an old version${atLeast(0, 35) ? '' : ', from before the app got its current name'}. To install Sunup, download the newest version from **[Releases → Latest](https://github.com/lucasfbb/sunup/releases/latest)**${hasUpdater ? '' : '; from 0.12 on, the app itself tells you when a new version is out'}.
 
-<sub>This version's installer is \`${exe}\`, under Assets.</sub>`;
+<sub>This version's installer is the \`.exe\` file under Assets.</sub>`;
 } else {
   head = `## How to install
 
-Download **\`${exe}\`** (under Assets, below) and run it. If you already have the app (called Morrow until 0.34), it tells you: "New version ${version}" (or "Nova versão ${version}") shows up in the sidebar footer.
+Download **\`${exe}\`** (under Assets, below) and run it. If you already have the app, it tells you: "New version ${version}" (or "Nova versão ${version}") shows up in the sidebar footer.
 
 <sub>The \`latest.yml\` and \`.blockmap\` files are for automatic updates, and "Source code" is the source code. You don't need to download any of them. On the first install, Windows may warn that the app isn't recognized: click "More info" and then "Run anyway".</sub>
 
 ## Para instalar
 
-Baixe o **\`${exe}\`** (em Assets, logo abaixo) e rode. Quem já tem o app (chamado Morrow até a 0.34) é avisado nele mesmo: aparece "Nova versão ${version}" no rodapé da barra lateral. As novidades em português estão no fim desta página.`;
+Baixe o **\`${exe}\`** (em Assets, logo abaixo) e rode. Quem já tem o app é avisado nele mesmo: aparece "Nova versão ${version}" no rodapé da barra lateral. As novidades em português estão no fim desta página.`;
 }
 
 process.stdout.write(`${head}

@@ -172,7 +172,7 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
       <li>Na primeira vez lê só o fim (1 MB). Se ali não tiver título, a janela cresce até 16 MB e, por último, olha o começo do arquivo.</li>
       <li>A primeira linha cortada pela janela é descartada; a última, se ainda está sendo escrita, fica para a próxima leitura.</li>
       <li>Linhas gigantes (imagens coladas, acima de 32 MB) são puladas sem ler.</li>
-      <li>O ponto de leitura de cada arquivo fica em <code>.morrow/claude-sessions-cache.json</code>. Se o arquivo encolher, ele recomeça do zero.</li>
+      <li>O ponto de leitura de cada arquivo fica em <code>.sunup/claude-sessions-cache.json</code>. Se o arquivo encolher, ele recomeça do zero.</li>
     </ul>
   </div>
   <div>
@@ -248,7 +248,7 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
     <thead><tr><th>Arquivo</th><th>O que faz</th></tr></thead>
     <tbody>
       <tr><td><code>src/core/claude-sessions.js</code></td><td>Leitor: lê por offsets, junta os registros, decide o estado, esconde segredos, liga pasta a cliente, monta a nota "Onde parei". Agora também guarda a última ferramenta e os ajudantes abertos.</td></tr>
-      <tr><td><code>src/integrations/claude-sessions.js</code></td><td>Vigia da pasta, conferência a cada minuto, cache e regras de pasta em <code>.morrow/</code>.</td></tr>
+      <tr><td><code>src/integrations/claude-sessions.js</code></td><td>Vigia da pasta, conferência a cada minuto, cache e regras de pasta em <code>.sunup/</code>.</td></tr>
       <tr><td><code>src/renderer/views/office.js</code></td><td>O Escritório: salas, bonecos, caminho, balões, clique. Novo, 530 linhas.</td></tr>
       <tr><td><code>src/renderer/connections/sessions.js</code></td><td>Linhas da tela Hoje, painel da sessão, diálogo de pastas e o número na barra lateral.</td></tr>
       <tr><td><code>src/renderer/styles/tokens.css</code></td><td>Seção 4, paleta <code>--px-*</code> da cena, documentada em <code>design-tokens.md</code>.</td></tr>

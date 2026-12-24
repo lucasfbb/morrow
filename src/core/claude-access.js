@@ -1,9 +1,9 @@
 'use strict';
 // What Claude may see in a notes folder and what it changed there, kept inside the folder itself
-// (<notes folder>/.morrow/claude.json and claude-log.jsonl). No Electron: used by the app (src/main/claude.js)
+// (<notes folder>/.sunup/claude.json and claude-log.jsonl). No Electron: used by the app (src/main/claude.js)
 // and by the MCP server (src/mcp).
 //
-// Why inside the notes folder and not in the app's data folder (%APPDATA%\Morrow): the MCP server runs
+// Why inside the notes folder and not in the app's data folder (%APPDATA%\Sunup): the MCP server runs
 // as a child of the Claude app, and on Windows the Store (MSIX) build of Claude sees its own copy of
 // %APPDATA%. Its writes land in %LOCALAPPDATA%\Packages\<package>\LocalCache\Roaming, and its reads prefer
 // that copy when it exists. So the server and the app would each read and write a different config.json
@@ -11,8 +11,8 @@
 const path = require('path');
 const fs = require('fs');
 const { routeSession, projectFolder } = require('./claude-sessions');
+const { OLD, vaultDirName } = require('./old-name');
 
-const DIR = '.morrow';
 const ACCESS_FILE = 'claude.json';
 const LOG_FILE = 'claude-log.jsonl';
 const LOCK_FILE = 'claude.lock';
@@ -21,7 +21,7 @@ const LEVELS = ['read', 'write'];
 const LOG_MAX = 2 * 1024 * 1024;
 const LOG_KEEP = 300;
 
-const fileIn = (root, name) => path.join(root, DIR, name);
+const fileIn = (root, name) => path.join(root, vaultDirName(root), name);
 // the key the old versions used in config.claudeAreas
 const rootKey = root => path.resolve(String(root || '')).toLowerCase();
 
@@ -148,7 +148,7 @@ function legacyLogFiles(userData, localAppData = process.env.LOCALAPPDATA) {
     const pkgs = path.join(localAppData, 'Packages');
     let names = [];
     try { names = fs.readdirSync(pkgs); } catch { /* not Windows, or no packages */ }
-    for (const n of names) out.push(path.join(pkgs, n, 'LocalCache', 'Roaming', path.basename(userData), LOG_FILE));
+    for (const n of names) for (const app of new Set([path.basename(userData), OLD.data])) out.push(path.join(pkgs, n, 'LocalCache', 'Roaming', app, LOG_FILE));
   }
   return out.filter(f => fs.existsSync(f));
 }
@@ -225,6 +225,6 @@ function httpRegistrationState(registered, wanted, stdioWanted) {
 
 module.exports = {
   httpRegistrationState,
-  DIR, ACCESS_FILE, LOG_FILE, LOCK_FILE, LEVELS, fileIn, rootKey,
+  ACCESS_FILE, LOG_FILE, LOCK_FILE, LEVELS, fileIn, rootKey,
   readAccess, writeAccess, setLevel, readWall, setWall, readFolders, wallAreas, appendLog, readLog, legacyLogFiles, mergeLogs, migrate, parseServerArgs, registrationState,
 };

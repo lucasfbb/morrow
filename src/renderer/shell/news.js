@@ -20,7 +20,7 @@ import { openArtifactsHome } from '../views/artifacts.js';
 import { setView } from '../views/view.js';
 
 const { morphFrames } = motion;
-const CHANGELOG = 'https://github.com/lucasfbb/morrow/blob/main/CHANGELOG.md';
+const CHANGELOG = 'https://github.com/lucasfbb/sunup/blob/main/CHANGELOG.md';
 const CLOSE = svg('<path d="M6 6l12 12M18 6 6 18"/>', 12);
 const MINUS = svg('<path d="M5 12h14"/>', 16);
 const ARROW = svg('<path d="M5 12h14M13 6l6 6-6 6"/>', 14);

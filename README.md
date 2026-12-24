@@ -11,14 +11,12 @@
 Inspirado no Obsidian e simplificado para o que importa no dia a dia de quem atende vários clientes: notas em Markdown, tarefas, lembretes que aparecem na hora certa e uma tela que mostra o seu dia separado por empresa. Se quiser, ela também traz as reuniões do Granola, as issues do Jira e do Linear, os PRs do GitHub e os alertas de produção do Sentry e do Datadog de cada cliente. E, se você trabalha com o Claude Code ou o Codex, mostra cada sessão trabalhando num escritório em pixel art.<br>
 **Grátis, código aberto, sem conta e sem nuvem. Para Windows.**
 
-<sub>Até a versão 0.34 ele se chamava Morrow.</sub>
-
-[![Última versão](https://img.shields.io/github/v/release/lucasfbb/morrow?label=vers%C3%A3o&color=ff6a3d)](https://github.com/lucasfbb/morrow/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/lucasfbb/morrow/total?label=downloads&color=30a46c)](https://github.com/lucasfbb/morrow/releases)
-[![Licença MIT](https://img.shields.io/github/license/lucasfbb/morrow?label=licen%C3%A7a&color=5b74f0)](LICENSE)
+[![Última versão](https://img.shields.io/github/v/release/lucasfbb/sunup?label=vers%C3%A3o&color=ff6a3d)](https://github.com/lucasfbb/sunup/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/lucasfbb/sunup/total?label=downloads&color=30a46c)](https://github.com/lucasfbb/sunup/releases)
+[![Licença MIT](https://img.shields.io/github/license/lucasfbb/sunup?label=licen%C3%A7a&color=5b74f0)](LICENSE)
 ![Windows 10 e 11](https://img.shields.io/badge/Windows-10%20e%2011-171b2e)
 
-<a href="https://github.com/lucasfbb/morrow/releases/latest"><img src="https://img.shields.io/badge/%E2%AC%87%20Baixar%20para%20Windows-gr%C3%A1tis-ff6a3d?style=for-the-badge" alt="Baixar para Windows" height="44"></a>
+<a href="https://github.com/lucasfbb/sunup/releases/latest"><img src="https://img.shields.io/badge/%E2%AC%87%20Baixar%20para%20Windows-gr%C3%A1tis-ff6a3d?style=for-the-badge" alt="Baixar para Windows" height="44"></a>
 
 [Recursos](#o-que-ele-faz) · [Novidades](CHANGELOG.md) · [ChatGPT e Codex](#-assistente-com-o-seu-chatgpt-e-o-codex) · [Escritório dos agentes](#-o-escritório-das-suas-sessões-do-claude-code-e-do-codex) · [Para devs PJ](#para-devs-pj-com-vários-clientes) · [Perguntas frequentes](#perguntas-frequentes) · [Compilar](#compilar-a-partir-do-código)
 
@@ -192,7 +190,7 @@ As mesmas sessões aparecem no cartão de cada cliente na tela **Hoje**, com as 
 
 Para ligar, clique em **Sessões dos agentes**, em Conexões, ligue o Claude Code, o Codex ou os dois, e diga qual pasta é de qual cliente (uma pasta vale para as subpastas e os worktrees). Só leitura e só no seu computador: o Sunup lê o que o Claude Code e o Codex gravam, nunca muda nada e não manda nada para fora. Senhas, tokens e chaves que aparecem nas conversas ficam escondidos, e desligar apaga o que ele guardou.
 
-Curioso para ver como funciona por dentro? [Uma página com a sala animada, registro por registro](https://lucasfbb.github.io/morrow/explainers/escritorio.html) ([in English](https://lucasfbb.github.io/morrow/explainers/office.html)).
+Curioso para ver como funciona por dentro? [Uma página com a sala animada, registro por registro](https://lucasfbb.github.io/sunup/explainers/escritorio.html) ([in English](https://lucasfbb.github.io/sunup/explainers/office.html)).
 
 ### 🔌 O seu Claude preenche o Sunup
 
@@ -315,13 +313,13 @@ Notas/
 
 - **Não guarde senhas, tokens nem chaves nas notas.** São arquivos de texto puro, que vão junto em qualquer backup ou sincronização. Use um gerenciador de senhas e anote só *onde* está o acesso.
 - **Confira o contrato antes de sincronizar a pasta numa nuvem.** Muitos clientes têm cláusula de confidencialidade. O app em si não manda nada para fora do seu computador.
-- **As integrações guardam uma cópia local.** As atas do Granola viram notas, e a lista de issues, PRs e alertas fica em `.morrow/issues.json`, dentro da pasta de notas. Se a pasta vai para alguma nuvem, isso vai junto. Os logins ficam fora dela, criptografados pelo Windows.
+- **As integrações guardam uma cópia local.** As atas do Granola viram notas, e a lista de issues, PRs e alertas fica em `.sunup/issues.json`, dentro da pasta de notas. Se a pasta vai para alguma nuvem, isso vai junto. Os logins ficam fora dela, criptografados pelo Windows.
 
 <br>
 
 ## Instalar
 
-1. Baixe o `Sunup-Setup-x.y.z.exe` na [página de versões](https://github.com/lucasfbb/morrow/releases/latest).
+1. Baixe o `Sunup-Setup-x.y.z.exe` na [página de versões](https://github.com/lucasfbb/sunup/releases/latest).
 2. Abra o instalador. Como ele ainda não tem assinatura digital, o Windows mostra **"O Windows protegeu o computador"**: clique em **Mais informações → Executar assim mesmo**.
 3. Na primeira abertura, escolha a pasta das notas. Pode ser uma nova ("Criar a pasta Sunup na sua pasta de usuário", que fica em `C:\Users\<você>\Sunup`) ou uma que você já usa.
 4. Opcional: clique no ícone do Sunup perto do relógio com o botão direito e ligue **Abrir junto com o Windows**, para não perder nenhum aviso.
@@ -380,9 +378,9 @@ Qualquer linha de tarefa com `(@data hora)`, em qualquer nota:
 - **Lembretes criados pelo app:** no `Lembretes.md` da área escolhida.
 - **Notas do dia:** em `Diário/AAAA-MM-DD.md` dentro da área.
 - **Imagens coladas:** numa pasta `anexos/` ao lado da nota.
-- **Lista de áreas:** em `.morrow/areas.json`, dentro da pasta de notas, para ir junto se você sincronizar.
-- **Imagens das áreas:** em `.morrow/icons/`, reduzidas para no máximo 256 px.
-- **Preferências do app** (tema, tamanho da janela, estado dos avisos): em `%APPDATA%\Morrow` (o nome antigo do app, mantido para ninguém perder a configuração).
+- **Lista de áreas:** em `.sunup/areas.json`, dentro da pasta de notas, para ir junto se você sincronizar.
+- **Imagens das áreas:** em `.sunup/icons/`, reduzidas para no máximo 256 px.
+- **Preferências do app** (tema, tamanho da janela, estado dos avisos): em `%APPDATA%\Sunup`.
 </details>
 
 <br>
@@ -438,8 +436,8 @@ Porque o instalador não tem assinatura digital, que é paga. O código está to
 Precisa do [Node.js](https://nodejs.org/) 20 ou mais novo.
 
 ```powershell
-git clone https://github.com/lucasfbb/morrow.git
-cd morrow
+git clone https://github.com/lucasfbb/sunup.git
+cd sunup
 npm install
 npm start          # roda o app
 npm run dist       # gera o instalador em release/
@@ -465,7 +463,7 @@ O mapa completo, arquivo por arquivo, está em [`docs/architecture.md`](docs/arc
 
 ## Contribuir
 
-Issues e pull requests são bem-vindos, em português ou em inglês. Antes do primeiro PR, leia o [**CONTRIBUTING.md**](CONTRIBUTING.md): como rodar o app, as regras do projeto e o que conferir antes de abrir o PR. Encontrou um problema ou tem uma ideia? [Abra uma issue](https://github.com/lucasfbb/morrow/issues/new/choose); para mudanças grandes, combine na issue antes de começar. Falha de segurança vai em particular, pelo [SECURITY.md](SECURITY.md).
+Issues e pull requests são bem-vindos, em português ou em inglês. Antes do primeiro PR, leia o [**CONTRIBUTING.md**](CONTRIBUTING.md): como rodar o app, as regras do projeto e o que conferir antes de abrir o PR. Encontrou um problema ou tem uma ideia? [Abra uma issue](https://github.com/lucasfbb/sunup/issues/new/choose); para mudanças grandes, combine na issue antes de começar. Falha de segurança vai em particular, pelo [SECURITY.md](SECURITY.md).
 
 Mexendo na interface? Siga o [`DESIGN.md`](DESIGN.md): tokens, componentes, acessibilidade e uso do logo. Usa um agente de IA (Claude Code, Codex)? O [`AGENTS.md`](AGENTS.md) já aponta para ele.
 

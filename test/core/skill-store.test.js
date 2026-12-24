@@ -7,7 +7,7 @@ const path = require('path');
 const { agentDirs, listSkills, readSkill, installSkill, removeSkill, skillDir } = require('../../src/core/skill-store');
 
 function sandbox() {
-  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'morrow-skills-'));
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'sunup-skills-'));
   fs.mkdirSync(path.join(home, '.claude'));
   return { home, dirs: agentDirs(home, {}) };
 }

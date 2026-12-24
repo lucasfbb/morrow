@@ -1,7 +1,7 @@
 'use strict';
 // ---------- atualização automática (releases do GitHub, via electron-updater) ----------
 // Only checks: the new version is downloaded when the person clicks "Download and install", and the
-// app restarts into it. MORROW_UPDATE_URL points to a local feed in tests.
+// app restarts into it. SUNUP_UPDATE_URL points to a local feed in tests.
 const { app, ipcMain } = require('electron');
 const { ctx, send } = require('./context');
 const { saveConfig } = require('./config');
@@ -24,7 +24,7 @@ function sendUpdate(patch) {
 const firstLine = e => String((e && e.message) || e).split('\n')[0].slice(0, 200);
 
 function setupUpdater() {
-  const testFeed = process.env.MORROW_UPDATE_URL;
+  const testFeed = process.env.SUNUP_UPDATE_URL;
   if (!app.isPackaged && !testFeed) return;
   try { ({ autoUpdater: updater } = require('electron-updater')); } catch (e) { console.error('updater', e); return; }
   updater.autoDownload = false; // só baixa quando a pessoa clica em "Baixar e instalar"
@@ -39,7 +39,7 @@ function setupUpdater() {
   updater.on('update-downloaded', info => {
     sendUpdate({ state: 'ready', version: info.version });
     // a pessoa já pediu para instalar: reinicia na versão nova
-    if (process.env.MORROW_UPDATE_URL) { console.log('[update] baixado e conferido; no teste não instala'); return; }
+    if (process.env.SUNUP_UPDATE_URL) { console.log('[update] baixado e conferido; no teste não instala'); return; }
     ctx.quitting = true;
     setTimeout(() => updater.quitAndInstall(true, true), 1200);
   });

@@ -8,7 +8,6 @@ Folha visual: [`guia_visual.png`](guia_visual.png).
 
 - Em texto corrido: **Sunup**, com S maiúsculo. No logo, em minúsculas.
 - Nunca "SunUp", "Sun Up" ou "SUNUP".
-- Até a versão 0.34 o app se chamava Morrow.
 
 ## O símbolo
 
@@ -67,4 +66,4 @@ O nome e o logo não fazem parte da licença MIT do código. As regras estão em
 
 ## Link
 
-https://github.com/lucasfbb/morrow
+https://github.com/lucasfbb/sunup

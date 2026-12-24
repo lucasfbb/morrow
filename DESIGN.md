@@ -18,7 +18,7 @@ Sunup is a work tool that stays open all day. The interface has to be **calm, de
 
 The official brand kit is in [`docs/brand/`](docs/brand/). It is the **source of truth**: logo, symbol, icons, palette and [guide](docs/brand/guia_de_marca.md).
 
-- **Name:** *sunup* is sunrise. "From sunup to sundown" is the whole working day: you open the app in the morning and the day is already organized. (Until 0.34 the app was called Morrow.)
+- **Name:** *sunup* is sunrise. "From sunup to sundown" is the whole working day: you open the app in the morning and the day is already organized.
 - **Symbol:** half a sun over three lines that get shorter. From afar, the sun rising on the horizon; up close, the day's task list.
 - **Logo:** the symbol + "sunup" in lowercase. In running text, "Sunup".
 - **Tagline:** "Organize hoje. Planeje amanhã." (in English: "Organize today. Plan tomorrow.")

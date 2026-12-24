@@ -1,5 +1,5 @@
 // Sunup's MCP server over stdio: the client starts it with Sunup's own executable
-// (ELECTRON_RUN_AS_NODE=1 Morrow.exe dist/mcp.js --root <notes folder> --data <app data folder>).
+// (ELECTRON_RUN_AS_NODE=1 Sunup.exe dist/mcp.js --root <notes folder> --data <app data folder>).
 // It opens no port and uses no network. Registrations from before --root pass only --data.
 // Claude Code now talks to the running app over HTTP instead (src/mcp/http.js); this stays for other
 // clients (Claude Desktop, a copied config) and works with Sunup closed.

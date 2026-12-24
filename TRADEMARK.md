@@ -19,7 +19,7 @@ O código do Sunup é aberto sob a [licença MIT](LICENSE): você pode usar, mod
 
 **Vai publicar o seu fork?** Troque o nome, o logo e o ícone, o `appId` e o `build.publish` no `package.json` (senão o seu app procura atualizações no repositório oficial) e mantenha o arquivo `LICENSE` com o aviso de copyright, como a MIT pede.
 
-Para pedir autorização ou relatar um uso indevido, fale com [@lucasfbb](https://github.com/lucasfbb) ou [abra uma issue](https://github.com/lucasfbb/morrow/issues/new/choose).
+Para pedir autorização ou relatar um uso indevido, fale com [@lucasfbb](https://github.com/lucasfbb) ou [abra uma issue](https://github.com/lucasfbb/sunup/issues/new/choose).
 
 Jira, Linear, GitHub, Sentry, Datadog, Granola, ChatGPT, Codex, Claude, Obsidian, Windows e os outros nomes e logos citados são dos seus donos. Aparecem só para identificar as integrações e comparações; o Sunup não tem vínculo com eles.
 
@@ -42,6 +42,6 @@ Sunup's code is open under the [MIT license](LICENSE): you may use, modify, dist
 
 **Publishing your fork?** Change the name, the logo and the icon, plus the `appId` and `build.publish` in `package.json` (otherwise your app looks for updates in the official repository), and keep the `LICENSE` file with its copyright notice, as MIT requires.
 
-To ask for permission or report misuse, contact [@lucasfbb](https://github.com/lucasfbb) or [open an issue](https://github.com/lucasfbb/morrow/issues/new/choose).
+To ask for permission or report misuse, contact [@lucasfbb](https://github.com/lucasfbb) or [open an issue](https://github.com/lucasfbb/sunup/issues/new/choose).
 
 Jira, Linear, GitHub, Sentry, Datadog, Granola, ChatGPT, Codex, Claude, Obsidian, Windows and the other names and logos mentioned belong to their owners. They appear only to identify integrations and comparisons; Sunup is not affiliated with them.

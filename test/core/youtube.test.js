@@ -23,7 +23,7 @@ const FEED = `<?xml version="1.0" encoding="UTF-8"?>
  </entry>
  <entry>
   <yt:videoId>BBBBBBBBBBB</yt:videoId>
-  <title>Notion ou Morrow? &#x1F914;</title>
+  <title>Notion ou Sunup? &#x1F914;</title>
   <link rel="alternate" href="https://www.youtube.com/shorts/BBBBBBBBBBB"/>
   <published>2026-12-03T12:00:00+00:00</published>
   <media:group><media:community><media:statistics views="87"/></media:community></media:group>
@@ -52,7 +52,7 @@ test('parseFeed reads the channel and its videos, with views and shorts', () => 
   assert.deepEqual(r.channel, { id: ID, title: 'Dev & PJ', url: `https://www.youtube.com/channel/${ID}` });
   assert.equal(r.videos.length, 2);
   assert.deepEqual(r.videos[0], { id: 'AAAAAAAAAAA', title: 'Quanto ganha um dev PJ em 2026?', url: 'https://www.youtube.com/watch?v=AAAAAAAAAAA', published: '2026-12-05T21:00:00+00:00', views: 1234, thumb: 'https://i1.ytimg.com/vi/AAAAAAAAAAA/hqdefault.jpg', short: false });
-  assert.equal(r.videos[1].title, 'Notion ou Morrow? 🤔');
+  assert.equal(r.videos[1].title, 'Notion ou Sunup? 🤔');
   assert.equal(r.videos[1].short, true);
   assert.equal(r.videos[1].views, 87);
 });
@@ -80,7 +80,7 @@ test('matchPieces: the link a piece keeps first, then a title close enough; one 
 });
 
 test('titleScore ignores case, accents and punctuation', () => {
-  assert.equal(yt.titleScore('Notion ou Morrow?', 'notion OU morrow'), 1);
+  assert.equal(yt.titleScore('Notion ou Sunup?', 'notion OU sunup'), 1);
   assert.ok(yt.titleScore('Primeira semana com cliente novo', 'Minha primeira semana com cliente novo') >= 0.75);
   assert.ok(yt.titleScore('Minha rotina de dev', 'Quanto ganha um dev PJ') < 0.5);
 });

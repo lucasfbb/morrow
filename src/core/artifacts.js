@@ -80,14 +80,14 @@ async function listArtifacts(root, areas = []) {
 // access to Sunup or to the disk (only files next to it, through the artifact protocol); it may load
 // libraries and fonts from the web, as it would in the browser.
 const ARTIFACT_CSP = [
-  "default-src 'self' morrow-art: data: blob: https:",
-  "script-src 'self' morrow-art: 'unsafe-inline' 'unsafe-eval' data: blob: https:",
-  "style-src 'self' morrow-art: 'unsafe-inline' data: https:",
-  "img-src 'self' morrow-art: data: blob: https: http:",
-  "font-src 'self' morrow-art: data: https:",
-  "media-src 'self' morrow-art: data: blob: https:",
+  "default-src 'self' sunup-art: data: blob: https:",
+  "script-src 'self' sunup-art: 'unsafe-inline' 'unsafe-eval' data: blob: https:",
+  "style-src 'self' sunup-art: 'unsafe-inline' data: https:",
+  "img-src 'self' sunup-art: data: blob: https: http:",
+  "font-src 'self' sunup-art: data: https:",
+  "media-src 'self' sunup-art: data: blob: https:",
   "connect-src 'self' https: data: blob:",
-  "frame-src 'self' morrow-art: https: data: blob:",
+  "frame-src 'self' sunup-art: https: data: blob:",
   "form-action 'none'",
   "base-uri 'self'",
 ].join('; ');

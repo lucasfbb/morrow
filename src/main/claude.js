@@ -2,7 +2,7 @@
 // Claude (MCP): which areas Claude can read or change, the button that adds Sunup's MCP server to
 // Claude Code, and the list of what Claude changed. The server itself is src/mcp: served by this app over
 // HTTP for Claude Code (dist/mcp-http.js), or started per client over stdio (dist/mcp.js).
-// The areas and the list live in the notes folder (.morrow/claude.json and claude-log.jsonl), not in
+// The areas and the list live in the notes folder (.sunup/claude.json and claude-log.jsonl), not in
 // config.json: why in src/core/claude-access.js.
 const { app, ipcMain, clipboard } = require('electron');
 const { execFile } = require('child_process');
@@ -13,9 +13,10 @@ const { ctx, ROOT, SMOKE } = require('./context');
 const { saveConfigNow } = require('./config');
 const { t } = require('../core/i18n');
 const claudeAccess = require('../core/claude-access');
+const { OLD, isOldServer } = require('../core/old-name');
 const { startMcpHttp, mcpHttp } = require('./mcp-http');
 
-const NAME = 'morrow';
+const NAME = 'sunup';
 
 // how any MCP client starts the server: Sunup's own executable running as Node, told the notes folder
 function serverConfig() {
@@ -46,9 +47,12 @@ function httpConfig() {
 
 // what Claude Code has registered: false, 'ok', 'stale', 'stdio', 'old' or, with no HTTP server, the
 // stdio states (src/core/claude-access.js)
+const servers = () => { try { return JSON.parse(fs.readFileSync(claudeConfigFile(), 'utf8')).mcpServers || {}; } catch { return {}; } };
+// this app, registered by a version that had the old name
+const oldRegistered = () => isOldServer(servers()[OLD.server]);
 function registered() {
   try {
-    const reg = (JSON.parse(fs.readFileSync(claudeConfigFile(), 'utf8')).mcpServers || {})[NAME];
+    const reg = servers()[NAME];
     const h = httpConfig();
     return h ? claudeAccess.httpRegistrationState(reg, h, serverConfig()) : claudeAccess.registrationState(reg, serverConfig());
   } catch { return false; }
@@ -68,6 +72,11 @@ function runClaude(args) {
   });
 }
 async function connectCode() {
+  await register();
+  // after the new one, so a failure in between never leaves Claude Code without it
+  if (oldRegistered()) await runClaude(['mcp', 'remove', OLD.server, '-s', 'user']);
+}
+async function register() {
   await startMcpHttp();
   const h = httpConfig();
   if (registered()) await runClaude(['mcp', 'remove', NAME, '-s', 'user']);
@@ -111,7 +120,8 @@ async function syncRegistration() {
   if (SMOKE || following || !app.isPackaged) return;
   await startMcpHttp();
   const r = registered();
-  if (r !== 'stdio' && r !== 'stale' && r !== 'folder') return;
+  const renamed = oldRegistered() && r !== 'old';
+  if (!renamed && r !== 'stdio' && r !== 'stale' && r !== 'folder') return;
   following = connectCode().catch(e => console.error('claude registration', e)).finally(() => { following = null; });
 }
 
