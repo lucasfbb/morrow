@@ -9,7 +9,7 @@ only in Portuguese.
 ## 0.35.0 · December 24, 2026
 
 ### New
-- **Morrow is now Sunup.** Same app, same notes, new name: sunup is sunrise, the start of a day that is already organized. On the first start, your settings, connections, areas and Claude Code move to the new name by themselves. <!-- news: today -->
+- **The app is now Sunup.** A new name for the same app, with the same notes: sunup is sunrise, the start of a day that is already organized. On the first start, your settings, connections, areas and Claude Code move to the new name by themselves. <!-- news: today -->
 - **Good to know about the new name.** It is the same installation, in a folder now called Sunup, not a second app. If the old icon was pinned to the taskbar, pin the new one. If you pasted the configuration into Claude Desktop by hand, copy it again in Connections › Claude. If your notes folder syncs between computers, update all of them: an older version doesn't show the areas until it is updated. <!-- news: skip -->
 - **A new look.** New logo and icon, a night-blue dark theme and a paper light theme, orange only on the main action, blue on links and selection, and titles in a new typeface. The themes you chose, like Dracula and Nord, stay as they are. <!-- news: skip -->
 
@@ -17,7 +17,7 @@ only in Portuguese.
 - **The installer no longer gets stuck when the app is open.** It waited forever for Windows to close the app; now it closes it and goes on.
 
 ### Novidades
-- **O Morrow agora é Sunup.** O mesmo app, as mesmas notas, nome novo: sunup é o nascer do sol, o começo de um dia que já está organizado. Na primeira vez que abrir, suas configurações, conexões, áreas e o Claude Code passam sozinhos para o nome novo.
+- **O app agora é Sunup.** Nome novo para o mesmo app, com as mesmas notas: sunup é o nascer do sol, o começo de um dia que já está organizado. Na primeira vez que abrir, suas configurações, conexões, áreas e o Claude Code passam sozinhos para o nome novo.
 - **Bom saber sobre o nome novo.** É a mesma instalação, numa pasta que agora se chama Sunup, e não um segundo app. Se o ícone antigo estava fixado na barra de tarefas, fixe o novo. Se você colou a configuração no Claude Desktop à mão, copie de novo em Conexões › Claude. Se a sua pasta de notas sincroniza entre computadores, atualize todos: a versão antiga não mostra as áreas enquanto não for atualizada.
 - **Visual novo.** Logo e ícone novos, tema escuro azul-noite e tema claro cor de papel, laranja só na ação principal, azul em links e seleção, e títulos com uma letra nova. Os temas que você escolheu, como Dracula e Nord, continuam iguais.
 
