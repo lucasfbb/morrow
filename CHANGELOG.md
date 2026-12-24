@@ -6,6 +6,14 @@ dialog shows the part in the app's language, and apps up to 0.14 show everything
 Portuguese heading on. The notes of each GitHub release come from here. Entries up to 0.14.1 are
 only in Portuguese.
 
+## 0.35.1 · December 24, 2026
+
+### New
+- **The window's top is now part of the app.** The Windows title bar is gone: the note's bar goes up to the edge, in the color of your theme, with the minimize, maximize and close buttons in it. Drag the window by any empty spot at the top, and double-click there to maximize. The Alt key still opens the app menu. <!-- news: today -->
+
+### Novidades
+- **O topo da janela agora é do app.** A barra de título do Windows saiu: a barra da nota vai até a borda, na cor do seu tema, com os botões de minimizar, maximizar e fechar nela. Arraste a janela por qualquer espaço vazio do topo e dê dois cliques ali para maximizar. A tecla Alt continua abrindo o menu do app.
+
 ## 0.35.0 · December 24, 2026
 
 ### New
