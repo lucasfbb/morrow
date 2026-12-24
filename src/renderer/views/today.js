@@ -126,7 +126,7 @@ export function renderToday() {
     const iss = sortedIssues(S.issues.filter(i => !isPR(i) && !isAlertItem(i) && inCard(i)));
     const prs = S.issues.filter(i => isPR(i) && inCard(i));
     const alerts = S.issues.filter(i => isAlertItem(i) && inCard(i));
-    // GitHub connections of this card with an organization that hasn't approved Morrow (its PRs are missing)
+    // GitHub connections of this card with an organization that hasn't approved Sunup (its PRs are missing)
     const conns = (S.issuesStatus.connections || []).filter(c => (S.area ? c.area === S.area.folder : (g ? c.area === g.folder : !areaByFolder(c.area))));
     const ghBlocked = conns.filter(c => c.service === 'github' && c.access);
     // the accounts behind each block, for its ⟳ button (and to show the block even when it is empty)

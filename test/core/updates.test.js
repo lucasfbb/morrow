@@ -7,7 +7,7 @@ const { releaseNotesText, isNewer } = require('../../src/core/updates');
 const NOTES = '<h2>How to install</h2><p>Download it.</p><h2>Para instalar</h2><p>Baixe.</p>'
   + '<h3>New</h3><ul><li>English item</li></ul><h3>Fixes</h3><ul><li>English fix</li></ul>'
   + '<h3>Novidades</h3><ul><li>Item em português</li></ul><h3>Correções</h3><ul><li>Correção</li></ul>'
-  + '<p><strong>Full Changelog</strong>: https://github.com/lucasfbb/morrow/compare/v1...v2</p>';
+  + '<p><strong>Full Changelog</strong>: https://github.com/lucasfbb/sunup/compare/v1...v2</p>';
 
 test('in English the dialog shows only the English part', () => {
   const text = releaseNotesText(NOTES, 'en');

@@ -27,13 +27,13 @@ test('titleOf reads the page title', () => {
 });
 
 test('listArtifacts finds pages, SVG and images, newest first, with their area; skips notes and hidden folders', async () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'morrow-art-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sunup-art-'));
   const put = (rel, s, ms) => { const p = path.join(root, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); if (ms) fs.utimesSync(p, ms / 1000, ms / 1000); };
   put('Acme/Artefatos/old.html', '<title>Velho</title>', 1e12);
   put('Acme/Artefatos/new.svg', '<svg><title>Novo</title></svg>', 2e12);
   put('Acme/Notas.md', '# nota');
   put('foto.png', 'x', 1.5e12);
-  put('.morrow/hidden.html', '<title>no</title>');
+  put('.sunup/hidden.html', '<title>no</title>');
   put('Acme/Artefatos/lib.js', 'x');
   const list = await listArtifacts(root, [{ name: 'Acme Corp', folder: 'Acme' }]);
   assert.deepEqual(list.map(x => [x.rel, x.kind, x.area, x.title]), [

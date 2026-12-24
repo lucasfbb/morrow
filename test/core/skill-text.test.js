@@ -78,9 +78,9 @@ test('secrets are caught, references to where they live are not', () => {
 });
 
 test('the prompts carry the request, the context, the language and the names to avoid', () => {
-  const g = generationPrompt({ problem: 'daily da Nimbus', context: 'Área: Nimbus', lang: 'pt-BR', taken: ['morrow-daily'] });
+  const g = generationPrompt({ problem: 'daily da Nimbus', context: 'Área: Nimbus', lang: 'pt-BR', taken: ['sunup-daily'] });
   assert.match(g.instructions, /Brazilian Portuguese/);
-  assert.match(g.instructions, /morrow-daily/);
+  assert.match(g.instructions, /sunup-daily/);
   assert.match(g.input, /daily da Nimbus[\s\S]*Área: Nimbus/);
   assert.match(generationPrompt({ problem: 'x', lang: 'en' }).instructions, /in English/);
   assert.match(generationPrompt({ problem: 'x' }).input, /\(none\)/);

@@ -9,13 +9,13 @@ const many = n => `${n} issues changed status`;
 test('a topic is long, random and checked', () => {
   const topic = newTopic(Uint8Array.from({ length: 24 }, (_, i) => i * 11));
   assert.ok(validTopic(topic));
-  assert.ok(!validTopic('morrow-abc'));
+  assert.ok(!validTopic('sunup-abc'));
   assert.ok(!validTopic('alerts'));
 });
 
 test('without details nothing about the client leaves', () => {
   const [m] = messages({ where: 'ACME', changes: [change(1)] }, { details: false, many });
-  assert.deepEqual(m, { title: 'A-1: Done', body: '', url: '', tag: 'morrow-A-1' });
+  assert.deepEqual(m, { title: 'A-1: Done', body: '', url: '', tag: 'sunup-A-1' });
   assert.ok(!JSON.stringify(messages({ where: 'ACME', changes: [1, 2, 3, 4].map(change) }, { details: false, many })).includes('ACME'));
 });
 
@@ -34,11 +34,11 @@ test('plain http only inside the house or a VPN', () => {
 test('the request of each channel', () => {
   const msg = { title: 'A-1: Done', body: '', url: '', tag: 't' };
   assert.equal(request({ channel: 'off' }, '', msg), null);
-  const topic = 'morrow-' + 'a'.repeat(24);
+  const topic = 'sunup-' + 'a'.repeat(24);
   const n = request({ channel: 'ntfy', topic }, 'secret', msg);
   assert.equal(n.url, 'https://ntfy.sh');
   assert.ok(!n.options.headers.authorization, 'the key of the own address never goes to ntfy');
-  assert.deepEqual(JSON.parse(n.options.body), { topic, title: 'A-1: Done', message: 'Morrow' });
+  assert.deepEqual(JSON.parse(n.options.body), { topic, title: 'A-1: Done', message: 'Sunup' });
   const own = request({ channel: 'url', url: 'http://192.168.0.2/a' }, 'secret', msg);
   assert.equal(own.options.headers.authorization, 'Bearer secret');
 });

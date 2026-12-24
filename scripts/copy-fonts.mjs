@@ -1,4 +1,4 @@
-// Copia as fontes da interface (Inter e JetBrains Mono, licença OFL) de node_modules para assets/fonts.
+// Copia as fontes da interface (Outfit, Inter e JetBrains Mono, licença OFL) de node_modules para assets/fonts.
 // As fontes ficam no app: nada é baixado de CDN. Rodar depois de atualizar os pacotes: npm run fonts
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,6 +7,7 @@ const root = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^
 const out = path.join(root, 'assets', 'fonts');
 fs.mkdirSync(out, { recursive: true });
 const pkgs = {
+  '@fontsource-variable/outfit': ['outfit-latin-wght-normal.woff2', 'outfit-latin-ext-wght-normal.woff2'],
   '@fontsource-variable/inter': ['inter-latin-wght-normal.woff2', 'inter-latin-ext-wght-normal.woff2', 'inter-latin-wght-italic.woff2', 'inter-latin-ext-wght-italic.woff2'],
   '@fontsource-variable/jetbrains-mono': ['jetbrains-mono-latin-wght-normal.woff2', 'jetbrains-mono-latin-ext-wght-normal.woff2'],
 };

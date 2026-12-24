@@ -38,7 +38,7 @@ const granola = await esbuild.context({
   metafile: true,
 });
 
-// servidor MCP (o Claude lê e preenche as notas), aberto pelo próprio executável do Morrow em modo Node
+// servidor MCP (o Claude lê e preenche as notas), aberto pelo próprio executável do Sunup em modo Node
 const mcp = await esbuild.context({
   entryPoints: ['src/mcp/index.js'],
   bundle: true,

@@ -1,12 +1,12 @@
-// Morrow's MCP server over HTTP, served by the running app (src/main/mcp-http.js): one server for every
-// Claude session, instead of one process per session. Only on 127.0.0.1, only with the token Morrow
+// Sunup's MCP server over HTTP, served by the running app (src/main/mcp-http.js): one server for every
+// Claude session, instead of one process per session. Only on 127.0.0.1, only with the token Sunup
 // gave Claude Code (Authorization: Bearer …), never from a web page (a request with an Origin header is
 // refused, and the Host must be this machine: no DNS rebinding). Stateless: each request gets its own
 // server and transport, and the notes are opened again on every call (src/mcp/server.js).
 //
 // The wall between clients (src/core/claude-access.js) needs the folder of the session. A client that
 // offers "roots" says so when it starts; with the wall on, a tool call is answered as a stream: first
-// Morrow asks roots/list there, the client posts the folders back, and only then the tool runs.
+// Sunup asks roots/list there, the client posts the folders back, and only then the tool runs.
 import http from 'node:http';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -57,11 +57,12 @@ export function refuse(req, { token, port }) {
 }
 
 // the session id says what the client offered, so nothing has to be remembered between requests (and a
-// restart of Morrow changes nothing for the sessions that are open)
-const WITH_ROOTS = 'morrow-roots-';
+// restart of Sunup changes nothing for the sessions that are open)
+const WITH_ROOTS = 'sunup-roots-';
+const offersRoots = session => /^[a-z]+-roots-/.test(session); // any app name: ids outlive an update of Sunup
 const folderOf = uri => { try { return fileURLToPath(uri); } catch { return ''; } };
 const toolError = (id, message) => ({ jsonrpc: '2.0', id, result: { isError: true, content: [{ type: 'text', text: message }] } });
-const NO_FOLDER = "Morrow has the wall between clients on and could not learn this session's folder, so nothing was read or written. Try again, or turn the wall off in Morrow: Connections > Claude.";
+const NO_FOLDER = "Sunup has the wall between clients on and could not learn this session's folder, so nothing was read or written. Try again, or turn the wall off in Sunup: Connections > Claude.";
 
 // one message through a fresh server, without HTTP in between
 async function runOne(options, message) {
@@ -86,7 +87,7 @@ export function startHttpServer({ root, dataDir, token, port = 0, host = '127.0.
   async function behindWall(res, session, message) {
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' });
     const event = m => res.write(`event: message\ndata: ${JSON.stringify(m)}\n\n`);
-    const id = `morrow-folders-${++seq}`;
+    const id = `sunup-folders-${++seq}`;
     const key = `${session} ${id}`;
     const folders = await new Promise(resolve => {
       const done = value => { clearTimeout(timer); asked.delete(key); resolve(value); };
@@ -107,7 +108,7 @@ export function startHttpServer({ root, dataDir, token, port = 0, host = '127.0.
     try {
       const body = await readBody(req);
       const session = String(req.headers['mcp-session-id'] || '');
-      // the client answering what Morrow asked
+      // the client answering what Sunup asked
       if (body && !body.method && asked.has(`${session} ${body.id}`)) {
         asked.get(`${session} ${body.id}`)(body.result);
         res.writeHead(202);
@@ -116,9 +117,9 @@ export function startHttpServer({ root, dataDir, token, port = 0, host = '127.0.
       }
       if (body && body.method === 'initialize') {
         const offers = body.params && body.params.capabilities && body.params.capabilities.roots;
-        res.setHeader('mcp-session-id', (offers ? WITH_ROOTS : 'morrow-') + crypto.randomBytes(16).toString('hex'));
+        res.setHeader('mcp-session-id', (offers ? WITH_ROOTS : 'sunup-') + crypto.randomBytes(16).toString('hex'));
       }
-      if (session.startsWith(WITH_ROOTS) && wallOn()) {
+      if (offersRoots(session) && wallOn()) {
         if (Array.isArray(body)) { send(res, 400, 'One request at a time'); return; }
         if (body && body.method === 'tools/call' && body.id !== undefined) { await behindWall(res, session, body); return; }
       }

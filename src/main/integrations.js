@@ -23,7 +23,7 @@ function setupIntegrations() {
     version: app.getVersion(),
     sortTasks,
     // só em teste local, contra o servidor falso
-    testAuth: !app.isPackaged && process.env.MORROW_GRANOLA_MCP ? { tokens: { access_token: 'teste', token_type: 'Bearer' }, email: 'lucas@gmail.com', plan: 'free' } : null,
+    testAuth: !app.isPackaged && process.env.SUNUP_GRANOLA_MCP ? { tokens: { access_token: 'teste', token_type: 'Bearer' }, email: 'lucas@gmail.com', plan: 'free' } : null,
   });
   ctx.issues = createIssues({
     userData,
@@ -42,7 +42,7 @@ function setupIntegrations() {
     userData,
     safeStorage,
     // teste local: o "navegador" só segue o redirecionamento do servidor falso
-    openExternal: url => (!app.isPackaged && process.env.MORROW_OPENAI_AUTH ? fetch(url).catch(() => {}) : shell.openExternal(url)),
+    openExternal: url => (!app.isPackaged && process.env.SUNUP_OPENAI_AUTH ? fetch(url).catch(() => {}) : shell.openExternal(url)),
     onStatus: s => send('ai:status', s),
     version: app.getVersion(),
   });
@@ -53,8 +53,8 @@ function setupIntegrations() {
     getAreas: () => ctx.areas,
     isEnabled: agent => (agent === 'codex' ? !!ctx.config.codexSessions : !!ctx.config.claudeSessions),
     // local tests: a fake ~/.claude/projects and ~/.codex
-    ...(!app.isPackaged && process.env.MORROW_CLAUDE_PROJECTS ? { projectsDir: process.env.MORROW_CLAUDE_PROJECTS } : {}),
-    ...(!app.isPackaged && process.env.MORROW_CODEX_HOME ? { codexHome: process.env.MORROW_CODEX_HOME } : {}),
+    ...(!app.isPackaged && process.env.SUNUP_CLAUDE_PROJECTS ? { projectsDir: process.env.SUNUP_CLAUDE_PROJECTS } : {}),
+    ...(!app.isPackaged && process.env.SUNUP_CODEX_HOME ? { codexHome: process.env.SUNUP_CODEX_HOME } : {}),
     onChanged: s => send('csessions:changed', s),
   });
   ctx.claudeSessions.start();
@@ -159,7 +159,7 @@ ipcMain.handle('issues:disconnect', (e, id) => { ctx.issues.disconnect(id); retu
 ipcMain.handle('issues:note', (e, id, key) => ctx.issues.note(id, key));
 
 // ---------- IA opcional com o plano do ChatGPT ("Continuar com o ChatGPT") ----------
-const aiErr = err => ({ ok: false, error: String(err.message || err), code: err.code || null, limit: !!err.limit, morrowLimit: err.morrowLimit || null, partial: err.partial || '' });
+const aiErr = err => ({ ok: false, error: String(err.message || err), code: err.code || null, limit: !!err.limit, sunupLimit: err.sunupLimit || null, partial: err.partial || '' });
 ipcMain.handle('ai:status', () => (ctx.ai ? ctx.ai.status() : { connected: false }));
 ipcMain.handle('ai:connect', async () => { try { return { ok: true, ...(await ctx.ai.connect()) }; } catch (err) { return { ...aiErr(err), cancelled: !!err.cancelled }; } });
 ipcMain.handle('ai:cancel', () => ctx.ai.cancelLogin());

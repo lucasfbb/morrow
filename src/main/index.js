@@ -1,5 +1,5 @@
 'use strict';
-// Morrow main process: startup. Each part lives in its own module and registers its own IPC:
+// Sunup main process: startup. Each part lives in its own module and registers its own IPC:
 //   context.js   shared state (window, notes folder, config, areas, integrations)
 //   config.js    config.json          language.js  app language
 //   vault.js     the notes folder     files.js     file IPC (read, write, rename, search…)
@@ -9,10 +9,12 @@
 //   integrations.js  Granola, issues/PRs/alerts, ChatGPT    updater.js  updates from GitHub
 //   window.js    the window           tray.js / menu.js  tray icon and app menu
 //   settings.js  settings, dialogs, context menus          smoke.js  local test script
+//   old-name.js  the data folder, and what versions with the old name left
 const { app, globalShortcut, session } = require('electron');
 const fs = require('fs');
 
-if (!app.isPackaged && process.env.NOTAS_USERDATA) app.setPath('userData', process.env.NOTAS_USERDATA);
+// Has to run before anything reads userData.
+require('./old-name').useDataFolder();
 
 // "Usar menos memória": without the GPU process the app uses ~85 MB less; drawing goes to the processor.
 // Only before the app is ready, so it is read straight from config.json and takes effect on the next start.
@@ -44,7 +46,7 @@ require('./settings');
 
 setChromiumLocale();
 // Instalado, o atalho do menu Iniciar usa este id e as notificações aparecem com o nome do app.
-app.setAppUserModelId(app.isPackaged ? 'local.morrow.app' : process.execPath);
+app.setAppUserModelId(app.isPackaged ? 'local.sunup.app' : process.execPath);
 
 if (!app.requestSingleInstanceLock()) {
   app.quit();
@@ -66,6 +68,7 @@ if (!app.requestSingleInstanceLock()) {
     setupUpdater();
     if (ctx.config.root && fs.existsSync(ctx.config.root)) vault.setRoot(ctx.config.root);
     createTray();
+    require('./old-name').finishMove();
     if (!SMOKE) {
       try { globalShortcut.register(QUICK_KEY, () => command('new-reminder')); } catch { /* atalho ocupado */ }
     }

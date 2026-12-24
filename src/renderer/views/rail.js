@@ -81,7 +81,7 @@ async function placeArea(from, at) {
   if (b) { b.classList.add('landed'); b.addEventListener('animationend', () => b.classList.remove('landed'), { once: true }); }
 }
 
-const DRAG = 'application/x-morrow-area';
+const DRAG = 'application/x-sunup-area';
 let drag = null; // { from, centers, step, at }
 const areaBtns = () => [...rail.querySelectorAll('.area-btn[data-i]')].filter(b => +b.dataset.i >= 0);
 

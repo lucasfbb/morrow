@@ -1,13 +1,13 @@
-# Como contribuir com o Morrow
+# Como contribuir com o Sunup
 
 **Português** · [English](CONTRIBUTING.en.md)
 
-Obrigado por querer ajudar! O Morrow é um app pequeno, mantido por uma pessoa, então o combinado abaixo serve para o seu PR entrar rápido e sem retrabalho. Issues e PRs podem ser em português ou em inglês.
+Obrigado por querer ajudar! O Sunup é um app pequeno, mantido por uma pessoa, então o combinado abaixo serve para o seu PR entrar rápido e sem retrabalho. Issues e PRs podem ser em português ou em inglês.
 
 ## Antes de começar
 
 - **Bug pequeno, texto, tradução, documentação:** pode abrir o PR direto.
-- **Funcionalidade nova, mudança de tela, integração nova ou dependência nova:** abra uma [issue](https://github.com/lucasfbb/morrow/issues/new/choose) antes e espere o ok. Assim ninguém perde tempo com algo que não vai entrar.
+- **Funcionalidade nova, mudança de tela, integração nova ou dependência nova:** abra uma [issue](https://github.com/lucasfbb/sunup/issues/new/choose) antes e espere o ok. Assim ninguém perde tempo com algo que não vai entrar.
 - **Falha de segurança:** não abra issue pública. Veja [SECURITY.md](SECURITY.md).
 - Procure issues com a etiqueta `good first issue` se quiser um lugar para começar.
 
@@ -16,15 +16,15 @@ Obrigado por querer ajudar! O Morrow é um app pequeno, mantido por uma pessoa, 
 Precisa de Windows, [Node.js 22](https://nodejs.org) e Git.
 
 ```powershell
-git clone https://github.com/<seu-usuario>/morrow.git
-cd morrow
+git clone https://github.com/<seu-usuario>/sunup.git
+cd sunup
 npm ci
 npm start        # compila src/ para dist/ e abre o app
 ```
 
 - `npm run build` só compila; `npm run dist` gera o instalador em `release/` (não precisa para contribuir).
-- Para não misturar com as suas notas de verdade, rode com uma pasta de dados separada: `$env:NOTAS_USERDATA="C:\temp\morrow-teste"; npm start`.
-- `$env:MORROW_LANG="en"` força o app em inglês (só fora do instalador).
+- Fora do instalador o app usa `%APPDATA%\Sunup-dev`, separada do Sunup instalado. Para outra pasta de dados: `$env:NOTAS_USERDATA="C:\temp\sunup-teste"; npm start`. Abra uma pasta de notas de teste, não a sua.
+- `$env:SUNUP_LANG="en"` força o app em inglês (só fora do instalador).
 
 ## Onde fica cada coisa
 
@@ -46,10 +46,10 @@ O mapa completo, arquivo por arquivo, está em [docs/architecture.md](docs/archi
 
 1. **Dois idiomas.** Todo texto que aparece para o usuário passa por `t('texto em português')` e ganha a tradução em `src/core/i18n/locales/en.js`. Plural com `tn(n, '{n} nota', '{n} notas')`. Datas e números com `locale()`/`fmtDate()`, nunca `'pt-BR'` fixo.
 2. **Design System.** Nada de cor ou tamanho literal no CSS ou no HTML gerado: use os tokens de `src/renderer/styles/tokens.css`. Ícones pelo helper `svg()`, sem emoji como ícone e sem biblioteca nova de ícones.
-3. **Não mude sem combinar antes** (abra uma issue): `appId`, nome do produto, caminhos de dados (`userData`, `.morrow/`), associação de arquivos `.md`, mecanismo de atualização, formato dos arquivos Markdown do usuário, a sintaxe dos lembretes, os fluxos de login e onde os segredos ficam.
-4. **Sem telemetria**, sem conta e sem nuvem. O Morrow não manda nada para lugar nenhum sem o usuário pedir.
+3. **Não mude sem combinar antes** (abra uma issue): `appId`, nome do produto, caminhos de dados (`userData`, `.sunup/`), associação de arquivos `.md`, mecanismo de atualização, formato dos arquivos Markdown do usuário, a sintaxe dos lembretes, os fluxos de login e onde os segredos ficam.
+4. **Sem telemetria**, sem conta e sem nuvem. O Sunup não manda nada para lugar nenhum sem o usuário pedir.
 5. **Dependência nova** só com motivo forte e combinada na issue. O app é pequeno de propósito.
-6. **Integrações são só leitura.** O Morrow nunca muda nada no Jira, Linear, GitHub, Sentry, Datadog ou Granola.
+6. **Integrações são só leitura.** O Sunup nunca muda nada no Jira, Linear, GitHub, Sentry, Datadog ou Granola.
 
 ## Antes de abrir o PR
 
@@ -61,7 +61,7 @@ npm run smoke     # abre o app de verdade numa pasta temporária, em português 
 ```
 
 - Teste a mudança no app, **em português e em inglês** (Tema e idioma, no rodapé da barra lateral).
-- Mudou a tela? Teste no Morrow escuro e no claro, com foco pelo teclado, e mande prints no PR.
+- Mudou a tela? Teste no Sunup escuro e no claro, com foco pelo teclado, e mande prints no PR.
 - O CI roda essas mesmas checagens em todo PR, separadas: **Código**, **Testes** (Windows e Linux), **App e instalador** (abre o app e gera o instalador do PR, que fica em Artifacts para testar) e **Dependências** (dependência nova com falha de segurança grave ou licença GPL). O check `build` só fica verde quando todos passam, e o PR só entra com ele verde.
 
 ## Commits e PR

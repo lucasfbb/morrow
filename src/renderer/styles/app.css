@@ -1,5 +1,5 @@
 /*
-  Morrow — estilos dos componentes.
+  Sunup — estilos dos componentes.
   Cores, fontes, espaçamentos, raios, sombras e tempos vêm de styles/tokens.css.
   Não escreva cores literais aqui: use os tokens semânticos (--bg, --text, --accent,
   --danger...). Regras em DESIGN.md e docs/design-system/.
@@ -41,6 +41,11 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent-solid);
 ::-webkit-scrollbar-thumb { background: transparent; border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
 :hover::-webkit-scrollbar-thumb { background-color: var(--scrollbar); }
 ::-webkit-scrollbar-thumb:hover { background-color: var(--scrollbar-hover); }
+
+/* títulos de página e de diálogo na letra da marca; o resto da interface continua em Inter */
+.today-head h1, .office-head h1, .office-off h1, .welcome-card h1, .cal-head h2, .news-side h2, .art-head h2, .dialog h2, .empty-title {
+  font-family: var(--font-display);
+}
 
 /* logo da marca: a variante certa para fundo escuro ou claro */
 .brand-light { display: none !important; }
@@ -179,7 +184,7 @@ body.no-file #editor, body.no-file #preview { display: none; }
 body:not(.no-file) #empty { display: none; }
 #empty { flex: 1; display: grid; place-items: center; }
 .empty-card { text-align: center; }
-.empty-card .brand-mark { width: 52px; height: auto; margin: 0 auto 18px; opacity: .85; }
+.empty-card .brand-mark { width: 56px; height: auto; margin: 0 auto 18px; opacity: .85; }
 .empty-title { color: var(--muted); font-size: var(--fs-lg); margin: 0 0 16px; }
 .empty-actions { display: flex; gap: 8px; justify-content: center; }
 
@@ -206,7 +211,7 @@ body.no-file #statusbar span { display: none; }
 .btn:active { transform: translateY(1px) scale(.985); }
 .btn[disabled], .btn:disabled { opacity: .55; cursor: default; transform: none; }
 .btn.primary { background: var(--accent-solid); color: var(--accent-text); border-color: transparent; }
-.btn.primary kbd { color: inherit; border-color: currentColor; opacity: .6; }
+.btn.primary kbd { color: inherit; border-color: currentColor; opacity: .85; }
 .btn.primary:hover { background: var(--accent-solid-hover); }
 
 /* ---------- leitura ---------- */
@@ -253,7 +258,7 @@ body.no-file #statusbar span { display: none; }
 /* ---------- boas-vindas ---------- */
 #welcome { position: fixed; inset: 0; display: grid; place-items: center; background: var(--bg); z-index: var(--z-welcome); }
 .welcome-card { max-width: 440px; text-align: center; padding: 24px; animation: rise-in var(--dur-3) var(--ease-out); }
-.welcome-card .brand-logo { height: 46px; width: auto; margin: 0 auto 22px; }
+.welcome-card .brand-logo { height: 52px; width: auto; margin: 0 auto 22px; }
 .welcome-card h1 { margin: 0 0 8px; font-size: var(--fs-xl); color: var(--text-strong); letter-spacing: var(--tracking-title); }
 .welcome-card p { color: var(--muted); line-height: 1.55; margin: 0 0 22px; }
 .welcome-card code { font-family: var(--mono); font-size: .9em; }
@@ -297,7 +302,7 @@ body.no-file #statusbar span { display: none; }
 .palette .none { padding: 14px; color: var(--faint); text-align: center; }
 .palette .hint { border-top: 1px solid var(--divider); padding: 7px 12px; color: var(--faint); font-size: var(--fs-xs); display: flex; gap: 14px; }
 .dialog { width: min(420px, calc(100vw - 32px)); }
-.dialog h2 { margin: 0; padding: 16px 16px 0; font-size: var(--fs-lg); font-weight: var(--fw-semibold); color: var(--text-strong); letter-spacing: var(--tracking-title); }
+.dialog h2 { margin: 0; padding: 16px 16px 0; font-size: 16px; font-weight: var(--fw-semibold); color: var(--text-strong); letter-spacing: 0; }
 .dialog input:where(:not([type="checkbox"], [type="radio"])) { border: 1px solid var(--control-border); border-radius: var(--r-md); background: var(--bg); margin: 10px 16px 0; width: calc(100% - 32px); height: var(--ctrl-lg); padding: 0 11px; font-size: 14px; transition: border-color var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); }
 .dialog input:where(:not([type="checkbox"], [type="radio"])):focus { border-color: var(--focus); box-shadow: 0 0 0 3px var(--active); }
 .dialog .actions { display: flex; justify-content: flex-end; gap: 8px; padding: 16px; }
@@ -522,7 +527,7 @@ body.no-sidebar #rail { display: none; }
 body.view-today #today { display: block; }
 .today-inner { max-width: 1180px; margin: 0 auto; padding: 28px 28px 60px; }
 .today-head { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-.today-head h1 { margin: 0; font-size: var(--fs-2xl); font-weight: var(--fw-bold); color: var(--text-strong); letter-spacing: -.02em; }
+.today-head h1 { margin: 0; font-size: var(--fs-2xl); font-weight: var(--fw-semibold); color: var(--text-strong); letter-spacing: -.02em; }
 .today-head p { margin: 4px 0 0; color: var(--muted); }
 .today-head .grow { flex: 1; }
 .setup-card { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: var(--r-lg); border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); background: var(--active); margin-bottom: 18px; line-height: 1.5; }
@@ -946,7 +951,7 @@ img.mark.card { width: 22px; height: 22px; border-radius: 6px; margin-right: 8px
 
 /* ---------- sobre ---------- */
 .about-dialog { width: min(420px, calc(100vw - 32px)); text-align: center; }
-.about-dialog .brand-logo { height: 34px; width: auto; margin: 28px auto 8px; }
+.about-dialog .brand-logo { height: 42px; width: auto; margin: 28px auto 8px; }
 .about-dialog .about-tag { margin: 6px 16px 0; color: var(--muted); }
 .about-dialog .about-ver { margin: 14px 16px 0; color: var(--faint); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
 .about-dialog .about-ver b { color: var(--text-strong); font-weight: var(--fw-semibold); }
@@ -1114,7 +1119,7 @@ body.view-agents #agents { display: block; }
 body.view-office #office { display: block; }
 .office-inner { max-width: 1400px; margin: 0 auto; padding: var(--sp-5) var(--sp-6) var(--sp-4); }
 .office-head { display: flex; align-items: flex-end; gap: var(--sp-2); margin-bottom: var(--sp-5); flex-wrap: wrap; }
-.office-head h1 { margin: 0; font-size: var(--fs-2xl); font-weight: var(--fw-bold); color: var(--text-strong); letter-spacing: -.02em; }
+.office-head h1 { margin: 0; font-size: var(--fs-2xl); font-weight: var(--fw-semibold); color: var(--text-strong); letter-spacing: -.02em; }
 .office-head p { margin: 4px 0 0; color: var(--muted); }
 .office-head .grow { flex: 1; }
 .office-stage { overflow: hidden; border-radius: var(--r-xl); border: 1px solid var(--border); background: var(--px-night); line-height: 0; }
@@ -1381,7 +1386,7 @@ body.view-artifacts #artifacts { display: flex; flex-direction: column; }
 #overlay > .news-dialog { animation: none; flex-direction: row; width: min(var(--news-w), calc(100vw - var(--sp-6))); max-height: min(600px, calc(100vh - var(--sp-6))); overflow: hidden; }
 #overlay > .news-dialog:focus { outline: none; }
 .news-side { flex: 0 0 46%; display: flex; flex-direction: column; min-width: 0; padding: var(--sp-6) var(--sp-5) var(--sp-5); background: var(--side); border-right: 1px solid var(--divider); }
-.news-side h2 { margin: var(--sp-1) 0 var(--sp-2); padding: 0; font-size: var(--fs-2xl); font-weight: var(--fw-bold); letter-spacing: var(--tracking-title); color: var(--text-strong); }
+.news-side h2 { margin: var(--sp-1) 0 var(--sp-2); padding: 0; font-size: var(--fs-2xl); font-weight: var(--fw-semibold); letter-spacing: var(--tracking-title); color: var(--text-strong); }
 .news-lead { margin: 0 0 var(--sp-4); color: var(--muted); font-size: var(--fs-md); line-height: var(--lh-ui); }
 .news-stage { position: relative; flex: 1; min-height: var(--news-art-h); display: flex; }
 .news-progress { display: flex; align-items: center; gap: var(--sp-3); margin-top: var(--sp-4); font-size: var(--fs-sm); color: var(--muted); }
@@ -1401,7 +1406,7 @@ body.view-artifacts #artifacts { display: flex; flex-direction: column; }
 .news-list > footer { padding: var(--sp-3) var(--sp-5) var(--sp-4); border-top: 1px solid var(--divider); font-size: var(--fs-sm); }
 .news-list a { color: var(--accent); cursor: pointer; text-decoration: underline; }
 
-/* the pictures: Morrow's own surfaces, with the person's area colours (--c) */
+/* the pictures: Sunup's own surfaces, with the person's area colours (--c) */
 .ns { flex: 1; display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5) var(--sp-5); background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-xl); box-shadow: var(--shadow-1); animation: pop-in var(--dur-3) var(--ease-out); min-width: 0; }
 .ns-where { font-size: var(--fs-2xs); font-weight: var(--fw-bold); color: var(--faint); text-transform: uppercase; letter-spacing: var(--tracking-caps); }
 .ns-where b { color: var(--muted); }

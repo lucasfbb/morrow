@@ -1,4 +1,4 @@
-// the context Morrow sends to the AI for one area, and the rule-based daily
+// the context Sunup sends to the AI for one area, and the rule-based daily
 import core from '../../core/reminders/parse.js';
 import { t, tn, tv, locale } from '../../core/i18n/index.js';
 import { areaOf } from '../areas/areas.js';
@@ -13,7 +13,7 @@ import { DAY, dayStart, noteName, whenText } from '../reminders/data.js';
 import { ago } from '../views/today.js';
 import { flatFiles } from '../views/tree.js';
 
-// ---------- contexto que o Morrow monta para a IA (só da área pedida) ----------
+// ---------- contexto que o Sunup monta para a IA (só da área pedida) ----------
 export const inAreaG = (p, g) => (g ? areaOf(p) === g : !areaOf(p));
 export function areaFacts(g) {
   const now = new Date();
@@ -87,11 +87,11 @@ export function dailyRules(g, f) {
 }
 
 // in English the model is told to answer in English (the key is the Portuguese rule)
-export const AI_RULES = t('Responda em português do Brasil, direto e curto. Use só os fatos do contexto que o app Morrow mandou; se algo não estiver lá, diga que não encontrou. Nunca invente prazos, nomes ou números.');
+export const AI_RULES = t('Responda em português do Brasil, direto e curto. Use só os fatos do contexto que o app Sunup mandou; se algo não estiver lá, diga que não encontrou. Nunca invente prazos, nomes ou números.');
 
 export function aiAreaGate(g) {
   if (!S.ai.connected) return `<div class="ai-gate"><p>${t('Conecte o ChatGPT para escrever com IA, usando o seu plano.')}</p><button class="btn small" data-ai-act="open">${t('Continuar com o ChatGPT')}</button></div>`;
-  if (!S.ai.plan) return `<div class="ai-gate"><p>${t('O Morrow ainda não tem permissão para usar o seu plano do ChatGPT.')}</p><button class="btn small" data-ai-act="open">${t('Autorizar o uso do plano')}</button></div>`;
+  if (!S.ai.plan) return `<div class="ai-gate"><p>${t('O Sunup ainda não tem permissão para usar o seu plano do ChatGPT.')}</p><button class="btn small" data-ai-act="open">${t('Autorizar o uso do plano')}</button></div>`;
   if (!aiAllowed(g)) return `<div class="ai-gate"><p>${t('A IA está desligada para <b>{area}</b>. Ao ligar, as notas e pendências desta área passam a ser enviadas ao ChatGPT quando você pedir. Confira o contrato do cliente (NDA) antes.', { area: esc(areaName(g)) })}</p><button class="btn small" data-ai-act="allow">${t('Ligar a IA para {area}', { area: esc(areaName(g)) })}</button></div>`;
   return '';
 }

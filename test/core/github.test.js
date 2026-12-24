@@ -47,7 +47,7 @@ test('suggestOwners matches organizations by the area name', () => {
   assert.deepEqual(gh.suggestOwners(['nimbuslog', 'lucasfbb'], 'Nimbus'), ['nimbuslog']);
 });
 
-// ---------- organizations that restrict OAuth apps and haven't approved Morrow ----------
+// ---------- organizations that restrict OAuth apps and haven't approved Sunup ----------
 const OAUTH_MSG = org => `Although you appear to have the correct authorization credentials, the \`${org}\` organization has enabled OAuth App access restrictions, meaning that data access to third-parties is limited.`;
 const orgsJson = (nodes, errors) => ({ data: { viewer: { organizations: { nodes } } }, ...(errors ? { errors } : {}) });
 
@@ -99,14 +99,14 @@ test('blockedOwners: what GitHub reported, plus ticked organizations with no PR 
   assert.deepEqual(gh.blockedOwners(pulls, { ...orgs, blocked: ['Nimbus-Log'] }, ['helix']), []);
 });
 
-test('accessUrl and accessWarning point to the Morrow app page on GitHub', () => {
+test('accessUrl and accessWarning point to the Sunup app page on GitHub', () => {
   assert.equal(gh.accessUrl('Ov23lio2wPqExblivbF3'), 'https://github.com/settings/connections/applications/Ov23lio2wPqExblivbF3');
   assert.equal(gh.accessWarning([]), null);
   assert.match(gh.accessWarning(['ORBIT-LABS']), /ORBIT-LABS/);
   assert.match(gh.accessWarning(['a', 'b']), /a, b/);
 });
 
-test('oauthRestricted: the REST 403 an organization gives when it has not approved Morrow', () => {
+test('oauthRestricted: the REST 403 an organization gives when it has not approved Sunup', () => {
   const msg = 'Although you appear to have the correct authorization credentials, the `ORBIT-LABS` organization has enabled OAuth App access restrictions, meaning that data access to third-parties is limited.';
   assert.equal(gh.oauthRestricted({ status: 403, json: { message: msg } }), true);
   assert.equal(gh.oauthRestricted({ status: 403, json: { message: 'Resource not accessible by integration' } }), false);
@@ -124,11 +124,11 @@ const issue = (over = {}) => ({
 });
 
 test('normRepo accepts owner/name or the repository link, and refuses the rest', () => {
-  assert.equal(gh.normRepo('lucasfbb/morrow'), 'lucasfbb/morrow');
-  assert.equal(gh.normRepo(' https://github.com/lucasfbb/morrow.git '), 'lucasfbb/morrow');
-  assert.equal(gh.normRepo('https://github.com/lucasfbb/morrow/issues/3'), 'lucasfbb/morrow');
+  assert.equal(gh.normRepo('lucasfbb/sunup'), 'lucasfbb/sunup');
+  assert.equal(gh.normRepo(' https://github.com/lucasfbb/sunup.git '), 'lucasfbb/sunup');
+  assert.equal(gh.normRepo('https://github.com/lucasfbb/sunup/issues/3'), 'lucasfbb/sunup');
   assert.equal(gh.normRepo('git@github.com:acme/api.git'), 'acme/api');
-  assert.equal(gh.normRepo('morrow'), null);
+  assert.equal(gh.normRepo('sunup'), null);
   assert.equal(gh.normRepo('a/b/c'), null);
   assert.equal(gh.normRepo(''), null);
 });

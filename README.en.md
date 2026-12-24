@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/brand/marketing/github_social_preview_1200x630.png" alt="Morrow — Your day, in focus. Markdown notes, tasks and reminders per client. Open source, Windows." width="100%">
+<img src="docs/brand/marketing/github_social_preview_en_1200x630.png" alt="Sunup. Organize today. Plan tomorrow. Markdown notes, tasks and reminders, split by client. Free and open source, for Windows." width="100%">
 
-# Morrow
+# Sunup
 
 ### Organize today. Plan tomorrow.
 
@@ -11,12 +11,12 @@
 Inspired by Obsidian and simplified to what matters day to day when you work for several clients: Markdown notes, tasks, reminders that show up at the right time and a screen that shows your day split by company. If you want, it also brings in each client's Granola meetings, Jira and Linear issues, GitHub PRs and Sentry and Datadog production alerts. And if you work with Claude Code or Codex, it shows every session at work in a pixel-art office.<br>
 **Free, open source, no account and no cloud. For Windows.**
 
-[![Latest version](https://img.shields.io/github/v/release/lucasfbb/morrow?label=version&color=895eee)](https://github.com/lucasfbb/morrow/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/lucasfbb/morrow/total?label=downloads&color=30a46c)](https://github.com/lucasfbb/morrow/releases)
-[![MIT License](https://img.shields.io/github/license/lucasfbb/morrow?label=license&color=f76b15)](LICENSE)
-![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20and%2011-0090ff)
+[![Latest version](https://img.shields.io/github/v/release/lucasfbb/sunup?label=version&color=ff6a3d)](https://github.com/lucasfbb/sunup/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/lucasfbb/sunup/total?label=downloads&color=30a46c)](https://github.com/lucasfbb/sunup/releases)
+[![MIT License](https://img.shields.io/github/license/lucasfbb/sunup?label=license&color=5b74f0)](LICENSE)
+![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20and%2011-171b2e)
 
-<a href="https://github.com/lucasfbb/morrow/releases/latest"><img src="https://img.shields.io/badge/%E2%AC%87%20Download%20for%20Windows-free-895eee?style=for-the-badge" alt="Download for Windows" height="44"></a>
+<a href="https://github.com/lucasfbb/sunup/releases/latest"><img src="https://img.shields.io/badge/%E2%AC%87%20Download%20for%20Windows-free-ff6a3d?style=for-the-badge" alt="Download for Windows" height="44"></a>
 
 [Features](#what-it-does) · [What's new](CHANGELOG.md) · [ChatGPT and Codex](#-assistant-with-your-chatgpt-and-codex) · [Agent Office](#-the-office-for-your-claude-code-and-codex-sessions) · [For freelance devs](#for-freelance-devs-with-several-clients) · [FAQ](#faq) · [Build](#build-from-source)
 
@@ -29,7 +29,7 @@ Inspired by Obsidian and simplified to what matters day to day when you work for
 
 <sub><i>The Today screen, which opens on its own in the morning. Fictional clients.</i></sub>
 
-<sub><i>The screenshots show the Portuguese interface. Morrow is also available in English: it follows your system language, and you can switch it in the Theme and language dialog (theme button in the sidebar footer) or under View → Language.</i></sub>
+<sub><i>The screenshots show the Portuguese interface. Sunup is also available in English: it follows your system language, and you can switch it in the Theme and language dialog (theme button in the sidebar footer) or under View → Language.</i></sub>
 
 </div>
 
@@ -39,7 +39,7 @@ Inspired by Obsidian and simplified to what matters day to day when you work for
 
 Because when you work for several companies at once, things get lost along the way: the task agreed on a call, the "I'll look into it later", the day to issue the invoice. Notes apps keep everything but don't remind you of anything. Task apps remind you but live far from your notes. And powerful tools like Obsidian do all of this with plugins, as long as you build and maintain your own system.
 
-**Morrow** brings the two together, around five ideas:
+**Sunup** brings the two together, around five ideas:
 
 | | |
 | :--- | :--- |
@@ -90,11 +90,11 @@ Use [Granola](https://www.granola.ai) to take meeting notes? Click **Meetings** 
 
 - Each meeting becomes a note in the right area's `Reuniões/` (meetings) folder, with when, who, the summary and a link to Granola.
 - Next steps become `- [ ]` tasks and show up on that client's Today screen. Optional: with the Assistant (your ChatGPT plan), only yours become tasks; other people's stay in the note as plain lines.
-- Morrow figures out the client on its own: from the participants' email domain, the meeting's folder in Granola or the client's name in the title.
+- Sunup figures out the client on its own: from the participants' email domain, the meeting's folder in Granola or the client's name in the title.
 - Whatever it doesn't recognize goes to **Reuniões a classificar** (meetings to sort). Drag the meeting into the client's folder and it learns: the next ones from that company arrive in the right place.
 - Syncing is automatic, when the app opens and every 20 minutes, and it never duplicates a meeting.
 
-It uses Granola's official connector (MCP), with sign-in on Granola's own site: your password never goes through Morrow, and the access is stored encrypted by Windows. On Granola's free plan, you get meetings from the last 30 days, without the transcript. Morrow is not affiliated with Granola.
+It uses Granola's official connector (MCP), with sign-in on Granola's own site: your password never goes through Sunup, and the access is stored encrypted by Windows. On Granola's free plan, you get meetings from the last 30 days, without the transcript. Sunup is not affiliated with Granola.
 
 ### ✅ Issues (Jira, Linear) and PRs (GitHub), per client
 
@@ -103,14 +103,14 @@ Each client has its own Jira or Linear? Click **Issues and PRs** in the sidebar,
 - Issues assigned to you show up on that client's **Today** screen, with their current status. Overdue ones and those due today come first, in red.
 - Issues with a due date show up in the **Calendar**, and the morning summary tells you what's due that day.
 - One click creates the issue's **Where I left off** note (`Client/Issues/PAY-123 ….md`), so you can write down what's left before switching clients. Click again and it opens.
-- If an Atlassian account sees more than one site, Morrow asks which site belongs to which client.
+- If an Atlassian account sees more than one site, Sunup asks which site belongs to which client.
 
 And **GitHub** pull requests, also per client:
 
 - Your open PRs and the ones asking for your review show up on the Today screen, with what matters: *needs your review*, *CI failed*, *changes requested*, *conflict*, *approved*.
 - A PR shows up on the row of the issue it resolves (from the key in the branch or title, like `feat/PAY-123-...`).
-- Sign-in by code, like `gh auth login`: Morrow shows a code, you paste it on github.com and authorize. Use another GitHub account at another company? Connect again with it.
-- If one account serves more than one client, tick each area's organizations (Morrow suggests them by name).
+- Sign-in by code, like `gh auth login`: Sunup shows a code, you paste it on github.com and authorize. Use another GitHub account at another company? Connect again with it.
+- If one account serves more than one client, tick each area's organizations (Sunup suggests them by name).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/issues-prs-escuro.png">
@@ -119,17 +119,17 @@ And **GitHub** pull requests, also per client:
 
 <p align="center"><img src="docs/conexoes.png" alt="Issues and PRs box: two Jira accounts, each in an area, and one Linear account" width="100%"></p>
 
-Morrow only reads Jira, Linear and GitHub. The exception is the **Move issues on the board** option of a GitHub account, off until you turn it on: with it, dragging an issue on the project board closes it, reopens it or adds the "in progress" label. It uses the official connectors (MCP) from Atlassian and Linear and GitHub's sign-in by code, always on their sites, and the access is stored encrypted by Windows. Morrow is not affiliated with Atlassian, Linear or GitHub.
+Sunup only reads Jira, Linear and GitHub. The exception is the **Move issues on the board** option of a GitHub account, off until you turn it on: with it, dragging an issue on the project board closes it, reopens it or adds the "in progress" label. It uses the official connectors (MCP) from Atlassian and Linear and GitHub's sign-in by code, always on their sites, and the access is stored encrypted by Windows. Sunup is not affiliated with Atlassian, Linear or GitHub.
 
 ### 🚨 Production alerts, per client
 
 Each company uses a different monitoring tool? Click **Production** in the sidebar, choose the area and sign in to **Sentry** or **Datadog**. You can have Sentry at one company and Datadog at another, or two of each.
 
 - Alerts show up **at the top** of that client's card on the Today screen, before everything else: Datadog incidents and alerting monitors, Sentry errors assigned to you and new ones from the last 24 hours.
-- **A new alert becomes a Windows notification** ("Nimbus Logística · Datadog: alerting"). Morrow checks every 5 minutes, and clicking the notification opens the alert.
+- **A new alert becomes a Windows notification** ("Nimbus Logística · Datadog: alerting"). Sunup checks every 5 minutes, and clicking the notification opens the alert.
 - Monitors muted in Datadog are left out.
 - Each account has a **filter** with the tool's own search syntax, so you only see what's yours: `team:pagamentos` in Datadog, `project:api environment:production` in Sentry.
-- In Datadog, pick the account's region (US1, US5, EU...) before signing in. In Sentry, if the account sees more than one organization, Morrow asks which belongs to which area.
+- In Datadog, pick the account's region (US1, US5, EU...) before signing in. In Sentry, if the account sees more than one organization, Sunup asks which belongs to which area.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/producao-escuro.png">
@@ -138,15 +138,15 @@ Each company uses a different monitoring tool? Click **Production** in the sideb
 
 <p align="center"><img src="docs/producao-conexoes.png" alt="Production box: one Sentry account and one Datadog account, each in an area, with a filter" width="100%"></p>
 
-Read-only: Morrow never resolves, mutes or changes anything. It uses the official connectors (MCP) from Sentry and Datadog, with sign-in on their sites, and the access is stored encrypted by Windows. Morrow is not affiliated with Sentry or Datadog.
+Read-only: Sunup never resolves, mutes or changes anything. It uses the official connectors (MCP) from Sentry and Datadog, with sign-in on their sites, and the access is stored encrypted by Windows. Sunup is not affiliated with Sentry or Datadog.
 
 ### ✨ Assistant with your ChatGPT and Codex
 
-Morrow talks to the ChatGPT account you already pay for, with no API key, and shows your plan's limit all the time, straight from Codex.
+Sunup talks to the ChatGPT account you already pay for, with no API key, and shows your plan's limit all the time, straight from Codex.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assistente-escuro.png">
-  <img src="docs/assistente.png" alt="Morrow Assistant: ChatGPT account connected, Plus plan usage in the 5-hour and weekly windows, model and enabled areas" width="100%">
+  <img src="docs/assistente.png" alt="Sunup Assistant: ChatGPT account connected, Plus plan usage in the 5-hour and weekly windows, model and enabled areas" width="100%">
 </picture>
 
 #### Daily and questions per client
@@ -158,21 +158,21 @@ Each client's card on the Today screen has two buttons:
 
 #### Connecting ChatGPT
 
-Click **Assistant**, in the sidebar footer, then **Continue with ChatGPT**. The browser opens, you sign in to your account and authorize. Morrow uses **OpenAI's official sign-in for open-source apps** ("Sign in with ChatGPT"): there is no API key, usage comes out of your plan (Plus or Pro) and you can track and limit Morrow's usage in ChatGPT's settings. You can pick the model in the Assistant itself.
+Click **Assistant**, in the sidebar footer, then **Continue with ChatGPT**. The browser opens, you sign in to your account and authorize. Sunup uses **OpenAI's official sign-in for open-source apps** ("Sign in with ChatGPT"): there is no API key, usage comes out of your plan (Plus or Pro) and you can track and limit Sunup's usage in ChatGPT's settings. You can pick the model in the Assistant itself.
 
 #### Your plan's limit, through Codex
 
 The Assistant block in the footer has a **ring with the OpenAI logo** that fills up with usage of your plan's **5-hour window**: green, yellow from 70% and red from 90%, with the time until it resets next to it. Inside the Assistant you also see the **weekly** window and the plan type.
 
-These numbers come from **Codex** installed on your computer (the Codex app or the CLI). Morrow asks it through the official mode for other apps, `codex app-server` (`account/rateLimits/read`): Codex itself reads the limit, with its own sign-in, and Morrow never opens or copies Codex's credentials. Without Codex installed, the Assistant works just the same, only without the ring. On Plus, the 5-hour window is shared by Codex, ChatGPT and Morrow.
+These numbers come from **Codex** installed on your computer (the Codex app or the CLI). Sunup asks it through the official mode for other apps, `codex app-server` (`account/rateLimits/read`): Codex itself reads the limit, with its own sign-in, and Sunup never opens or copies Codex's credentials. Without Codex installed, the Assistant works just the same, only without the ring. On Plus, the 5-hour window is shared by Codex, ChatGPT and Sunup.
 
 #### Privacy
 
-Each area has to be enabled one by one, and all start disabled: only what belongs to that area goes to ChatGPT, and only when you ask. Check each client's contract (NDA) before turning it on. Morrow is not affiliated with OpenAI.
+Each area has to be enabled one by one, and all start disabled: only what belongs to that area goes to ChatGPT, and only when you ask. Check each client's contract (NDA) before turning it on. Sunup is not affiliated with OpenAI.
 
 ### 👾 The Office for your Claude Code and Codex sessions
 
-Three agent sessions open across two clients, and one of them has been waiting twenty minutes for your answer. Usually you only find out when you go back to that window. In Morrow you see it right away: **each client becomes a room, each session becomes someone working in it, and the ones that need you stand up and show a "!"**.
+Three agent sessions open across two clients, and one of them has been waiting twenty minutes for your answer. Usually you only find out when you go back to that window. In Sunup you see it right away: **each client becomes a room, each session becomes someone working in it, and the ones that need you stand up and show a "!"**.
 
 <p align="center"><img src="docs/escritorio-en.gif" alt="Pixel-art office with four rooms, one per client: characters typing at desks with bubbles saying what they are doing, others standing with an exclamation mark waiting for an answer, a new session walking in through the door and another heading to the sofa; Codex sessions wear caps, it is night outside, the floor lamps are on and the office cat wanders around the busiest room" width="100%"></p>
 <p align="center"><sub><i>The Office (Ctrl+Shift+O). Fictitious clients and sessions.</i></sub></p>
@@ -181,7 +181,7 @@ Three agent sessions open across two clients, and one of them has been waiting t
 - **Standing, with a "!":** it is waiting for you. A question, a plan to approve or a reply that ends in a question. Hover to read it; the sidebar badge counts how many.
 - **On the sofa:** it stopped a little while ago. New sessions walk in through the door; sessions that go away walk out of it.
 - **One click** opens the session: folder, branch, your last request, where the agent left off and its pull requests.
-- **Claude Code and Codex together:** the characters in a cap are Codex sessions. It works with the desktop app, the terminal and the VS Code extension of each, because Morrow reads the files they write on your computer.
+- **Claude Code and Codex together:** the characters in a cap are Codex sessions. It works with the desktop app, the terminal and the VS Code extension of each, because Sunup reads the files they write on your computer.
 
 The same sessions show on each client's card in **Today**, the ones waiting for you first. In areas where the AI is on, they go into the daily. And if you want, each session keeps a **Where I left off** note in the client's folder.
 
@@ -190,21 +190,21 @@ The same sessions show on each client's card in **Today**, the ones waiting for 
   <img src="docs/claude-hoje.png" alt="Today screen with a Claude section in each client: sessions waiting for you on top, with their question, then the ones working or stopped" width="100%">
 </picture>
 
-To turn it on, click **Agent sessions** under Connections, turn on Claude Code, Codex or both, and tell Morrow which folder belongs to which client (a folder covers its subfolders and worktrees). Read-only and only on your computer: Morrow reads what Claude Code and Codex write, never changes anything and sends nothing out. Passwords, tokens and keys that show up in the conversations are hidden, and turning it off deletes what it kept.
+To turn it on, click **Agent sessions** under Connections, turn on Claude Code, Codex or both, and tell Sunup which folder belongs to which client (a folder covers its subfolders and worktrees). Read-only and only on your computer: Sunup reads what Claude Code and Codex write, never changes anything and sends nothing out. Passwords, tokens and keys that show up in the conversations are hidden, and turning it off deletes what it kept.
 
-Curious how it works inside? [A page with the animated room, one record at a time](https://lucasfbb.github.io/morrow/explainers/office.html) ([em português](https://lucasfbb.github.io/morrow/explainers/escritorio.html)).
+Curious how it works inside? [A page with the animated room, one record at a time](https://lucasfbb.github.io/sunup/explainers/office.html) ([em português](https://lucasfbb.github.io/sunup/explainers/escritorio.html)).
 
-### 🔌 Your Claude fills in Morrow
+### 🔌 Your Claude fills in Sunup
 
-Morrow ships a local **MCP server**: Claude looks things up in your notes and, when something worth keeping comes up, writes it down on its own. "I told Ana I'd send the proposal on Thursday" becomes a reminder in the right client's area, without you opening the window. Claude Code talks to the Morrow that stays open in the tray: one server for every session.
+Sunup ships a local **MCP server**: Claude looks things up in your notes and, when something worth keeping comes up, writes it down on its own. "I told Ana I'd send the proposal on Thursday" becomes a reminder in the right client's area, without you opening the window. Claude Code talks to the Sunup that stays open in the tray: one server for every session.
 
-1. In the sidebar, click **Claude**, then **Connect**. Morrow adds itself to Claude Code. For Claude Desktop, Cursor and other apps, use **Copy the configuration**.
+1. In the sidebar, click **Claude**, then **Connect**. Sunup adds itself to Claude Code. For Claude Desktop, Cursor and other apps, use **Copy the configuration**.
 2. On the same screen, choose what it can do in each area: **Off**, **Read only** or **Read and write**. All areas start off.
 3. Open a new conversation in Claude. The first time it uses each tool, Claude itself asks for your permission; choose to remember so it doesn't ask again.
 
 It reads the notes, tasks, reminders and minutes of the areas you share, creates notes, tasks and reminders, writes in the daily note, completes tasks and edits passages. **It never deletes, moves or renames notes.** Everything it changed shows up on the same screen, with the previous text when it edits. What Claude reads goes to Anthropic: check the client's contract (NDA) before sharing the area.
 
-**Wall between clients** (optional): with it on, each Claude Code conversation only sees the client of the folder it was opened in. Morrow asks the conversation for its folder and goes by the folders you linked to each client in **Agent sessions**, subfolders and worktrees included; elsewhere nothing changes. It prevents mixing clients by mistake; it is not a security barrier.
+**Wall between clients** (optional): with it on, each Claude Code conversation only sees the client of the folder it was opened in. Sunup asks the conversation for its folder and goes by the folders you linked to each client in **Agent sessions**, subfolders and worktrees included; elsewhere nothing changes. It prevents mixing clients by mistake; it is not a security barrier.
 
 ### ✍️ An editor that stays out of the way
 
@@ -315,16 +315,16 @@ Notes/
 
 - **Don't keep passwords, tokens or keys in your notes.** They are plain text files that go along with any backup or sync. Use a password manager and write down only *where* the access is.
 - **Check the contract before syncing the folder to a cloud.** Many clients have confidentiality clauses. The app itself sends nothing off your computer.
-- **Integrations keep a local copy.** Granola minutes become notes, and the list of issues, PRs and alerts lives in `.morrow/issues.json`, inside the notes folder. If the folder goes to a cloud, that goes along. Sign-ins are kept outside it, encrypted by Windows.
+- **Integrations keep a local copy.** Granola minutes become notes, and the list of issues, PRs and alerts lives in `.sunup/issues.json`, inside the notes folder. If the folder goes to a cloud, that goes along. Sign-ins are kept outside it, encrypted by Windows.
 
 <br>
 
 ## Install
 
-1. Download `Morrow-Setup-x.y.z.exe` from the [releases page](https://github.com/lucasfbb/morrow/releases/latest).
+1. Download `Sunup-Setup-x.y.z.exe` from the [releases page](https://github.com/lucasfbb/sunup/releases/latest).
 2. Open the installer. Since it isn't digitally signed yet, Windows shows **"Windows protected your PC"**: click **More info → Run anyway**.
-3. On first launch, choose the notes folder. It can be a new one ("Create a Morrow folder in your user folder", which is `C:\Users\<you>\Morrow`) or one you already use.
-4. Optional: right-click the Morrow icon near the clock and turn on **Start with Windows**, so you don't miss any reminder.
+3. On first launch, choose the notes folder. It can be a new one ("Create a Sunup folder in your user folder", which is `C:\Users\<you>\Sunup`) or one you already use.
+4. Optional: right-click the Sunup icon near the clock and turn on **Start with Windows**, so you don't miss any reminder.
 
 To update, install the new version over the old one. Your notes and settings stay where they are.
 
@@ -380,9 +380,9 @@ Any task line with `(@date time)`, in any note:
 - **Reminders created by the app:** in the chosen area's `Lembretes.md` (the file name is the same in both languages).
 - **Daily notes:** in `Diário/YYYY-MM-DD.md` inside the area.
 - **Pasted images:** in an `anexos/` folder next to the note.
-- **Area list:** in `.morrow/areas.json`, inside the notes folder, so it goes along if you sync.
-- **Area images:** in `.morrow/icons/`, downscaled to at most 256 px.
-- **App preferences** (theme, language, window size, reminder state): in `%APPDATA%\Morrow`.
+- **Area list:** in `.sunup/areas.json`, inside the notes folder, so it goes along if you sync.
+- **Area images:** in `.sunup/icons/`, downscaled to at most 256 px.
+- **App preferences** (theme, language, window size, reminder state): in `%APPDATA%\Sunup`.
 </details>
 
 <br>
@@ -398,9 +398,9 @@ Yes. It's open source under the MIT license: you can use, modify and distribute 
 <details>
 <summary><b>Does my data go to any server?</b></summary>
 
-Your notes don't. The app only reads and writes files in the folder you chose, and there is no Morrow server. If you want your notes on another computer, sync the folder with whatever service you prefer (OneDrive, Google Drive, Syncthing, Git).
+Your notes don't. The app only reads and writes files in the folder you chose, and there is no Sunup server. If you want your notes on another computer, sync the folder with whatever service you prefer (OneDrive, Google Drive, Syncthing, Git).
 
-The only internet traffic is with the integrations you connect yourself (Granola, Jira, Linear, GitHub, Sentry, Datadog): Morrow fetches your meetings, issues, PRs and alerts from them, directly from your computer, and never sends your notes to them.
+The only internet traffic is with the integrations you connect yourself (Granola, Jira, Linear, GitHub, Sentry, Datadog): Sunup fetches your meetings, issues, PRs and alerts from them, directly from your computer, and never sends your notes to them.
 
 The exception is the **Assistant**, if you connect ChatGPT: when you ask for a daily or ask a question in an area you enabled, that area's notes and pending items go to OpenAI to generate the answer. Areas that aren't enabled are never sent.
 
@@ -438,8 +438,8 @@ Because the installer isn't digitally signed, which costs money. All the code is
 You need [Node.js](https://nodejs.org/) 20 or newer.
 
 ```powershell
-git clone https://github.com/lucasfbb/morrow.git
-cd morrow
+git clone https://github.com/lucasfbb/sunup.git
+cd sunup
 npm install
 npm start          # runs the app
 npm run dist       # builds the installer in release/
@@ -465,12 +465,12 @@ The full map, file by file, is in [`docs/architecture.md`](docs/architecture.md)
 
 ## Contributing
 
-Issues and pull requests are welcome, in English or Portuguese. Before your first PR, read [**CONTRIBUTING.en.md**](CONTRIBUTING.en.md): how to run the app, the project rules and what to check before opening the PR. Found a problem or have an idea? [Open an issue](https://github.com/lucasfbb/morrow/issues/new/choose); for big changes, agree on it in the issue before starting. Security issues go privately, through [SECURITY.md](SECURITY.md).
+Issues and pull requests are welcome, in English or Portuguese. Before your first PR, read [**CONTRIBUTING.en.md**](CONTRIBUTING.en.md): how to run the app, the project rules and what to check before opening the PR. Found a problem or have an idea? [Open an issue](https://github.com/lucasfbb/sunup/issues/new/choose); for big changes, agree on it in the issue before starting. Security issues go privately, through [SECURITY.md](SECURITY.md).
 
 Working on the interface? Follow [`DESIGN.md`](DESIGN.md): tokens, components, accessibility and logo usage. Using an AI agent (Claude Code, Codex)? [`AGENTS.md`](AGENTS.md) already points to it.
 
 ## License
 
-Morrow is not affiliated with Obsidian; the Obsidian name appears only as a comparison.
+Sunup is not affiliated with Obsidian; the Obsidian name appears only as a comparison.
 
-[MIT](LICENSE). Use, modify and distribute freely. The license covers the code; the name "Morrow" and the logo follow the [trademark policy](TRADEMARK.md): if you publish your own fork, change both. The licenses of the libraries used ship with the app, in `THIRD-PARTY-NOTICES.txt`.
+[MIT](LICENSE). Use, modify and distribute freely. The license covers the code; the name "Sunup" and the logo follow the [trademark policy](TRADEMARK.md): if you publish your own fork, change both. The licenses of the libraries used ship with the app, in `THIRD-PARTY-NOTICES.txt`.

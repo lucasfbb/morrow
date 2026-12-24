@@ -1,6 +1,6 @@
 // Coding agent sessions on this computer, read-only: what each Claude Code and Codex session is doing, per
 // client area. Reads ~/.claude/projects and ~/.codex/sessions (never writes there), keeps byte offsets per
-// file in .morrow/claude-sessions-cache.json and follows changes with folder watchers plus a periodic check.
+// file in .sunup/claude-sessions-cache.json and follows changes with folder watchers plus a periodic check.
 // Each agent is turned on separately. Nothing leaves the machine.
 // Parsing lives in src/core/claude-sessions.js and src/core/codex-sessions.js.
 import fs from 'node:fs';
@@ -9,6 +9,7 @@ import path from 'node:path';
 import core from '../core/claude-sessions.js';
 import codex from '../core/codex-sessions.js';
 import desktop from '../core/desktop-sessions.js';
+import { vaultDirName } from '../core/old-name.js';
 
 const DAY = 24 * 3600 * 1000;
 const KEEP_DAYS = 30; // sessions older than this are not read or listed
@@ -81,14 +82,14 @@ export function createClaudeSessions({ getRoot, getAreas, isEnabled, projectsDir
   }
 
   // ---------- state per notes folder ----------
-  const morrowDir = () => path.join(getRoot(), '.morrow');
-  const stateFile = () => path.join(morrowDir(), 'claude-sessions.json');
-  const cacheFile = () => path.join(morrowDir(), 'claude-sessions-cache.json');
+  const sunupDir = () => path.join(getRoot(), vaultDirName(getRoot()));
+  const stateFile = () => path.join(sunupDir(), 'claude-sessions.json');
+  const cacheFile = () => path.join(sunupDir(), 'claude-sessions-cache.json');
   function loadState() {
     try { return { folders: {}, notes: {}, sessions: {}, ...JSON.parse(fs.readFileSync(stateFile(), 'utf8')) }; } catch { return { folders: {}, notes: {}, sessions: {} }; }
   }
   function saveState(st) {
-    fs.mkdirSync(morrowDir(), { recursive: true });
+    fs.mkdirSync(sunupDir(), { recursive: true });
     fs.writeFileSync(stateFile(), JSON.stringify(st, null, 2));
   }
   function loadCache() {
@@ -105,7 +106,7 @@ export function createClaudeSessions({ getRoot, getAreas, isEnabled, projectsDir
     if (!getRoot() || cacheRoot !== getRoot()) return;
     try {
       if (!files.size) { fs.rmSync(cacheFile(), { force: true }); return; }
-      fs.mkdirSync(morrowDir(), { recursive: true });
+      fs.mkdirSync(sunupDir(), { recursive: true });
       fs.writeFileSync(cacheFile(), JSON.stringify({ v: CACHE_V, files: Object.fromEntries(files) }));
     } catch { /* the cache is only a speed-up */ }
   }
@@ -276,7 +277,7 @@ export function createClaudeSessions({ getRoot, getAreas, isEnabled, projectsDir
     };
   }
 
-  // turns one agent on or off; off forgets what Morrow kept from its sessions (the cache holds their text)
+  // turns one agent on or off; off forgets what Sunup kept from its sessions (the cache holds their text)
   async function setEnabled(on_, agent = 'claude') {
     if (!AG[agent]) throw new Error('unknown agent');
     stop();

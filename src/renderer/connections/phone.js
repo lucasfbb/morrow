@@ -23,7 +23,7 @@ export function phoneBlock() {
         <label class="conn-write"><input type="checkbox" data-phone="details"${state.details ? ' checked' : ''}><span><b>${t('Incluir cliente e título')}</b>${t('Desligado, saem do computador só o código da issue e o status novo.')}</span></label>`
       : `<label class="conn-field conn-filter">${t('Endereço')} <input type="text" data-phone="url" value="${esc(state.url)}" placeholder="https://…" spellcheck="false"></label>
         <label class="conn-field conn-filter">${t('Chave')} <input type="password" data-phone="key" placeholder="${state.hasKey ? t('guardada; digite para trocar') : t('opcional')}" autocomplete="off" spellcheck="false"></label>
-        <p class="g-note">${t('O Morrow faz um POST com title, body, url e tag em JSON, e a chave em “Authorization: Bearer”. Vai com cliente e título.')}</p>`}
+        <p class="g-note">${t('O Sunup faz um POST com title, body, url e tag em JSON, e a chave em “Authorization: Bearer”. Vai com cliente e título.')}</p>`}
       <div class="phone-actions"><button class="btn small" data-phone="test">${t('Enviar teste')}</button></div>
       ${state.error ? `<p class="g-error">${esc(state.error)}</p>` : ''}
     </div>`}

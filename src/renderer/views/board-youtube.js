@@ -79,7 +79,7 @@ const viewsChip = video => (video.views != null ? `<span class="byt" title="${es
 
 export function videoCard(v) {
   const meta = [day(v.published), v.short ? 'Short' : ''].filter(Boolean).map(esc).join(' · ');
-  return `<div class="bcard yt" tabindex="0" data-video="${esc(v.url)}" title="${t('Vídeo do canal sem peça no Morrow. Abrir no YouTube.')}">
+  return `<div class="bcard yt" tabindex="0" data-video="${esc(v.url)}" title="${t('Vídeo do canal sem peça no Sunup. Abrir no YouTube.')}">
     <span class="bcard-ico yt-ico">${svg(ICO_YT, 14)}</span>
     <div class="bcard-body"><b>${esc(v.title)}</b><span>${meta}</span>${viewsChip(v)}</div>
   </div>`;

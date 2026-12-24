@@ -52,7 +52,7 @@ export function sourceCard(src) {
   let line, btns = '', details = '';
   if (waiting) {
     line = t('Esperando o login no navegador…');
-    details = `<div class="g-wait"><div class="spin"></div><div>${t('Abrimos o {service} no seu navegador. Entre na sua conta e autorize o Morrow; depois é só voltar para cá.', { service: esc(src.name) })}</div><button class="btn small" data-act="cancel">${t('Cancelar')}</button></div>`;
+    details = `<div class="g-wait"><div class="spin"></div><div>${t('Abrimos o {service} no seu navegador. Entre na sua conta e autorize o Sunup; depois é só voltar para cá.', { service: esc(src.name) })}</div><button class="btn small" data-act="cancel">${t('Cancelar')}</button></div>`;
   } else if (!g.connected) {
     line = t('Não conectado');
     btns = `<button class="btn primary small" data-act="connect">${t('Conectar')}</button>`;
@@ -64,7 +64,7 @@ export function sourceCard(src) {
     const plan = src.planNote ? src.planNote(g) : '';
     details = `<div class="g-stats"><span>${t('<b>{n}</b> reuniões importadas', { n: g.imported || 0 })}</span><span>${t('Última sincronização:')} <b>${g.busy ? t('agora…') : esc(last)}</b></span></div>
       ${plan ? `<p class="g-note">${esc(plan)}</p>` : ''}
-      ${g.inbox ? `<div class="g-inbox"><b>${tn(g.inbox, '{n} reunião a classificar.', '{n} reuniões a classificar.')}</b> ${t('Arraste para a pasta do cliente certo e o Morrow aprende: as próximas daquela empresa já vão direto.')}<button class="btn small" data-act="inbox">${t('Ver')}</button></div>` : ''}
+      ${g.inbox ? `<div class="g-inbox"><b>${tn(g.inbox, '{n} reunião a classificar.', '{n} reuniões a classificar.')}</b> ${t('Arraste para a pasta do cliente certo e o Sunup aprende: as próximas daquela empresa já vão direto.')}<button class="btn small" data-act="inbox">${t('Ver')}</button></div>` : ''}
       <button class="linkish" data-act="disconnect">${t('Desconectar o {service}', { service: esc(src.name) })}</button>`;
   }
   const err = g.error && !waiting ? `<p class="g-error">${esc(g.error)}</p>` : '';
@@ -87,7 +87,7 @@ export function meetingsDialog() {
     box.innerHTML = `<h2>${svg('<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/>', 18)} ${t('Reuniões')}</h2>
       <p class="g-lead">${t('Traga as reuniões do app que você usa para anotar. Elas chegam como notas na pasta do cliente certo, com o resumo e os próximos passos como tarefas.')}</p>
       <div class="src-list dialog-body">${MEETING_SOURCES.map(sourceCard).join('')}</div>
-      <div class="actions"><span class="src-legal">${t('Os nomes e logos identificam as integrações; o Morrow não tem vínculo com esses apps.')}</span><button class="btn" data-act="close">${t('Fechar')}</button></div>`;
+      <div class="actions"><span class="src-legal">${t('Os nomes e logos identificam as integrações; o Sunup não tem vínculo com esses apps.')}</span><button class="btn" data-act="close">${t('Fechar')}</button></div>`;
   };
   paint();
   meetingsBox = { paint };
@@ -112,7 +112,7 @@ export function meetingsDialog() {
       const r = await src.sync();
       if (r.ok) toast(r.added ? granolaImportedText(r) : t('Nenhuma reunião nova no {service}', { service: src.name }));
     } else if (act === 'disconnect') {
-      const ok = await api.confirm(t('Desconectar o {service}?', { service: src.name }), t('As reuniões que já viraram notas continuam no Morrow. Só para de chegar reunião nova.'), t('Desconectar'));
+      const ok = await api.confirm(t('Desconectar o {service}?', { service: src.name }), t('As reuniões que já viraram notas continuam no Sunup. Só para de chegar reunião nova.'), t('Desconectar'));
       if (ok) await src.disconnect();
     } else if (act === 'inbox') {
       close();

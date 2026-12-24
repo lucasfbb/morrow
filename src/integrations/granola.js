@@ -1,16 +1,17 @@
 // Integração com o Granola pelo servidor MCP oficial (https://mcp.granola.ai/mcp).
-// Login por OAuth no navegador (o Morrow nunca vê a senha). As credenciais ficam
+// Login por OAuth no navegador (o Sunup nunca vê a senha). As credenciais ficam
 // criptografadas pelo Windows (safeStorage) na pasta do app. Empacotado por build.mjs em dist/granola.js.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import core from '../core/granola.js';
 import owners from '../core/meeting-tasks.js';
+import { vaultDirName } from '../core/old-name.js';
 import { createMcpConnection, secretStore, friendly, cancelledError } from './mcp-connection.js';
 import { t } from '../core/i18n/index.js';
 
-// MORROW_GRANOLA_MCP só é usado nos testes locais (servidor falso)
-const SERVER = new URL(process.env.MORROW_GRANOLA_MCP || 'https://mcp.granola.ai/mcp');
+// SUNUP_GRANOLA_MCP só é usado nos testes locais (servidor falso)
+const SERVER = new URL(process.env.SUNUP_GRANOLA_MCP || 'https://mcp.granola.ai/mcp');
 // folder names are data paths inside the notes folder: they stay the same in every language
 const INBOX = 'Reuniões a classificar';
 const NO_AREAS = 'Reuniões';
@@ -26,8 +27,8 @@ export function createGranola({ userData, getRoot, getAreas, safeStorage, openEx
 
   const emit = patch => { status = { ...status, ...patch }; onStatus({ ...status, ...vaultInfo() }); };
 
-  // ---------- estado por pasta de notas (.morrow/granola.json) ----------
-  const stateFile = () => path.join(getRoot(), '.morrow', 'granola.json');
+  // ---------- estado por pasta de notas (.sunup/granola.json) ----------
+  const stateFile = () => path.join(getRoot(), vaultDirName(getRoot()), 'granola.json');
   function loadState() {
     try { return { imported: {}, domains: {}, ...JSON.parse(fs.readFileSync(stateFile(), 'utf8')) }; } catch { return { imported: {}, domains: {}, lastSync: null }; }
   }
@@ -99,7 +100,7 @@ export function createGranola({ userData, getRoot, getAreas, safeStorage, openEx
   async function listIds(client, fromDate) {
     const tools = (await client.listTools()).tools.map(x => x.name);
     if (!tools.includes('search_meetings') || !tools.includes('get_meetings')) {
-      throw new Error(t('O Granola mudou a forma de listar reuniões. Atualize o Morrow para a versão mais nova.'));
+      throw new Error(t('O Granola mudou a forma de listar reuniões. Atualize o Sunup para a versão mais nova.'));
     }
     const ids = [];
     let cursor;
@@ -129,7 +130,7 @@ export function createGranola({ userData, getRoot, getAreas, safeStorage, openEx
   }
 
   // ---------- transcript ----------
-  // Only paid Granola plans give the transcript to apps. On the free plan the server says so: Morrow
+  // Only paid Granola plans give the transcript to apps. On the free plan the server says so: Sunup
   // then writes the note without it and asks again at most once a day, so it starts coming on its
   // own when the plan changes.
   const PAID_ONLY = /only available to paid|paid granola (tier|plan)|upgrade your granola plan/i;
@@ -183,12 +184,12 @@ export function createGranola({ userData, getRoot, getAreas, safeStorage, openEx
   // A meeting can come in before it is final: a sync that runs during the meeting used to bring
   // "New note" with no summary, and the title, summary and folder you set afterwards never came.
   // Now an imported meeting is read again when it changes in Granola (updated_at or its folders):
-  //   - the note is rewritten only if you haven't touched it (same text Morrow wrote);
+  //   - the note is rewritten only if you haven't touched it (same text Sunup wrote);
   //   - if it is still in "Reuniões a classificar" and now has an area, it moves there (edited or not);
-  //   - if you deleted or moved it elsewhere, Morrow leaves it alone (beyond rewriting it in place).
+  //   - if you deleted or moved it elsewhere, Sunup leaves it alone (beyond rewriting it in place).
   const readText = file => { try { return fs.readFileSync(file, 'utf8'); } catch { return null; } };
   const inInbox = relFile => { const top = String(relFile || '').split('/')[0]; return top === INBOX || top === NO_AREAS; };
-  // what Morrow wrote and nobody changed since; notes from before 0.25 have no hash: then only the
+  // what Sunup wrote and nobody changed since; notes from before 0.25 have no hash: then only the
   // stuck "No summary yet" ones count as untouched
   const untouched = (rec, text) => text != null && (rec.hash ? hash(text) === rec.hash : core.isPendingNote(text));
 

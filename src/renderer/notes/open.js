@@ -109,18 +109,18 @@ export function updateTitle() {
     const label = S.view === 'today' ? t('Hoje') : S.view === 'office' ? t('Escritório') : S.view === 'agents' ? t('Sessões dos agentes') : S.view === 'skills' ? t('Fábrica de skills') : S.view === 'board' ? t('Quadro') : S.view === 'artifacts' ? t('Artefatos') : t('Calendário');
     $('#crumb').textContent = S.area ? S.area.name + ' / ' : '';
     $('#title').textContent = label;
-    document.title = `${label} — Morrow`;
+    document.title = `${label} — Sunup`;
     return;
   }
   if (!S.file) {
     $('#crumb').textContent = '';
     $('#title').textContent = '';
-    document.title = 'Morrow';
+    document.title = 'Sunup';
     return;
   }
   const parts = relPath(S.file).split('\\');
   const name = stripExt(parts.pop());
   $('#crumb').textContent = parts.length ? parts.join(' / ') + ' / ' : '';
   $('#title').textContent = name;
-  document.title = `${name} — Morrow`;
+  document.title = `${name} — Sunup`;
 }

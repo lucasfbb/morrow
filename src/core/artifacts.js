@@ -1,6 +1,6 @@
 'use strict';
 // Artifacts: pages, diagrams and images that Claude (or anyone) made, kept in the notes folder next
-// to the notes, by default in <area>/Artefatos/. Morrow shows them in its own viewer.
+// to the notes, by default in <area>/Artefatos/. Sunup shows them in its own viewer.
 // No Electron: used by the main process (src/main) and by the MCP server (src/mcp).
 const path = require('path');
 const fs = require('fs');
@@ -76,18 +76,18 @@ async function listArtifacts(root, areas = []) {
   return out.sort((a, b) => b.mtime - a.mtime);
 }
 
-// Content-Security-Policy for an artifact shown in Morrow. The page runs in a sandboxed frame with no
-// access to Morrow or to the disk (only files next to it, through the artifact protocol); it may load
+// Content-Security-Policy for an artifact shown in Sunup. The page runs in a sandboxed frame with no
+// access to Sunup or to the disk (only files next to it, through the artifact protocol); it may load
 // libraries and fonts from the web, as it would in the browser.
 const ARTIFACT_CSP = [
-  "default-src 'self' morrow-art: data: blob: https:",
-  "script-src 'self' morrow-art: 'unsafe-inline' 'unsafe-eval' data: blob: https:",
-  "style-src 'self' morrow-art: 'unsafe-inline' data: https:",
-  "img-src 'self' morrow-art: data: blob: https: http:",
-  "font-src 'self' morrow-art: data: https:",
-  "media-src 'self' morrow-art: data: blob: https:",
+  "default-src 'self' sunup-art: data: blob: https:",
+  "script-src 'self' sunup-art: 'unsafe-inline' 'unsafe-eval' data: blob: https:",
+  "style-src 'self' sunup-art: 'unsafe-inline' data: https:",
+  "img-src 'self' sunup-art: data: blob: https: http:",
+  "font-src 'self' sunup-art: data: https:",
+  "media-src 'self' sunup-art: data: blob: https:",
   "connect-src 'self' https: data: blob:",
-  "frame-src 'self' morrow-art: https: data: blob:",
+  "frame-src 'self' sunup-art: https: data: blob:",
   "form-action 'none'",
   "base-uri 'self'",
 ].join('; ');

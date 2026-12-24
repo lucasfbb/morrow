@@ -43,8 +43,8 @@ async function askRestart() {
     buttons: [t('Reiniciar agora'), t('Depois')],
     defaultId: 0,
     cancelId: 1,
-    message: t('O Morrow precisa reiniciar para aplicar'),
-    detail: t('A mudança vale a partir da próxima vez que o Morrow abrir.'),
+    message: t('O Sunup precisa reiniciar para aplicar'),
+    detail: t('A mudança vale a partir da próxima vez que o Sunup abrir.'),
   });
   if (r.response !== 0) return;
   ctx.quitting = true;

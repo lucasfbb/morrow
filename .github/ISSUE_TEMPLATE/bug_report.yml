@@ -27,8 +27,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Versão do Morrow / Morrow version
-      description: Em Sobre o Morrow / In About Morrow
+      label: Versão do Sunup / Sunup version
+      description: Em Sobre o Sunup / In About Sunup
       placeholder: "0.15.3"
     validations:
       required: true

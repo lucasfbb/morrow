@@ -179,7 +179,7 @@ function fold(st, rec) {
 }
 
 // ---------------------------------------------------------------- summary
-// state → what Morrow shows. status: 'waiting' (your turn: a question, a plan or a decision), 'working'
+// state → what Sunup shows. status: 'waiting' (your turn: a question, a plan or a decision), 'working'
 // (the file is still changing), 'idle' (turn over, or stopped). Everything that is text goes through redact().
 function summarize(id, st, { mtimeMs = 0, now = Date.now() } = {}) {
   const lastAt = st.lastAt || mtimeMs || 0;
@@ -351,13 +351,13 @@ function folderChoices(cwd, stopAt = '') {
 // ---------------------------------------------------------------- "Where I left off" note
 const safeName = s => oneLine(s).replace(/[<>:"/\\|?*\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').replace(/^[.\s]+|[.\s]+$/g, '').slice(0, 80) || 'Claude';
 const quote = s => String(s || '').split('\n').map(l => `> ${l}`.trimEnd()).join('\n');
-// the coding agents Morrow reads; `dir` is the folder of the "Where I left off" notes in each area (a data path)
+// the coding agents Sunup reads; `dir` is the folder of the "Where I left off" notes in each area (a data path)
 const AGENTS = { claude: { name: 'Claude', product: 'Claude Code', dir: 'Claude' }, codex: { name: 'Codex', product: 'Codex', dir: 'Codex' } };
 const agentOf = s => AGENTS[s && s.agent] || AGENTS.claude;
 const STATUS = () => ({ waiting: t('Esperando você'), working: t('Trabalhando'), idle: t('Parada') });
 const statusLabel = s => STATUS()[s.status] || s.status;
 
-// Markdown with the extracted fields only (never the transcript). Written by Morrow and replaced on update.
+// Markdown with the extracted fields only (never the transcript). Written by Sunup and replaced on update.
 function sessionNote(s) {
   const a = agentOf(s);
   const lines = ['---', `${s.agent === 'codex' ? 'codex' : 'claude'}-session: ${s.id}`, '---', '', `# ${s.title}`, ''];
@@ -371,7 +371,7 @@ function sessionNote(s) {
   if (where) lines.push('', `## ${t('Onde o {agent} parou', { agent: a.name })}`, '', where);
   if (s.recap && s.reply && s.reply !== s.recap) lines.push('', `### ${t('Última resposta')}`, '', s.reply);
   if (s.prs.length) lines.push('', `## ${t('Pull requests')}`, '', ...s.prs.map(u => `- ${u}`));
-  lines.push('', `*${t('Nota atualizada pelo Morrow a partir da sessão do {product}. O que você escrever aqui é substituído na próxima atualização.', { product: a.product })}*`, '');
+  lines.push('', `*${t('Nota atualizada pelo Sunup a partir da sessão do {product}. O que você escrever aqui é substituído na próxima atualização.', { product: a.product })}*`, '');
   return lines.join('\n');
 }
 const noteFileName = s => `${safeName(s.title)}.md`;

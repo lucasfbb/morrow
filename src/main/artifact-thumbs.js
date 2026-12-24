@@ -90,7 +90,7 @@ async function thumb(file) {
   const read = async () => 'data:image/jpeg;base64,' + (await fsp.readFile(out)).toString('base64');
   try { return await read(); } catch { /* not made yet */ }
   if (pending.has(key)) return pending.get(key);
-  const url = 'morrow-art://vault/' + rel.split('/').map(encodeURIComponent).join('/');
+  const url = 'sunup-art://vault/' + rel.split('/').map(encodeURIComponent).join('/');
   const job = chain.then(() => render(url, out)).then(read, () => null).finally(() => { pending.delete(key); if (!pending.size) closeSoon(); });
   chain = job.catch(() => {});
   pending.set(key, job);

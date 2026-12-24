@@ -1,9 +1,9 @@
 'use strict';
 // What Claude may see in a notes folder and what it changed there, kept inside the folder itself
-// (<notes folder>/.morrow/claude.json and claude-log.jsonl). No Electron: used by the app (src/main/claude.js)
+// (<notes folder>/.sunup/claude.json and claude-log.jsonl). No Electron: used by the app (src/main/claude.js)
 // and by the MCP server (src/mcp).
 //
-// Why inside the notes folder and not in the app's data folder (%APPDATA%\Morrow): the MCP server runs
+// Why inside the notes folder and not in the app's data folder (%APPDATA%\Sunup): the MCP server runs
 // as a child of the Claude app, and on Windows the Store (MSIX) build of Claude sees its own copy of
 // %APPDATA%. Its writes land in %LOCALAPPDATA%\Packages\<package>\LocalCache\Roaming, and its reads prefer
 // that copy when it exists. So the server and the app would each read and write a different config.json
@@ -11,8 +11,8 @@
 const path = require('path');
 const fs = require('fs');
 const { routeSession, projectFolder } = require('./claude-sessions');
+const { OLD, vaultDirName } = require('./old-name');
 
-const DIR = '.morrow';
 const ACCESS_FILE = 'claude.json';
 const LOG_FILE = 'claude-log.jsonl';
 const LOCK_FILE = 'claude.lock';
@@ -21,7 +21,7 @@ const LEVELS = ['read', 'write'];
 const LOG_MAX = 2 * 1024 * 1024;
 const LOG_KEEP = 300;
 
-const fileIn = (root, name) => path.join(root, DIR, name);
+const fileIn = (root, name) => path.join(root, vaultDirName(root), name);
 // the key the old versions used in config.claudeAreas
 const rootKey = root => path.resolve(String(root || '')).toLowerCase();
 
@@ -63,7 +63,7 @@ function setWall(root, on, legacyConfig) {
   writeFile(root, { areas: readAccess(root, legacyConfig), ...(on ? { wall: true } : {}) });
 }
 
-// the working folders the person gave to a client (Morrow: Connections > Agent sessions)
+// the working folders the person gave to a client (Sunup: Connections > Agent sessions)
 function readFolders(root) {
   try { return JSON.parse(fs.readFileSync(fileIn(root, FOLDERS_FILE), 'utf8')).folders || {}; } catch { return {}; }
 }
@@ -148,7 +148,7 @@ function legacyLogFiles(userData, localAppData = process.env.LOCALAPPDATA) {
     const pkgs = path.join(localAppData, 'Packages');
     let names = [];
     try { names = fs.readdirSync(pkgs); } catch { /* not Windows, or no packages */ }
-    for (const n of names) out.push(path.join(pkgs, n, 'LocalCache', 'Roaming', path.basename(userData), LOG_FILE));
+    for (const n of names) for (const app of new Set([path.basename(userData), OLD.data])) out.push(path.join(pkgs, n, 'LocalCache', 'Roaming', app, LOG_FILE));
   }
   return out.filter(f => fs.existsSync(f));
 }
@@ -199,9 +199,9 @@ function parseServerArgs(argv) {
   return { root: get('--root'), data: get('--data') };
 }
 
-// how a registered server ({ command, args }) compares with the one this Morrow would register:
-// false (none), 'ok', 'folder' (this same Morrow, but another notes folder or the old form without --root:
-// the app may fix it by itself) or 'old' (another installation of Morrow: left alone)
+// how a registered server ({ command, args }) compares with the one this Sunup would register:
+// false (none), 'ok', 'folder' (this same Sunup, but another notes folder or the old form without --root:
+// the app may fix it by itself) or 'old' (another installation of Sunup: left alone)
 function registrationState(registered, wanted) {
   if (!registered) return false;
   const args = registered.args || [];
@@ -210,8 +210,8 @@ function registrationState(registered, wanted) {
 }
 
 // Claude Code talking to the running app over HTTP (src/mcp/http.js). How a registration compares with
-// { url, headers } of this Morrow: false (none), 'ok', 'stale' (HTTP to Morrow on this machine, other port or
-// token), 'stdio' (the old way, this same Morrow: worth moving to HTTP) or 'old' (anything else: left alone)
+// { url, headers } of this Sunup: false (none), 'ok', 'stale' (HTTP to Sunup on this machine, other port or
+// token), 'stdio' (the old way, this same Sunup: worth moving to HTTP) or 'old' (anything else: left alone)
 function httpRegistrationState(registered, wanted, stdioWanted) {
   if (!registered) return false;
   if (registered.type === 'http') {
@@ -225,6 +225,6 @@ function httpRegistrationState(registered, wanted, stdioWanted) {
 
 module.exports = {
   httpRegistrationState,
-  DIR, ACCESS_FILE, LOG_FILE, LOCK_FILE, LEVELS, fileIn, rootKey,
+  ACCESS_FILE, LOG_FILE, LOCK_FILE, LEVELS, fileIn, rootKey,
   readAccess, writeAccess, setLevel, readWall, setWall, readFolders, wallAreas, appendLog, readLog, legacyLogFiles, mergeLogs, migrate, parseServerArgs, registrationState,
 };

@@ -6,8 +6,8 @@ const { ctx } = require('./context');
 const yt = require('../core/youtube');
 const { t } = require('../core/i18n');
 
-// MORROW_YOUTUBE_BASE is only used by the local tests (fake server)
-const BASE = process.env.MORROW_YOUTUBE_BASE || 'https://www.youtube.com';
+// SUNUP_YOUTUBE_BASE is only used by the local tests (fake server)
+const BASE = process.env.SUNUP_YOUTUBE_BASE || 'https://www.youtube.com';
 const HEADERS = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36', 'Accept-Language': 'pt-BR,pt;q=0.9,en;q=0.8' };
 const FRESH = 30 * 60 * 1000;
 

@@ -1,6 +1,6 @@
 # Architecture
 
-Morrow is an Electron app with no UI framework. The code is split by **where it runs** (main process,
+Sunup is an Electron app with no UI framework. The code is split by **where it runs** (main process,
 window) and by **what it depends on** (pure logic, network). Everything lives under `src/`.
 
 ```
@@ -17,7 +17,7 @@ build/              Installer and window icons.
 docs/               Screenshots, brand kit, design system and this file.
 ```
 
-`npm run build` (`scripts/build.mjs`, esbuild) writes `dist/renderer.js`, `dist/integrations.js`, `dist/mcp.js` and `dist/mcp-http.js`, plus `dist/THIRD-PARTY-NOTICES.txt` (the license of every package in the app, by `scripts/third-party.mjs`; installed next to `Morrow.exe`).
+`npm run build` (`scripts/build.mjs`, esbuild) writes `dist/renderer.js`, `dist/integrations.js`, `dist/mcp.js` and `dist/mcp-http.js`, plus `dist/THIRD-PARTY-NOTICES.txt` (the license of every package in the app, by `scripts/third-party.mjs`; installed next to `Sunup.exe`).
 The installer ships `src/main`, `src/core`, `src/renderer/index.html`, `src/renderer/styles`, `dist`,
 `assets` and `build/icon.png` (see `build.files` in `package.json`).
 
@@ -44,10 +44,11 @@ The installer ships `src/main`, `src/core`, `src/renderer/index.html`, `src/rend
 | `index.js` | Startup: single instance, loads config and language, starts everything, creates tray and window |
 | `context.js` | Shared state (`ctx.win`, `ctx.root`, `ctx.config`, `ctx.areas`, `ctx.reminders`, integrations) and constants |
 | `config.js` | `config.json` in the app data folder; migration from the old "Notas" name |
+| `old-name.js` | The app data folder (`%APPDATA%\Sunup`; `Sunup-dev` outside the installer), and moving what versions before 0.35 left under the app's former name: settings, starting with Windows |
 | `language.js` | App language (auto / pt-BR / en), Chromium locale, `i18n:lang` for the window |
 | `vault.js` | The notes folder: path checks (`guard`), file tree, watcher, opening a folder |
 | `files.js` | File IPC: read, write, create, rename, move, trash, search, pasted images |
-| `areas.js` | Areas (one per client) and their images, in `.morrow/areas.json` |
+| `areas.js` | Areas (one per client) and their images, in `.sunup/areas.json` |
 | `reminders.js` | Reminder notifications, repeating reminders, morning summary |
 | `claude.js` | Claude (MCP): access per area, adding the server to Claude Code (and pointing it to the open folder), what Claude changed |
 | `integrations.js` | Creates Granola, issues/PRs/alerts and the ChatGPT Assistant; sync timers and IPC |
@@ -79,7 +80,7 @@ The installer ships `src/main`, `src/core`, `src/renderer/index.html`, `src/rend
 OAuth (Granola, Jira, Linear, Sentry, Datadog); `github.js` is GitHub's device sign-in; `ai.js` is the
 ChatGPT plan sign-in and the Responses API; `codex-limits.js` reads the plan limits through Codex;
 `claude-sessions.js` follows the Claude Code and Codex sessions on this computer (folder watchers + a check every
-minute, offsets cached in `.morrow/claude-sessions-cache.json`, folder → area rules in `.morrow/claude-sessions.json`;
+minute, offsets cached in `.sunup/claude-sessions-cache.json`, folder → area rules in `.sunup/claude-sessions.json`;
 each agent off until turned on, `config.claudeSessions` and `config.codexSessions`). Codex titles come from its
 SQLite index (`~/.codex/state_N.sqlite`, read-only through `node:sqlite`) when it can be read.
 How a session record becomes a state and a character in the Office, step by step and with a live room:
@@ -89,17 +90,17 @@ Integrations are **read-only**. Credentials are encrypted with `safeStorage`.
 ## src/mcp — Claude reads and fills in the notes
 
 `index.js` registers the MCP tools over stdio; `vault.js` does the work. The MCP client (Claude Code, Claude
-Desktop…) starts it with Morrow's own executable: `ELECTRON_RUN_AS_NODE=1 Morrow.exe dist/mcp.js --root <notes folder> --data <userData>`,
+Desktop…) starts it with Sunup's own executable: `ELECTRON_RUN_AS_NODE=1 Sunup.exe dist/mcp.js --root <notes folder> --data <userData>`,
 so it works with the app closed. Registrations from before `--root` pass only `--data` (the folder then comes from
 `config.root`); on opening a folder the app re-registers its own server for it. Rules:
 
-- What Claude may see lives in the notes folder, not in the app data folder: `.morrow/claude.json` (`areas[area]` is `read` or
+- What Claude may see lives in the notes folder, not in the app data folder: `.sunup/claude.json` (`areas[area]` is `read` or
   `write`, **off by default**, read again on every call). The Store (MSIX) build of Claude gives the server its own copy of
   `%APPDATA%`, so `config.json` there can be stale; `--data` is only used for the language. `src/core/claude-access.js`
   holds this and moves the old `config.claudeAreas` and `claude-log.jsonl` (including copies under
   `%LOCALAPPDATA%Packages*LocalCacheRoaming`) into the folder the first time it is opened.
 - Every path goes through `resolve()` in `vault.js`: inside the notes folder (links resolved), not hidden, a note, in a shared area.
-- It never deletes, moves or renames. Changes are made one at a time (`claude.lock`) and logged in `.morrow/claude-log.jsonl`, in the notes folder.
+- It never deletes, moves or renames. Changes are made one at a time (`claude.lock`) and logged in `.sunup/claude-log.jsonl`, in the notes folder.
 - The window picks the changes up from the folder watcher; `absorbExternal()` (`editor/save.js`) merges them into a note being typed in.
 
 ## src/renderer — the window

@@ -1,6 +1,6 @@
 'use strict';
-// Artifacts (src/core/artifacts.js): the list, adding files, and the morrow-art:// protocol that
-// serves them to the viewer. An artifact page runs in a sandboxed frame: it can't reach Morrow,
+// Artifacts (src/core/artifacts.js): the list, adding files, and the sunup-art:// protocol that
+// serves them to the viewer. An artifact page runs in a sandboxed frame: it can't reach Sunup,
 // Node or the disk, and the protocol only hands out files that aren't notes, from inside the notes folder.
 const { app, protocol, dialog, ipcMain } = require('electron');
 const fs = require('fs');
@@ -11,7 +11,7 @@ const { t } = require('../core/i18n');
 const { ARTIFACTS_DIR, KINDS, MIME_KNOWN, mimeOf, listArtifacts, cspFor } = require('../core/artifacts');
 const { isHidden, isInside, isNotePath, uniquePath } = require('../core/vault-files');
 
-const SCHEME = 'morrow-art';
+const SCHEME = 'sunup-art';
 // before the app is ready: a standard, secure scheme, so relative links inside a page work
 protocol.registerSchemesAsPrivileged([{ scheme: SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
 
@@ -23,7 +23,7 @@ async function serve(request) {
   let rel;
   try { rel = decodeURIComponent(new URL(request.url).pathname).replace(/^\/+/, ''); } catch { return notFound(); }
   const abs = path.resolve(root, rel);
-  // only inside the notes folder, never hidden folders (.morrow…), never notes, only known file types
+  // only inside the notes folder, never hidden folders (.sunup…), never notes, only known file types
   if (!isInside(abs, root) || abs === path.resolve(root)) return notFound();
   if (path.relative(root, abs).split(path.sep).some(isHidden)) return notFound();
   if (isNotePath(abs) || !MIME_KNOWN(abs)) return notFound();

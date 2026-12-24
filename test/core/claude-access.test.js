@@ -7,10 +7,10 @@ const path = require('node:path');
 const ca = require('../../src/core/claude-access');
 
 function tmp() {
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'morrow-access-'));
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'sunup-access-'));
   const root = path.join(base, 'Notes');
   fs.mkdirSync(root);
-  return { base, root, file: n => path.join(root, '.morrow', n) };
+  return { base, root, file: n => path.join(root, '.sunup', n) };
 }
 const jsonl = list => list.map(e => JSON.stringify(e)).join('\n') + '\n';
 const readJsonl = f => fs.readFileSync(f, 'utf8').trim().split('\n').map(l => JSON.parse(l));
@@ -74,7 +74,7 @@ test('migrate: areas leave config.claudeAreas and old log entries of this folder
     { at: '2026-12-02T09:00:00Z', root: s.root, tool: 'edit_note', path: 'Acme/API.md', summary: 'b', before: 'old' },
   ]));
   // the new server already wrote here before the app opened the folder
-  fs.mkdirSync(path.join(s.root, '.morrow'));
+  fs.mkdirSync(path.join(s.root, '.sunup'));
   fs.writeFileSync(s.file('claude-log.jsonl'), jsonl([{ at: '2026-12-03T08:00:00Z', tool: 'add_task', path: 'Acme/Lembretes.md', summary: 'c' }]));
 
   assert.equal(ca.migrate(s.root, config, [appLog, storeLog, path.join(s.base, 'missing.jsonl')]), true);
@@ -109,31 +109,31 @@ test('migrate: a folder never shared gets an empty claude.json and config stays 
 
 test('legacyLogFiles finds the app log and the copies inside Store packages', () => {
   const s = tmp();
-  const userData = path.join(s.base, 'Roaming', 'Morrow');
+  const userData = path.join(s.base, 'Roaming', 'Sunup');
   const local = path.join(s.base, 'Local');
   const put = f => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, ''); };
   put(path.join(userData, 'claude-log.jsonl'));
-  put(path.join(local, 'Packages', 'Claude_pzs8sxrjxfjjc', 'LocalCache', 'Roaming', 'Morrow', 'claude-log.jsonl'));
+  put(path.join(local, 'Packages', 'Claude_pzs8sxrjxfjjc', 'LocalCache', 'Roaming', 'Sunup', 'claude-log.jsonl'));
   fs.mkdirSync(path.join(local, 'Packages', 'Other_123', 'LocalCache', 'Roaming'), { recursive: true });
   put(path.join(local, 'Packages', 'Other_123', 'LocalCache', 'Roaming', 'Notas', 'claude-log.jsonl'));
   assert.deepEqual(ca.legacyLogFiles(userData, local), [
     path.join(userData, 'claude-log.jsonl'),
-    path.join(local, 'Packages', 'Claude_pzs8sxrjxfjjc', 'LocalCache', 'Roaming', 'Morrow', 'claude-log.jsonl'),
+    path.join(local, 'Packages', 'Claude_pzs8sxrjxfjjc', 'LocalCache', 'Roaming', 'Sunup', 'claude-log.jsonl'),
   ]);
   assert.deepEqual(ca.legacyLogFiles(path.join(s.base, 'none'), path.join(s.base, 'nowhere')), []);
   assert.deepEqual(ca.legacyLogFiles(path.join(s.base, 'none'), ''), []);
 });
 
 test('server arguments: --root, --data, and the old form with --data only', () => {
-  const node = ['Morrow.exe', 'dist/mcp.js'];
-  assert.deepEqual(ca.parseServerArgs([...node, '--root', 'C:\\Notes', '--data', 'C:\\AppData\\Morrow']), { root: 'C:\\Notes', data: 'C:\\AppData\\Morrow' });
-  assert.deepEqual(ca.parseServerArgs([...node, '--data', 'C:\\AppData\\Morrow']), { root: '', data: 'C:\\AppData\\Morrow' });
+  const node = ['Sunup.exe', 'dist/mcp.js'];
+  assert.deepEqual(ca.parseServerArgs([...node, '--root', 'C:\\Notes', '--data', 'C:\\AppData\\Sunup']), { root: 'C:\\Notes', data: 'C:\\AppData\\Sunup' });
+  assert.deepEqual(ca.parseServerArgs([...node, '--data', 'C:\\AppData\\Sunup']), { root: '', data: 'C:\\AppData\\Sunup' });
   assert.deepEqual(ca.parseServerArgs([...node, '--root', '--data', 'D']), { root: '', data: 'D' });
   assert.deepEqual(ca.parseServerArgs(node), { root: '', data: '' });
 });
 
-test('registration: same Morrow and folder is ok; same Morrow elsewhere is "folder"; another install is "old"', () => {
-  const want = { command: 'C:\\Morrow\\Morrow.exe', args: ['C:\\Morrow\\dist\\mcp.js', '--root', 'C:\\Notes', '--data', 'D'] };
+test('registration: same Sunup and folder is ok; same Sunup elsewhere is "folder"; another install is "old"', () => {
+  const want = { command: 'C:\\Sunup\\Sunup.exe', args: ['C:\\Sunup\\dist\\mcp.js', '--root', 'C:\\Notes', '--data', 'D'] };
   assert.equal(ca.registrationState(undefined, want), false);
   assert.equal(ca.registrationState({ ...want, args: [...want.args] }, want), 'ok');
   assert.equal(ca.registrationState({ command: want.command, args: [want.args[0], '--data', 'D'] }, want), 'folder');
@@ -145,12 +145,12 @@ test('registration: same Morrow and folder is ok; same Morrow elsewhere is "fold
 
 test('httpRegistrationState: Claude Code talking to the running app', () => {
   const want = { type: 'http', url: 'http://127.0.0.1:47391/mcp', headers: { Authorization: 'Bearer abc' } };
-  const stdio = { command: 'C:\M\Morrow.exe', args: ['C:\M\dist\mcp.js', '--root', 'R', '--data', 'D'] };
+  const stdio = { command: 'C:\M\Sunup.exe', args: ['C:\M\dist\mcp.js', '--root', 'R', '--data', 'D'] };
   assert.equal(ca.httpRegistrationState(undefined, want, stdio), false);
   assert.equal(ca.httpRegistrationState({ ...want }, want, stdio), 'ok');
   assert.equal(ca.httpRegistrationState({ type: 'http', url: 'http://127.0.0.1:50000/mcp', headers: { Authorization: 'Bearer abc' } }, want, stdio), 'stale');
   assert.equal(ca.httpRegistrationState({ ...want, headers: { Authorization: 'Bearer old' } }, want, stdio), 'stale');
-  // the old way (a Morrow process per session), this same Morrow: moved to HTTP
+  // the old way (a Sunup process per session), this same Sunup: moved to HTTP
   assert.equal(ca.httpRegistrationState({ ...stdio }, want, stdio), 'stdio');
   assert.equal(ca.httpRegistrationState({ command: stdio.command, args: [stdio.args[0], '--data', 'D'] }, want, stdio), 'stdio');
   // someone else's server under the same name: left alone
@@ -159,15 +159,15 @@ test('httpRegistrationState: Claude Code talking to the running app', () => {
 });
 
 test('the wall follows the client of the folder, worktrees included', () => {
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'morrow-wall-'));
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'sunup-wall-'));
   const root = path.join(base, 'notes');
   const dir = (...p) => { const d = path.join(base, ...p); fs.mkdirSync(d, { recursive: true }); return d; };
   const acme = dir('work', 'acme'), beta = dir('work', 'beta'), other = dir('work', 'other');
   const repo = dir('work', 'acme', 'api');
   const tree = dir('trees', 'api-fix', 'src');
   fs.writeFileSync(path.join(base, 'trees', 'api-fix', '.git'), `gitdir: ${repo.replace(/\\/g, '/')}/.git/worktrees/api-fix\n`);
-  dir('notes', '.morrow');
-  fs.writeFileSync(path.join(root, '.morrow', 'claude-sessions.json'), JSON.stringify({ folders: { [acme]: 'Acme', [beta]: 'Beta', [other]: 'Gone' } }));
+  dir('notes', '.sunup');
+  fs.writeFileSync(path.join(root, '.sunup', 'claude-sessions.json'), JSON.stringify({ folders: { [acme]: 'Acme', [beta]: 'Beta', [other]: 'Gone' } }));
   const wall = (...folders) => { const w = ca.wallAreas(root, folders, ['Acme', 'Beta']); return w && [...w].sort(); };
 
   assert.deepEqual(wall(repo), ['Acme']);
@@ -182,9 +182,9 @@ test('the wall follows the client of the folder, worktrees included', () => {
 });
 
 test('the wall sees through another way of writing the same folder (a junction, a link, a short name)', () => {
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'morrow-alias-'));
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'sunup-alias-'));
   const root = path.join(base, 'notes');
-  fs.mkdirSync(path.join(root, '.morrow'), { recursive: true });
+  fs.mkdirSync(path.join(root, '.sunup'), { recursive: true });
   fs.mkdirSync(path.join(root, 'Acme'));
   const real = path.join(base, 'work', 'acme');
   fs.mkdirSync(path.join(real, 'api'), { recursive: true });
@@ -192,7 +192,7 @@ test('the wall sees through another way of writing the same folder (a junction, 
   fs.symlinkSync(real, link, 'junction');
   const notesLink = path.join(base, 'notes-shortcut');
   fs.symlinkSync(root, notesLink, 'junction');
-  const map = folder => fs.writeFileSync(path.join(root, '.morrow', 'claude-sessions.json'), JSON.stringify({ folders: { [folder]: 'Acme' } }));
+  const map = folder => fs.writeFileSync(path.join(root, '.sunup', 'claude-sessions.json'), JSON.stringify({ folders: { [folder]: 'Acme' } }));
   const wall = folder => { const w = ca.wallAreas(root, [folder], ['Acme']); return w && [...w]; };
 
   map(real);

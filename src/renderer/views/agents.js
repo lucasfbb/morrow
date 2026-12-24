@@ -50,8 +50,8 @@ export function renderAgents() {
         <select class="ag-area" aria-label="${t('Área')}"></select>
       </div>
       <div class="ag-body"></div>
-      <p class="ag-foot">${t('Só leitura e só neste computador: o Morrow lê o que o Claude Code e o Codex gravam, nunca muda esses arquivos e não manda nada para fora. Senhas, tokens e chaves que aparecem nas conversas ficam escondidos.')}
-        ${t('Os nomes e logos identificam as integrações; o Morrow não tem vínculo com esses apps.')}</p>
+      <p class="ag-foot">${t('Só leitura e só neste computador: o Sunup lê o que o Claude Code e o Codex gravam, nunca muda esses arquivos e não manda nada para fora. Senhas, tokens e chaves que aparecem nas conversas ficam escondidos.')}
+        ${t('Os nomes e logos identificam as integrações; o Sunup não tem vínculo com esses apps.')}</p>
     </div>`;
     el.querySelector('.ag-search').value = query;
   }
@@ -276,7 +276,7 @@ $('#agents').addEventListener('click', async e => {
   const agent = b.dataset.agent === 'codex' ? 'codex' : 'claude';
   if (act === 'on') run(() => api.csessionsEnable(true, agent));
   if (act === 'off') {
-    const ok = await api.confirm(t('Desligar as sessões do {agent}?', { agent: AGENTS[agent].name }), t('O Morrow para de ler as sessões e apaga o que guardou delas. As notas “Onde parei” que já existem continuam nas áreas.'), t('Desligar'));
+    const ok = await api.confirm(t('Desligar as sessões do {agent}?', { agent: AGENTS[agent].name }), t('O Sunup para de ler as sessões e apaga o que guardou delas. As notas “Onde parei” que já existem continuam nas áreas.'), t('Desligar'));
     if (ok) run(() => api.csessionsEnable(false, agent));
   }
 });

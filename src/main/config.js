@@ -21,9 +21,9 @@ function saveConfigNow() {
   } catch (e) { console.error('config', e); }
 }
 
-// O app se chamava "Notas": na primeira abertura como Morrow, traz as configurações e o estado dos lembretes.
+// O app se chamava "Notas": na primeira abertura como Sunup, traz as configurações e o estado dos lembretes.
 function migrateFromNotas() {
-  if (process.env.NOTAS_USERDATA) return; // testes usam uma pasta própria
+  if (!app.isPackaged) return; // desenvolvimento e testes usam uma pasta própria
   try {
     const dest = app.getPath('userData');
     if (fs.existsSync(path.join(dest, 'config.json'))) return;

@@ -1,10 +1,11 @@
-// Issues do Jira e do Linear, pull requests do GitHub e alertas de produção (Sentry, Datadog) no Morrow. Cada conexão tem o próprio login e
+// Issues do Jira e do Linear, pull requests do GitHub e alertas de produção (Sentry, Datadog) no Sunup. Cada conexão tem o próprio login e
 // fica ligada a uma área (uma empresa), então dá para ter dois Jiras de empresas diferentes. Só leitura:
-// o Morrow mostra o que é seu e nunca muda nada no Jira, no Linear ou no GitHub.
+// o Sunup mostra o que é seu e nunca muda nada no Jira, no Linear ou no GitHub.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import core from '../core/issues.js';
+import { vaultDirName } from '../core/old-name.js';
 import { createMcpConnection, secretStore, friendly, cancelledError, isCancelled } from './mcp-connection.js';
 import gh from '../core/github.js';
 import { createGithubConnection, GITHUB_CLIENT_ID } from './github.js';
@@ -12,18 +13,18 @@ import al from '../core/alerts.js';
 import ch from '../core/issue-changes.js';
 import { t } from '../core/i18n/index.js';
 
-// MORROW_JIRA_MCP e MORROW_LINEAR_MCP só são usados nos testes locais (servidor falso)
+// SUNUP_JIRA_MCP e SUNUP_LINEAR_MCP só são usados nos testes locais (servidor falso)
 export const SERVICES = {
   jira: {
     name: 'Jira',
-    servers: process.env.MORROW_JIRA_MCP ? [process.env.MORROW_JIRA_MCP] : ['https://mcp.atlassian.com/v1/mcp', 'https://mcp.atlassian.com/v2/mcp'],
+    servers: process.env.SUNUP_JIRA_MCP ? [process.env.SUNUP_JIRA_MCP] : ['https://mcp.atlassian.com/v1/mcp', 'https://mcp.atlassian.com/v2/mcp'],
     // se o servidor anunciar permissões, pede só as de leitura do Jira
     scopes: ['read:me', 'read:account', 'offline_access', 'read:jira-work', 'read:jira-user', 'read:jira:agent-interface', 'search:jira:agent-interface'],
     askScope: false,
   },
   linear: {
     name: 'Linear',
-    servers: process.env.MORROW_LINEAR_MCP ? [process.env.MORROW_LINEAR_MCP] : ['https://mcp.linear.app/mcp/readonly', 'https://mcp.linear.app/mcp'],
+    servers: process.env.SUNUP_LINEAR_MCP ? [process.env.SUNUP_LINEAR_MCP] : ['https://mcp.linear.app/mcp/readonly', 'https://mcp.linear.app/mcp'],
     scopes: ['read'],
     askScope: true,
   },
@@ -32,7 +33,7 @@ export const SERVICES = {
   sentry: {
     name: 'Sentry',
     alerts: true,
-    servers: process.env.MORROW_SENTRY_MCP ? [process.env.MORROW_SENTRY_MCP] : ['https://mcp.sentry.dev/mcp'],
+    servers: process.env.SUNUP_SENTRY_MCP ? [process.env.SUNUP_SENTRY_MCP] : ['https://mcp.sentry.dev/mcp'],
     scopes: null,
     askScope: false,
   },
@@ -40,13 +41,13 @@ export const SERVICES = {
     name: 'Datadog',
     alerts: true,
     // o servidor muda com a região da conta (US1, US5, EU...)
-    serversFor: site => (process.env.MORROW_DATADOG_MCP ? [process.env.MORROW_DATADOG_MCP] : [al.datadogMcp(site || 'datadoghq.com')]),
+    serversFor: site => (process.env.SUNUP_DATADOG_MCP ? [process.env.SUNUP_DATADOG_MCP] : [al.datadogMcp(site || 'datadoghq.com')]),
     scopes: null,
     askScope: false,
   },
 };
 const isAlert = service => !!(SERVICES[service] && SERVICES[service].alerts);
-const DD_TELEMETRY = { intent: 'Morrow desktop app: list triggered monitors and live incidents for the user (read-only)' };
+const DD_TELEMETRY = { intent: 'Sunup desktop app: list triggered monitors and live incidents for the user (read-only)' };
 export const githubReady = () => !!GITHUB_CLIENT_ID;
 const MAX_PAGES = 3;
 
@@ -56,7 +57,7 @@ export function createIssues({ userData, getRoot, getAreas, safeStorage, openExt
   let syncing = null;
 
   // ---------- lista de conexões (na pasta de notas) e cache das issues ----------
-  const vaultFile = name => path.join(getRoot(), '.morrow', name);
+  const vaultFile = name => path.join(getRoot(), vaultDirName(getRoot()), name);
   function readJson(file, fallback) { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; } }
   function writeJson(file, data) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(data, null, 2)); }
   const loadList = () => (getRoot() ? readJson(vaultFile('connections.json'), []) : []);
@@ -118,7 +119,7 @@ export function createIssues({ userData, getRoot, getAreas, safeStorage, openExt
     const tools = (await client.listTools()).tools.map(x => x.name);
     const has = n => tools.includes(n);
     if (rec.service === 'jira') {
-      if (!has('searchJiraIssuesUsingJql')) throw new Error(t('O Jira mudou a forma de buscar issues. Atualize o Morrow para a versão mais nova.'));
+      if (!has('searchJiraIssuesUsingJql')) throw new Error(t('O Jira mudou a forma de buscar issues. Atualize o Sunup para a versão mais nova.'));
       const who = has('atlassianUserInfo') ? core.parseWho(await conn.call(client, 'atlassianUserInfo')) : {};
       const sites = has('getAccessibleAtlassianResources') ? core.parseSites(await conn.call(client, 'getAccessibleAtlassianResources')) : [];
       rec.sites = sites;
@@ -126,7 +127,7 @@ export function createIssues({ userData, getRoot, getAreas, safeStorage, openExt
       else if (rec.site && !sites.some(s => s.id === rec.site.id)) rec.site = null;
       rec.label = who.email || who.person || rec.label || '';
     } else if (rec.service === 'sentry') {
-      if (!has('search_issues')) throw new Error(t('O Sentry mudou a forma de buscar erros. Atualize o Morrow para a versão mais nova.'));
+      if (!has('search_issues')) throw new Error(t('O Sentry mudou a forma de buscar erros. Atualize o Sunup para a versão mais nova.'));
       const wt = has('whoami') ? (await conn.callFull(client, 'whoami')).text : '';
       const who = { ...core.parseWho(wt) };
       if (!who.email) who.email = (String(wt).match(/[\w.+-]+@[\w-]+\.[\w.-]+/) || [])[0] || null;
@@ -136,11 +137,11 @@ export function createIssues({ userData, getRoot, getAreas, safeStorage, openExt
       else if (rec.site && !orgs.some(o => o.id === rec.site.id)) rec.site = null;
       rec.label = who.email || who.person || rec.label || '';
     } else if (rec.service === 'datadog') {
-      if (!has('search_datadog_monitors')) throw new Error(t('O Datadog mudou a forma de listar monitores. Atualize o Morrow para a versão mais nova.'));
+      if (!has('search_datadog_monitors')) throw new Error(t('O Datadog mudou a forma de listar monitores. Atualize o Sunup para a versão mais nova.'));
       rec.label = rec.label || `Datadog ${(al.DATADOG_SITES.find(x => x.id === (rec.region || 'datadoghq.com')) || {}).name || ''}`.trim();
       rec.sites = [];
     } else {
-      if (!has('list_issues')) throw new Error(t('O Linear mudou a forma de listar issues. Atualize o Morrow para a versão mais nova.'));
+      if (!has('list_issues')) throw new Error(t('O Linear mudou a forma de listar issues. Atualize o Sunup para a versão mais nova.'));
       const who = has('whoami') ? core.parseWho(await conn.call(client, 'whoami')) : {};
       rec.label = [who.workspace, who.email].filter(Boolean).join(' · ') || rec.label || '';
     }
@@ -231,7 +232,7 @@ export function createIssues({ userData, getRoot, getAreas, safeStorage, openExt
   async function fetchGithub(rec, conn) {
     const r = gh.parsePulls(await conn.graphql(gh.PULLS_QUERY, gh.PULLS_VARS));
     // organizações do usuário: entram na lista para marcar mesmo sem PR visível (a que bloqueou o
-    // Morrow não traz PR nenhum). Se a consulta falhar, os PRs seguem sem esse aviso.
+    // Sunup não traz PR nenhum). Se a consulta falhar, os PRs seguem sem esse aviso.
     let orgs = { orgs: [], noPrivate: [], blocked: [] };
     try { orgs = gh.parseOrgs(await conn.graphql(gh.ORGS_QUERY, {})); } catch (e) { if (e && e.needsLogin) throw e; }
     if (r.login) rec.label = r.login;
@@ -245,7 +246,7 @@ export function createIssues({ userData, getRoot, getAreas, safeStorage, openExt
     updateRec(rec);
     const owners = rec.owners && rec.owners.length ? new Set(rec.owners.map(o => o.toLowerCase())) : null;
     const blocked = gh.blockedOwners(r, orgs, rec.owners || []);
-    // A lista de organizações acima pede read:org, que o login do Morrow não tem: sem ela, as
+    // A lista de organizações acima pede read:org, que o login do Sunup não tem: sem ela, as
     // organizações marcadas para a área que não trouxeram PR são conferidas uma a uma pela API REST.
     const low = s => String(s || '').toLowerCase();
     const withPrs = new Set(r.items.map(i => low(i.owner)));

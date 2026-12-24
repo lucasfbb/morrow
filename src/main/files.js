@@ -35,9 +35,9 @@ ipcMain.handle('root:set', async (e, p) => {
 });
 
 ipcMain.handle('root:default', async () => {
-  // a "Morrow" folder in the person's user folder (C:\Users\<name>\Morrow), same name in every language;
+  // a "Sunup" folder in the person's user folder (C:\Users\<name>\Sunup), same name in every language;
   // the welcome note is "Bem-vindo.md" in Portuguese, "Welcome.md" in English (only for a brand-new folder)
-  const p = path.join(app.getPath('home'), 'Morrow');
+  const p = path.join(app.getPath('home'), 'Sunup');
   await fsp.mkdir(p, { recursive: true });
   const welcome = path.join(p, `${t('Bem-vindo')}.md`);
   if (!fs.existsSync(welcome)) await fsp.writeFile(welcome, welcomeMd(), 'utf8');

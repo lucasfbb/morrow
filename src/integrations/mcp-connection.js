@@ -35,7 +35,7 @@ export function secretStore(file, safeStorage) {
 }
 
 // Pede só as permissões de leitura: o servidor anuncia todas (inclusive escrita e exclusão)
-// e o SDK pediria todas. Filtra o anúncio para a lista que o Morrow precisa.
+// e o SDK pediria todas. Filtra o anúncio para a lista que o Sunup precisa.
 function scopedFetch(scopes) {
   if (!scopes) return undefined;
   return async (url, init) => {
@@ -65,7 +65,7 @@ function scopedFetch(scopes) {
 }
 
 function callbackPage(ok, service) {
-  return `<!doctype html><html lang="${getLang()}"><meta charset="utf-8"><title>Morrow</title><body style="font-family:Segoe UI,sans-serif;background:#1b1b1f;color:#e7e5e0;display:grid;place-items:center;height:100vh;margin:0"><div style="text-align:center"><h2>${ok ? t('Pronto! O {service} está conectado.', { service }) : t('O login não foi concluído.')}</h2><p style="color:#a29e97">${ok ? t('Pode fechar esta aba e voltar para o Morrow.') : t('Volte para o Morrow e tente de novo.')}</p></div>`;
+  return `<!doctype html><html lang="${getLang()}"><meta charset="utf-8"><title>Sunup</title><body style="font-family:Segoe UI,sans-serif;background:#1b1b1f;color:#e7e5e0;display:grid;place-items:center;height:100vh;margin:0"><div style="text-align:center"><h2>${ok ? t('Pronto! O {service} está conectado.', { service }) : t('O login não foi concluído.')}</h2><p style="color:#a29e97">${ok ? t('Pode fechar esta aba e voltar para o Sunup.') : t('Volte para o Sunup e tente de novo.')}</p></div>`;
 }
 
 // servidor local só para receber o retorno do login
@@ -120,7 +120,7 @@ export function createMcpConnection({ service, servers, store, openExternal, ver
     return {
       get redirectUrl() { return redirectUrl; },
       get clientMetadata() {
-        return { client_name: 'Morrow', redirect_uris: [redirectUrl], grant_types: ['authorization_code', 'refresh_token'], response_types: ['code'], token_endpoint_auth_method: 'none', ...(scopes && askScope ? { scope: scopes.join(' ') } : {}) };
+        return { client_name: 'Sunup', redirect_uris: [redirectUrl], grant_types: ['authorization_code', 'refresh_token'], response_types: ['code'], token_endpoint_auth_method: 'none', ...(scopes && askScope ? { scope: scopes.join(' ') } : {}) };
       },
       state: () => expectedState,
       clientInformation: () => (auth.client && (auth.client.redirect_uris || []).includes(redirectUrl) ? auth.client : undefined),
@@ -143,7 +143,7 @@ export function createMcpConnection({ service, servers, store, openExternal, ver
   const transportFor = (url, port, state, run) => new StreamableHTTPClientTransport(url, { authProvider: provider(port, state, run), fetch: scopedFetch(scopes) });
 
   async function openClient(url, port, state, run) {
-    const client = new Client({ name: 'Morrow', version });
+    const client = new Client({ name: 'Sunup', version });
     await client.connect(transportFor(url, port, state, run));
     return client;
   }

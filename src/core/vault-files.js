@@ -5,6 +5,7 @@ const path = require('path');
 const fs = require('fs');
 const fsp = fs.promises;
 const { t } = require('./i18n');
+const { vaultDirName } = require('./old-name');
 
 const NOTE_EXT = new Set(['.md', '.markdown', '.mdx', '.txt']);
 const IGNORED = new Set(['node_modules', '.git', '.obsidian', '.trash']);
@@ -39,16 +40,19 @@ async function collectFiles(dir, out, onlyNotes) {
   return out;
 }
 
-// areas of a notes folder, from .morrow/areas.json (.notas/ in old versions).
+// areas of a notes folder, from .sunup/areas.json (.notas/ in old versions).
 // strict: throws when the file exists but can't be read (the MCP server must not take that as "no areas")
 function readAreas(root, { strict = false } = {}) {
   if (!root) return [];
   let file;
   try {
-    const current = path.join(root, '.morrow', 'areas.json');
+    const dir = vaultDirName(root);
+    const current = path.join(root, dir, 'areas.json');
     file = fs.existsSync(current) ? current : path.join(root, '.notas', 'areas.json');
     const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-    return (data.areas || []).filter(a => a && a.folder && fs.existsSync(path.join(root, a.folder)));
+    return (data.areas || []).filter(a => a && a.folder && fs.existsSync(path.join(root, a.folder)))
+      // the image goes along when that folder changes its name
+      .map(a => (typeof a.image === 'string' ? { ...a, image: a.image.replace(/^\.\w+\/icons\//, `${dir}/icons/`) } : a));
   } catch (err) {
     if (strict && file && fs.existsSync(file)) throw err;
     return []; // no areas yet

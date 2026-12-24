@@ -10,8 +10,8 @@ const store = require('../core/skill-store');
 const { parseSkill, checkSkill } = require('../core/skill-text');
 
 // local tests: a fake home with its own .claude and .agents
-const home = () => (!app.isPackaged && process.env.MORROW_SKILLS_HOME) || os.homedir();
-const dirs = () => store.agentDirs(home(), !app.isPackaged && process.env.MORROW_SKILLS_HOME ? {} : process.env);
+const home = () => (!app.isPackaged && process.env.SUNUP_SKILLS_HOME) || os.homedir();
+const dirs = () => store.agentDirs(home(), !app.isPackaged && process.env.SUNUP_SKILLS_HOME ? {} : process.env);
 
 // which skills were made here (shown with a mark in the list): userData/skills-made.json
 const madeFile = () => path.join(app.getPath('userData'), 'skills-made.json');

@@ -30,9 +30,9 @@ const noteToShow = () => S.file || flatFiles()[0] || null;
 // when: the step only exists if it returns true; keys: [shortcut, what it does]
 const steps = () => [
   {
-    title: t('Boas-vindas ao Morrow'),
+    title: t('Boas-vindas ao Sunup'),
     body: [
-      t('O Morrow guarda notas, tarefas e lembretes separados por cliente, e junta num lugar o que você acompanha em outros apps.'),
+      t('O Sunup guarda notas, tarefas e lembretes separados por cliente, e junta num lugar o que você acompanha em outros apps.'),
       t('Este tour abre cada tela do app e mostra para que ela serve, em poucos minutos. Nada é mudado. Dá para pular agora e rever depois.'),
     ],
   },
@@ -71,7 +71,7 @@ const steps = () => [
     sel: [DIALOG],
     title: t('Lembretes'),
     body: [
-      t('Um lembrete é uma tarefa com data, e o Windows avisa na hora, mesmo com o Morrow na bandeja. Ele também pode se repetir.'),
+      t('Um lembrete é uma tarefa com data, e o Windows avisa na hora, mesmo com o Sunup na bandeja. Ele também pode se repetir.'),
       t('Dá para escrever direto numa nota: “- [ ] Ligar para o cliente (@2030-01-31 09:00)”.'),
     ],
     keys: [['Ctrl Shift L', t('Novo lembrete')], ['Ctrl Alt L', t('Novo lembrete de qualquer programa')]],
@@ -101,7 +101,7 @@ const steps = () => [
     open: () => issuesDialog(),
     sel: [DIALOG, '#nav-issues'],
     title: t('Issues e PRs'),
-    body: [t('Conecte o Jira, o Linear e o GitHub para ver as issues que são suas e os PRs que esperam por você, cada um na área do cliente. Só leitura: o Morrow nunca muda nada nesses apps.')],
+    body: [t('Conecte o Jira, o Linear e o GitHub para ver as issues que são suas e os PRs que esperam por você, cada um na área do cliente. Só leitura: o Sunup nunca muda nada nesses apps.')],
   },
   {
     open: () => alertsDialog(),
@@ -152,7 +152,7 @@ const steps = () => [
 
 let cur = null;
 
-// at startup: someone who already used Morrow before the tour existed does not get it on their own
+// at startup: someone who already used Sunup before the tour existed does not get it on their own
 export function tourSetup(data) {
   if (S.config.onboardingDone !== undefined) return;
   const returning = !!data.root || (S.config.recentRoots || []).length > 0;

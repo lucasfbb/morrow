@@ -10,10 +10,10 @@
 /* VOICE everyday explainer for the person who asked for the feature: plain, concrete, a bit of play
    IDEA the instruction booklet of a pixel-art game: the machine running on top, then how each part works
    PICTURE a live room of the Office driven by real-shaped session records, step by step
-   COLOUR the scene's own night: deep violet ground, cream ink, purple accent, yellow for waiting, sky blue for working
+   COLOUR the scene's own night: night blue ground, paper ink, orange accent, yellow for waiting, sky blue for working
    TYPE Pixelify Sans for titles + Inter for text, JetBrains Mono for records and code
    LAYOUT title across the top, room and record log side by side under it; phone: title, room, log, controls */
-:root{color-scheme:dark;--bg:#13111B;--panel:#1F1C2B;--line:#3A3449;--ink:#FAF1E9;--muted:#B9B3C6;--accent:#A57BF5;--wait:#FACC15;--work:#8EC5FF;--rest:#8A849A;--ok:#5CC489}
+:root{color-scheme:dark;--bg:#131726;--panel:#20263A;--line:#3D4765;--ink:#F4F6FA;--muted:#AAB3CB;--accent:#FF8A63;--wait:#FACC15;--work:#8EC5FF;--rest:#8A849A;--ok:#5CC489}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
@@ -31,21 +31,21 @@ a{color:var(--accent)}
 .lead{font-size:18px;color:var(--muted);margin-top:14px;max-width:72ch}
 .lead b{color:var(--ink)}
 .stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:24px}
-.room{background:#0D0C14;border:1px solid var(--line);border-radius:14px;position:relative;min-height:360px}
+.room{background:#0E111D;border:1px solid var(--line);border-radius:14px;position:relative;min-height:360px}
 .room canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .log{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .log h3{font-size:16px}
-.rec{background:#0D0C14;border-radius:8px;padding:10px 12px;color:#D8D2E4;white-space:pre-wrap;word-break:break-word;min-height:96px;font-size:12.5px;line-height:1.5}
+.rec{background:#0E111D;border-radius:8px;padding:10px 12px;color:#CFD5E4;white-space:pre-wrap;word-break:break-word;min-height:96px;font-size:12.5px;line-height:1.5}
 .rec .k{color:var(--accent)}.rec .s{color:#8FD6A8}
 .out{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}
 .out dt{color:var(--muted)}.out dd{margin:0;font-family:"JetBrains Mono",monospace;font-size:13px}
-.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-weight:600;font-family:Inter,sans-serif;font-size:13px;color:#13111B}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-weight:600;font-family:Inter,sans-serif;font-size:13px;color:#131726}
 .why{color:var(--muted);font-size:14.5px;margin:0}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--accent)}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-button.main{background:var(--accent);border-color:var(--accent);color:#13111B}
+button.main{background:var(--accent);border-color:var(--accent);color:#131726}
 .dots{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
 .dots i{width:12px;height:12px;border-radius:3px;background:var(--line);display:block}
 .dots i.on{background:var(--accent)}
@@ -68,11 +68,11 @@ td code{font-size:12.5px}
 .bar span{display:flex;align-items:center;justify-content:center;padding:0 6px;text-align:center;line-height:1.2}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.fig{position:relative;min-height:300px;background:#0D0C14;border:1px solid var(--line);border-radius:12px}
+.fig{position:relative;min-height:300px;background:#0E111D;border:1px solid var(--line);border-radius:12px}
 .fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 .sprite{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
-.sprite pre{background:#0D0C14;border-radius:10px;padding:12px;line-height:1.25;font-size:13px;letter-spacing:.08em}
-.sprite canvas{width:128px;height:176px;image-rendering:pixelated;background:#0D0C14;border-radius:10px}
+.sprite pre{background:#0E111D;border-radius:10px;padding:12px;line-height:1.25;font-size:13px;letter-spacing:.08em}
+.sprite canvas{width:128px;height:176px;image-rendering:pixelated;background:#0E111D;border-radius:10px}
 .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:4px 12px;font-size:13px;color:var(--muted);margin-top:12px}
 .keys b{font-family:"JetBrains Mono",monospace;color:var(--ink);margin-right:6px}
 ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
@@ -89,7 +89,7 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
 
 <section class="band"><div class="wrap">
   <h1>How the Office works</h1>
-  <p class="lead">Morrow reads the files Claude Code writes on your computer, sums up each session as one of three states (<b>waiting for you</b>, <b>working</b> or <b>stopped</b>) and draws that state on a pixel-art canvas. Nothing leaves the computer and no Claude file is changed. Below, a sample session moves forward one record at a time.</p>
+  <p class="lead">Sunup reads the files Claude Code writes on your computer, sums up each session as one of three states (<b>waiting for you</b>, <b>working</b> or <b>stopped</b>) and draws that state on a pixel-art canvas. Nothing leaves the computer and no Claude file is changed. Below, a sample session moves forward one record at a time.</p>
   <p class="note"><a href="escritorio.html">Em português</a></p>
 
   <div class="stage">
@@ -116,9 +116,9 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
 
 <section class="band alt"><div class="wrap">
   <h2>From a record to a character</h2>
-  <p>Five pieces, each in its own place in the code, following Morrow’s layout: pure, tested logic lives in <code>src/core</code>, what touches files in <code>src/integrations</code> and the window in <code>src/renderer</code>.</p>
+  <p>Five pieces, each in its own place in the code, following Sunup’s layout: pure, tested logic lives in <code>src/core</code>, what touches files in <code>src/integrations</code> and the window in <code>src/renderer</code>.</p>
   <div class="pipe">
-    <div class="st"><b>1. Files</b><small>Claude Code writes each session to a <code>.jsonl</code> that only grows. Morrow only reads it.</small></div>
+    <div class="st"><b>1. Files</b><small>Claude Code writes each session to a <code>.jsonl</code> that only grows. Sunup only reads it.</small></div>
     <div class="st"><b>2. Reader</b><small><code>src/core/claude-sessions.js</code>. Reads from where it stopped, folds the records and sums up the session.</small></div>
     <div class="st"><b>3. Watcher</b><small><code>src/integrations/claude-sessions.js</code>. Notices changes in the folder, checks every minute, keeps the read position.</small></div>
     <div class="st"><b>4. Main process</b><small><code>src/main/integrations.js</code>. Sends the summary to the window on the <code>csessions:changed</code> channel.</small></div>
@@ -142,7 +142,7 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
   </div>
   <div>
     <h2>What the bubble says</h2>
-    <p>While it works, the session shows the last tool it called. Morrow keeps only the kind of tool and the file name, never the command or the code.</p>
+    <p>While it works, the session shows the last tool it called. Sunup keeps only the kind of tool and the file name, never the command or the code.</p>
     <div class="scroll"><table>
       <thead><tr><th>Tool</th><th>Bubble</th></tr></thead>
       <tbody>
@@ -165,14 +165,14 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
     <div class="bar" aria-hidden="true">
       <span style="flex:6;background:#2A2636;color:var(--muted)">the start is never read again</span>
       <span style="flex:2;background:#3E3266">last 1 MB the first time</span>
-      <span style="flex:1;background:var(--accent);color:#13111B">only what came after</span>
+      <span style="flex:1;background:var(--accent);color:#131726">only what came after</span>
     </div>
     <div class="legend"><span><i style="background:#3E3266"></i>first read</span><span><i style="background:var(--accent)"></i>later reads, from the saved position</span></div>
     <ul style="margin-top:14px">
       <li>The first time it reads only the end (1 MB). If there is no title there, the window grows up to 16 MB and, last, it looks at the start of the file.</li>
       <li>The first line cut by the window is dropped; the last one, if it is still being written, waits for the next read.</li>
       <li>Huge lines (pasted images, over 32 MB) are skipped without being read.</li>
-      <li>Each file’s read position is kept in <code>.morrow/claude-sessions-cache.json</code>. If the file shrinks, it starts over.</li>
+      <li>Each file’s read position is kept in <code>.sunup/claude-sessions-cache.json</code>. If the file shrinks, it starts over.</li>
     </ul>
   </div>
   <div>
@@ -186,7 +186,7 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
     <h3 style="margin-top:18px">Privacy</h3>
     <ul>
       <li>Off until you turn it on; turning it off deletes the cache.</li>
-      <li>Read-only: Morrow never writes to Claude’s folder.</li>
+      <li>Read-only: Sunup never writes to Claude’s folder.</li>
       <li>Passwords, tokens, keys and connection strings are replaced with “•••” before anything is shown or saved.</li>
       <li>The “Where I left off” note has only the extracted fields, never the conversation.</li>
     </ul>
@@ -197,7 +197,7 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
   <div>
     <h2>The room’s floor plan</h2>
     <p>Each room is a grid of 14 × 8 tiles of 16 pixels. Desks, sofa and door have fixed places, and each state has its spot: behind a desk when working, in front of it when waiting, on the sofa when stopped. To walk, a character looks for the shortest path over free tiles (a breadth-first search), and leaves through the door when the session goes away.</p>
-    <div class="legend" style="margin-top:12px"><span><i style="background:var(--work)"></i>working</span><span><i style="background:var(--wait)"></i>waiting</span><span><i style="background:var(--rest)"></i>stopped</span><span><i style="background:#6B4A33"></i>desk</span><span><i style="background:#7550E0"></i>sofa</span><span><i style="background:var(--ok)"></i>door and path</span></div>
+    <div class="legend" style="margin-top:12px"><span><i style="background:var(--work)"></i>working</span><span><i style="background:var(--wait)"></i>waiting</span><span><i style="background:var(--rest)"></i>stopped</span><span><i style="background:#6B4A33"></i>desk</span><span><i style="background:#E8602F"></i>sofa</span><span><i style="background:var(--ok)"></i>door and path</span></div>
     <p class="note">Desks hold 6 sessions and the lounge 5; anything beyond that shows on the sign as “out of the room”.</p>
   </div>
   <div class="fig" id="plan"></div>
@@ -206,7 +206,7 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
 <section class="band alt"><div class="wrap two">
   <div>
     <h2>A character is text</h2>
-    <p>Morrow ships no image for this. Each part of a character (head, body, legs) is a list of 16-letter lines, and each letter is a colour. The first time, the code paints those letters on a small canvas and keeps the result; after that it only copies it. Facing left is mirroring the lines.</p>
+    <p>Sunup ships no image for this. Each part of a character (head, body, legs) is a list of 16-letter lines, and each letter is a colour. The first time, the code paints those letters on a small canvas and keeps the result; after that it only copies it. Facing left is mirroring the lines.</p>
     <p>Colours come from the design system’s <code>--px-*</code> tokens. Skin, hair and shirt are picked from a hash of the session id, so the same session always looks the same.</p>
     <div class="keys" id="keys"></div>
   </div>
@@ -238,7 +238,7 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
         <tr><td>Reduced motion turned on</td><td>still scene, characters already in place</td></tr>
       </tbody>
     </table></div>
-    <p class="note" style="margin-top:12px">Click a character: Morrow keeps where each one was drawn and opens the panel of the session under the mouse.</p>
+    <p class="note" style="margin-top:12px">Click a character: Sunup keeps where each one was drawn and opens the panel of the session under the mouse.</p>
   </div>
 </div></section>
 
@@ -248,7 +248,7 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
     <thead><tr><th>File</th><th>What it does</th></tr></thead>
     <tbody>
       <tr><td><code>src/core/claude-sessions.js</code></td><td>Reader: reads by offsets, folds the records, decides the state, hides secrets, maps folders to clients, builds the “Where I left off” note. It also keeps the last tool and the open helpers.</td></tr>
-      <tr><td><code>src/integrations/claude-sessions.js</code></td><td>Folder watcher, a check every minute, cache and folder rules in <code>.morrow/</code>.</td></tr>
+      <tr><td><code>src/integrations/claude-sessions.js</code></td><td>Folder watcher, a check every minute, cache and folder rules in <code>.sunup/</code>.</td></tr>
       <tr><td><code>src/renderer/views/office.js</code></td><td>The Office: rooms, characters, paths, bubbles, clicks. New, 530 lines.</td></tr>
       <tr><td><code>src/renderer/connections/sessions.js</code></td><td>Rows on Today, the session panel, the folders dialog and the sidebar badge.</td></tr>
       <tr><td><code>src/renderer/styles/tokens.css</code></td><td>Section 4, the scene’s <code>--px-*</code> palette, documented in <code>design-tokens.md</code>.</td></tr>
@@ -262,7 +262,7 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
 
 <script>
 {
-const PX = { o:'#1B1824', h:'#5A3A22', H:'#41291A', s:'#F2C9A0', S:'#CBA886', e:'#1B1824', c:'#895EEE', C:'#6B49BA', p:'#2E3A5C', P:'#222B45', b:'#1B1824' };
+const PX = { o:'#171B2E', h:'#5A3A22', H:'#41291A', s:'#F2C9A0', S:'#CBA886', e:'#171B2E', c:'#5B74F0', C:'#4459BE', p:'#2E3A5C', P:'#222B45', b:'#171B2E' };
 const HEAD = {
   down:['....oooooooo....','...ohhhhhhhho...','..ohhhhhhhhhho..','..ohhhhhhhhhho..','..ohhsssssshho..','..ohssssssssho..','..ohsesssseSho..','..ohsesssseSho..','..oSssssssssSo..','...oSsssssSSo...','....oooooooo....'],
   up:['....oooooooo....','...ohhhhhhhho...','..ohhhhhhhhhho..','..ohhhhhhhhhho..','..ohhhhhhhhhho..','..ohhhhhhhhhho..','..ohHhhhhhhHho..','..ohHhhhhhhHho..','..oHhhhhhhhhHo..','...oHHhhhhHHo...','....oooooooo....'],
@@ -295,7 +295,7 @@ const STEPS = [
  {t:'You send a request', r:'{"type":"user","cwd":"C:\\\\work\\\\acme","message":{"content":"Fix the login"}}', st:'working', act:null, h:0,
   why:'Your request opens a turn. The session walks into the Office through the door and goes to a desk: it is working, with no tool yet.'},
  {t:'Claude reads a file', r:'{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","input":{"file_path":"C:\\\\work\\\\acme\\\\src\\\\login.js"}}]}}', st:'working', act:{k:'read',f:'login.js'}, h:0,
-  why:'The last tool becomes the bubble. From the path, Morrow keeps only the file name.'},
+  why:'The last tool becomes the bubble. From the path, Sunup keeps only the file name.'},
  {t:'Claude edits', r:'{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Edit","input":{"file_path":"…\\\\login.js","old_string":"…"}}]}}', st:'working', act:{k:'edit',f:'login.js'}, h:0,
   why:'The code (old_string, new_string) is ignored. Only the kind of tool and the file get through.'},
  {t:'It opens two helpers', r:'{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Agent","id":"a1"},{"type":"tool_use","name":"Agent","id":"a2"}]}}', st:'working', act:{k:'agent'}, h:2,
@@ -327,13 +327,13 @@ function R(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}
 function scene(){
   for(let y=0;y<RH;y++)for(let x=0;x<RW;x++){R(tx(x),ty(y),TS,TS,y%2?'#8A6A4E':'#7A5C43');R(tx(x),ty(y)+TS-1,TS,1,'#62493A');}
   R(tx(0)+6,ty(1)+4,RW*TS-12,4*TS-8,'#3B2E6E');
-  R(0,0,W,WALL,'#3A3449');R(0,0,W,3,'#252131');R(0,WALL-3,W,3,'#5A536B');R(0,0,SIDE,H,'#252131');R(W-SIDE,0,SIDE,H,'#252131');R(0,H-4,W,4,'#252131');R(tx(5),H-4,2*TS,4,'#7A5C43');
-  R(10,6,70,14,'#1B1824');R(11,7,68,12,'#4A4258');R(11,7,4,12,'#895EEE');
-  R(W-44,5,32,18,'#1B1824');R(W-43,6,30,16,'#1E2A4A');R(W-28,6,1,16,'#5A536B');[[4,4],[18,9],[9,12],[24,5]].forEach(([a,b])=>R(W-43+a,6+b,1,1,'#CFCAD8'));
-  for(const d of DESKS){const a=tx(d.x),b=ty(d.y);R(a,b+2,48,12,'#1B1824');R(a+1,b+3,46,6,'#9C7552');R(a+1,b+9,46,4,'#6B4A33');}
-  const sx=tx(8),sy=ty(5);R(sx,sy-4,48,8,'#1B1824');R(sx+1,sy-3,46,6,'#5E40B3');R(sx,sy+3,48,12,'#1B1824');R(sx+1,sy+4,46,10,'#7550E0');
+  R(0,0,W,WALL,'#3D4765');R(0,0,W,3,'#252131');R(0,WALL-3,W,3,'#5A536B');R(0,0,SIDE,H,'#252131');R(W-SIDE,0,SIDE,H,'#252131');R(0,H-4,W,4,'#252131');R(tx(5),H-4,2*TS,4,'#7A5C43');
+  R(10,6,70,14,'#171B2E');R(11,7,68,12,'#38415E');R(11,7,4,12,'#5B74F0');
+  R(W-44,5,32,18,'#171B2E');R(W-43,6,30,16,'#1E2A4A');R(W-28,6,1,16,'#5A536B');[[4,4],[18,9],[9,12],[24,5]].forEach(([a,b])=>R(W-43+a,6+b,1,1,'#CFCAD8'));
+  for(const d of DESKS){const a=tx(d.x),b=ty(d.y);R(a,b+2,48,12,'#171B2E');R(a+1,b+3,46,6,'#9C7552');R(a+1,b+9,46,4,'#6B4A33');}
+  const sx=tx(8),sy=ty(5);R(sx,sy-4,48,8,'#171B2E');R(sx+1,sy-3,46,6,'#BF4A22');R(sx,sy+3,48,12,'#171B2E');R(sx+1,sy+4,46,10,'#E8602F');
   const a=tx(0),b=ty(5);R(a+4,b+9,8,7,'#A3540F');R(a+3,b-1,10,10,'#2F8F5B');R(a+5,b+1,2,2,'#5CC489');
-  ctx.font='600 6px Inter,sans-serif';ctx.fillStyle='#FAF1E9';ctx.textBaseline='middle';ctx.fillText('Client A',18,13.5);
+  ctx.font='600 6px Inter,sans-serif';ctx.fillStyle='#F4F6FA';ctx.textBaseline='middle';ctx.fillText('Client A',18,13.5);
 }
 function bubble(cx,bottom,text,bg,ink){
   ctx.font=`600 ${11}px Inter,sans-serif`;const w=Math.max(18,ctx.measureText(text).width+12),h=18;
@@ -343,13 +343,13 @@ function bubble(cx,bottom,text,bg,ink){
 }
 function draw(now){
   const dpr=devicePixelRatio||1, k=scale*dpr, tick=Math.floor(now/260), S=STEPS[step];
-  ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.fillStyle='#0D0C14';ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.fillStyle='#0E111D';ctx.fillRect(0,0,cv.width,cv.height);
   const ox=Math.round((cv.width/dpr-W*scale)/2), oy=Math.round((cv.height/dpr-H*scale)/2);
   ctx.setTransform(k,0,0,k,ox*dpr,oy*dpr);scene();
   const walking=me.path.length>0, atDesk=!walking&&me.goal===SPOT.working;
-  const a=tx(1)+18,b=ty(2);R(a-1,b-3,14,9,'#1B1824');R(a,b-2,12,7,atDesk?'#8EC5FF':'#6E687C');
-  if(atDesk&&!reduce){R(a+2+(tick%4)*2,b,2,1,'#1B1824');R(a+2,b+2,4+(tick%3)*2,1,'#1B1824');}
-  R(tx(6)+18-1,b-3,14,9,'#1B1824');R(tx(6)+18,b-2,12,7,'#6E687C');
+  const a=tx(1)+18,b=ty(2);R(a-1,b-3,14,9,'#171B2E');R(a,b-2,12,7,atDesk?'#8EC5FF':'#6E687C');
+  if(atDesk&&!reduce){R(a+2+(tick%4)*2,b,2,1,'#171B2E');R(a+2,b+2,4+(tick%3)*2,1,'#171B2E');}
+  R(tx(6)+18-1,b-3,14,9,'#171B2E');R(tx(6)+18,b-2,12,7,'#6E687C');
   let headY=null;
   if(me.on){
     const pose=walking?(tick%2?'step':'stand'):me.goal.pose, dir=walking?me.dir:'down';
@@ -364,8 +364,8 @@ function draw(now){
   ctx.setTransform(dpr,0,0,dpr,ox*dpr,oy*dpr);
   if(me.on&&!walking){
     const cx=(me.px+8)*scale, top=headY*scale-4;
-    if(S.st==='waiting') bubble(cx,top,'!','#FACC15','#1B1824');
-    else if(S.st==='working') bubble(cx,top,S.act?ACT[S.act.k](S.act.f):'Thinking','#FAF1E9','#1B1824');
+    if(S.st==='waiting') bubble(cx,top,'!','#FACC15','#171B2E');
+    else if(S.st==='working') bubble(cx,top,S.act?ACT[S.act.k](S.act.f):'Thinking','#F4F6FA','#171B2E');
   }
 }
 let last=0;
@@ -417,10 +417,10 @@ function drawPlan(){
   let g='';
   for(let y=0;y<8;y++)for(let x=0;x<14;x++) g+=cell(x,y,'#2A2636');
   [0,1,2,3,4,5].forEach(i=>{const x=1+(i%3)*4,y=i<3?2:5; g+=cell(x,y,'#6B4A33',3);});
-  g+=cell(8,7,'#7550E0',3); g+=cell(5,7,'none',2,1,'stroke="#5CC489" stroke-width="2" stroke-dasharray="4 3"');
+  g+=cell(8,7,'#E8602F',3); g+=cell(5,7,'none',2,1,'stroke="#5CC489" stroke-width="2" stroke-dasharray="4 3"');
   const path=[[5,7],[4,7],[4,6],[4,5],[4,4],[4,3],[4,2],[4,1],[3,1],[2,1]];
   g+=`<polyline points="${path.map(([x,y])=>`${x0+(x+.5)*c},${y0+(y+.5)*c}`).join(' ')}" fill="none" stroke="#5CC489" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
-  const dot=(x,y,col)=>`<circle cx="${x0+(x+.5)*c}" cy="${y0+(y+.5)*c}" r="${c*.32}" fill="${col}" stroke="#0D0C14" stroke-width="2"/>`;
+  const dot=(x,y,col)=>`<circle cx="${x0+(x+.5)*c}" cy="${y0+(y+.5)*c}" r="${c*.32}" fill="${col}" stroke="#0E111D" stroke-width="2"/>`;
   [2,6,10].forEach(x=>{g+=dot(x,1,'#8EC5FF');g+=dot(x,4,'#8EC5FF');g+=dot(x,3,'#FACC15');g+=dot(x,6,'#FACC15');});
   [[8,7],[9,7],[10,7],[12,7],[12,5]].forEach(([x,y])=>g+=dot(x,y,'#8A849A'));
   plan.innerHTML=`<svg viewBox="0 0 ${Wp} ${Hp}" role="img" aria-label="Room floor plan: 14 by 8 tiles, six desks, a sofa at the bottom right, the door at the bottom and the path from the door to a desk">${g}</svg>`;

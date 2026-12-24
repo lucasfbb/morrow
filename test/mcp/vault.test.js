@@ -9,12 +9,12 @@ const access = require('../../src/core/claude-access');
 
 // a notes folder with two clients: Acme (shared, writable), Beta (not shared)
 function setup(access) {
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'morrow-mcp-'));
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'sunup-mcp-'));
   const root = path.join(base, 'notes');
   const data = path.join(base, 'data');
   const put = (rel, s) => { const p = path.join(root, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); };
   fs.mkdirSync(data);
-  put('.morrow/areas.json', JSON.stringify({ areas: [{ name: 'Ácme Corp', folder: 'Acme' }, { name: 'Beta', folder: 'Beta' }] }));
+  put('.sunup/areas.json', JSON.stringify({ areas: [{ name: 'Ácme Corp', folder: 'Acme' }, { name: 'Beta', folder: 'Beta' }] }));
   put('Acme/API.md', '# API\r\n\r\n## Open\r\n\r\n- [ ] Reply to Ana\r\n- [ ] Fix login\r\n\r\n## Done\r\n\r\nnothing\r\n');
   put('Acme/Lembretes.md', '# Lembretes\n\n- [ ] Stand-up (@2020-01-01 09:00) 🔁 todo dia\n- [ ] Invoice (@2020-01-02)\n');
   put('Acme/Reuniões/2026-12-01 Kickoff.md', '# Kickoff\n');
@@ -22,7 +22,7 @@ function setup(access) {
   put('Loose.md', 'loose note\n');
   const config = { root, lang: 'pt-BR', claudeAreas: { [path.resolve(root).toLowerCase()]: access || { Acme: 'write' } } };
   fs.writeFileSync(path.join(data, 'config.json'), JSON.stringify(config));
-  return { root, data, open: () => new Vault(data).load(), read: rel => fs.readFileSync(path.join(root, rel), 'utf8'), log: () => fs.readFileSync(path.join(root, '.morrow', 'claude-log.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)) };
+  return { root, data, open: () => new Vault(data).load(), read: rel => fs.readFileSync(path.join(root, rel), 'utf8'), log: () => fs.readFileSync(path.join(root, '.sunup', 'claude-log.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)) };
 }
 
 test('nothing is shared until the person turns an area on', async () => {
@@ -47,7 +47,7 @@ test('areas that are not shared stay out of every tool', async () => {
 
 test('paths that try to leave the area are refused', async () => {
   const s = setup();
-  for (const p of ['../data/config.json', 'Acme/../Beta/Secret.md', 'Acme\\..\\Beta\\Secret.md', path.join(s.root, 'Beta/Secret.md'), '.morrow/areas.json', 'Acme/API.md:x.md', 'Acme/./API.md', '', 'Acme']) {
+  for (const p of ['../data/config.json', 'Acme/../Beta/Secret.md', 'Acme\\..\\Beta\\Secret.md', path.join(s.root, 'Beta/Secret.md'), '.sunup/areas.json', 'Acme/API.md:x.md', 'Acme/./API.md', '', 'Acme']) {
     await assert.rejects(s.open().readNote(p), /shared/, p);
     await assert.rejects(s.open().appendToNote({ path: p, text: 'x' }), /shared/, p);
   }
@@ -64,7 +64,7 @@ test('a link inside a shared area does not open a door to another folder', async
 
 test('a broken areas.json does not turn every note into "General"', () => {
   const s = setup({ [GERAL]: 'write' });
-  fs.writeFileSync(path.join(s.root, '.morrow', 'areas.json'), '{"areas": [');
+  fs.writeFileSync(path.join(s.root, '.sunup', 'areas.json'), '{"areas": [');
   assert.throws(() => s.open(), /list of areas/);
 });
 
@@ -96,7 +96,7 @@ test('overview lists what is late, open tasks and meetings', async () => {
   assert.deepEqual(r.last_meetings, ['Acme/Reuniões/2026-12-01 Kickoff.md']);
 });
 
-test('tasks and reminders are written in the format Morrow reads', async () => {
+test('tasks and reminders are written in the format Sunup reads', async () => {
   const s = setup();
   assert.equal((await s.open().addTask({ area: 'Acme', text: '- [ ] Send\nproposal' })).line, '- [ ] Send proposal');
   const r = await s.open().addReminder({ area: 'Acme', text: 'Call Ana', date: '2026-12-10', time: '9:30', repeat: 'weekly' });
@@ -161,18 +161,18 @@ test('changes made at the same time are all kept', async () => {
   await Promise.all(Array.from({ length: 12 }, (_, i) => s.open().addTask({ area: 'Acme', text: `parallel ${i}` })));
   const text = s.read('Acme/Lembretes.md');
   for (let i = 0; i < 12; i++) assert.ok(text.includes(`- [ ] parallel ${i}\n`));
-  assert.ok(!fs.existsSync(path.join(s.root, '.morrow', 'claude.lock')));
+  assert.ok(!fs.existsSync(path.join(s.root, '.sunup', 'claude.lock')));
   assert.ok(!fs.existsSync(path.join(s.data, 'claude.lock')));
 });
 
 // ---------- the notes folder is the meeting point (src/core/claude-access.js) ----------
 // Under the Store build of Claude the server sees its own copy of the app's data folder: here a "stale"
 // config.json that shares Beta and points to another folder. Nothing of it may count once the server
-// gets --root and the folder has .morrow/claude.json.
+// gets --root and the folder has .sunup/claude.json.
 test('with --root, what the notes folder says wins over a stale config.json', async () => {
   const s = setup({ Acme: 'write' });
-  fs.writeFileSync(path.join(s.root, '.morrow', 'claude.json'), JSON.stringify({ areas: { Acme: 'read' } }));
-  const elsewhere = fs.mkdtempSync(path.join(os.tmpdir(), 'morrow-other-'));
+  fs.writeFileSync(path.join(s.root, '.sunup', 'claude.json'), JSON.stringify({ areas: { Acme: 'read' } }));
+  const elsewhere = fs.mkdtempSync(path.join(os.tmpdir(), 'sunup-other-'));
   fs.writeFileSync(path.join(s.data, 'config.json'), JSON.stringify({ root: elsewhere, lang: 'pt-BR', claudeAreas: { [path.resolve(s.root).toLowerCase()]: { Acme: 'write', Beta: 'write' } } }));
   const open = () => new Vault({ root: s.root, dataDir: s.data }).load();
   assert.deepEqual((await open().listAreas()).areas, [{ area: 'Ácme Corp', access: 'read only', notes: 3 }]);
@@ -182,7 +182,7 @@ test('with --root, what the notes folder says wins over a stale config.json', as
 
 test('with --root alone (no data folder) the server works and logs inside the notes folder', async () => {
   const s = setup();
-  fs.writeFileSync(path.join(s.root, '.morrow', 'claude.json'), JSON.stringify({ areas: { Acme: 'write' } }));
+  fs.writeFileSync(path.join(s.root, '.sunup', 'claude.json'), JSON.stringify({ areas: { Acme: 'write' } }));
   fs.rmSync(s.data, { recursive: true });
   const r = await new Vault({ root: s.root }).load().addTask({ area: 'Acme', text: 'from root' });
   assert.equal(r.path, 'Acme/Lembretes.md');
@@ -193,12 +193,12 @@ test('with --root alone (no data folder) the server works and logs inside the no
 });
 
 test('a notes folder passed in --root that is gone says so', () => {
-  assert.throws(() => new Vault({ root: path.join(os.tmpdir(), 'morrow-gone-' + Date.now()) }).load(), /connected with is gone/);
+  assert.throws(() => new Vault({ root: path.join(os.tmpdir(), 'sunup-gone-' + Date.now()) }).load(), /connected with is gone/);
 });
 
 test('an unreadable claude.json shares nothing, even with the old config still there', async () => {
   const s = setup({ Acme: 'write' });
-  fs.writeFileSync(path.join(s.root, '.morrow', 'claude.json'), '{"areas": {');
+  fs.writeFileSync(path.join(s.root, '.sunup', 'claude.json'), '{"areas": {');
   assert.deepEqual((await s.open().listAreas()).areas, []);
 });
 
@@ -230,7 +230,7 @@ test('save_artifact groups artifacts by task in a folder inside Artefatos', asyn
   assert.equal(r.path, 'Acme/Artefatos/PAY-123/Roteiro QA.html');
   // a folder is one plain name: separators are cleaned, names starting with a dot refused
   assert.equal((await s.open().saveArtifact({ area: 'Acme', title: 'y', content: '<p>y</p>', folder: 'KAN/914' })).path, 'Acme/Artefatos/KAN-914/y.html');
-  for (const bad of ['..', '../Beta', '.morrow']) await assert.rejects(s.open().saveArtifact({ area: 'Acme', title: 'z', content: '<p>z</p>', folder: bad }), /folder|Nome/, bad);
+  for (const bad of ['..', '../Beta', '.sunup']) await assert.rejects(s.open().saveArtifact({ area: 'Acme', title: 'z', content: '<p>z</p>', folder: bad }), /folder|Nome/, bad);
   assert.equal((await s.open().listArtifacts({ area: 'Acme' })).total, 2);
 });
 
@@ -247,7 +247,7 @@ test('with the wall on, a session in a client folder only sees that client', asy
   const s = setup({ Acme: 'write', Beta: 'write' });
   const work = path.join(path.dirname(s.root), 'code', 'acme');
   fs.mkdirSync(path.join(work, 'api'), { recursive: true });
-  fs.writeFileSync(path.join(s.root, '.morrow', 'claude-sessions.json'), JSON.stringify({ folders: { [work]: 'Acme' } }));
+  fs.writeFileSync(path.join(s.root, '.sunup', 'claude-sessions.json'), JSON.stringify({ folders: { [work]: 'Acme' } }));
   const at = folder => new Vault({ root: s.root, dataDir: s.data, folders: folder ? [folder] : null }).load();
   const seen = async folder => (await at(folder).listAreas()).areas.map(a => a.area);
   const all = ['Ácme Corp', 'Beta'];

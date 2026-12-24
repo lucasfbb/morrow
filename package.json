@@ -1,17 +1,17 @@
 {
-  "name": "morrow",
-  "productName": "Morrow",
-  "version": "0.34.2",
+  "name": "sunup",
+  "productName": "Sunup",
+  "version": "0.35.0",
   "description": "Organize today, plan tomorrow. Markdown notes, tasks and reminders separated by client, for freelance developers.",
   "author": "lucasfbb",
   "license": "MIT",
-  "homepage": "https://github.com/lucasfbb/morrow#readme",
+  "homepage": "https://github.com/lucasfbb/sunup#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lucasfbb/morrow.git"
+    "url": "git+https://github.com/lucasfbb/sunup.git"
   },
   "bugs": {
-    "url": "https://github.com/lucasfbb/morrow/issues"
+    "url": "https://github.com/lucasfbb/sunup/issues"
   },
   "keywords": [
     "markdown",
@@ -36,8 +36,8 @@
     "fonts": "node scripts/copy-fonts.mjs"
   },
   "build": {
-    "appId": "local.morrow.app",
-    "productName": "Morrow",
+    "appId": "local.sunup.app",
+    "productName": "Sunup",
     "files": [
       "src/main/**",
       "src/core/**",
@@ -68,10 +68,11 @@
       "icon": "build/icon.ico"
     },
     "nsis": {
+      "guid": "3039c501-3e56-5e5b-b909-0533bc048312",
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "shortcutName": "Morrow",
+      "shortcutName": "Sunup",
       "artifactName": "${productName}-Setup-${version}.${ext}",
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",
@@ -92,7 +93,7 @@
       {
         "provider": "github",
         "owner": "lucasfbb",
-        "repo": "morrow"
+        "repo": "sunup"
       }
     ]
   },
@@ -107,6 +108,7 @@
     "@codemirror/view": "^6.44.2",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/outfit": "^5.3.1",
     "@lezer/highlight": "^1.2.5",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "dompurify": "^3.5.0",

@@ -10,7 +10,7 @@ const { setLang, getLang, resolveLang } = require('../core/i18n');
 // system locale. It has to run before the app is ready, so config.json is read directly here.
 function setChromiumLocale() {
   try {
-    const pref = (!app.isPackaged && process.env.MORROW_LANG) || JSON.parse(fs.readFileSync(path.join(app.getPath('userData'), 'config.json'), 'utf8')).lang;
+    const pref = (!app.isPackaged && process.env.SUNUP_LANG) || JSON.parse(fs.readFileSync(path.join(app.getPath('userData'), 'config.json'), 'utf8')).lang;
     if (pref === 'en' || pref === 'pt-BR') app.commandLine.appendSwitch('lang', pref === 'en' ? 'en-US' : 'pt-BR');
   } catch { /* no config yet: follow the system */ }
 }
@@ -23,8 +23,8 @@ function systemLocales() {
 // sets the language from config (or from `pref`, saved to config) and rebuilds the menus
 function applyLang(pref) {
   if (pref !== undefined) ctx.config.lang = ['pt-BR', 'en'].includes(pref) ? pref : 'auto';
-  // MORROW_LANG forces a language in local tests (smoke screenshots)
-  const forced = !app.isPackaged && process.env.MORROW_LANG;
+  // SUNUP_LANG forces a language in local tests (smoke screenshots)
+  const forced = !app.isPackaged && process.env.SUNUP_LANG;
   setLang(resolveLang(forced || ctx.config.lang || 'auto', systemLocales()));
   if (app.isReady()) {
     require('./menu').buildAppMenu();

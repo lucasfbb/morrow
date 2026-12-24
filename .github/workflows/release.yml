@@ -10,7 +10,7 @@ permissions:
 jobs:
   windows:
     # only the main repository publishes releases (never a fork)
-    if: github.repository == 'lucasfbb/morrow'
+    if: github.repository == 'lucasfbb/sunup'
     runs-on: windows-latest
     timeout-minutes: 40
     steps:

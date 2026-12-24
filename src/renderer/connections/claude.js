@@ -46,12 +46,12 @@ export function claudeDialog() {
   const paint = () => {
     const c = S.claude;
     const on = c.code === 'ok';
-    const line = on ? t('Conectado') : c.code === 'old' ? t('Aponta para outra instalação do Morrow') : c.installed ? t('Não conectado') : t('Claude Code não encontrado');
+    const line = on ? t('Conectado') : c.code === 'old' ? t('Aponta para outra instalação do Sunup') : c.installed ? t('Não conectado') : t('Claude Code não encontrado');
     const btn = on ? '' : c.installed ? `<button class="btn primary small" data-act="connect"${busy ? ' disabled' : ''}>${c.code === 'old' ? t('Conectar de novo') : t('Conectar')}</button>` : '';
     const what = WHAT();
     const levels = [['off', t('Desligada')], ['read', t('Só ler')], ['write', t('Ler e escrever')]];
     box.innerHTML = `<h2>${svg(ICO_CLAUDE, 18)} Claude</h2>
-      <p class="g-lead">${t('O seu Claude consulta as notas e preenche tarefas, lembretes e notas sozinho, nas áreas que você liberar. Funciona com o Morrow aberto, e ele fica na bandeja.')}</p>
+      <p class="g-lead">${t('O seu Claude consulta as notas e preenche tarefas, lembretes e notas sozinho, nas áreas que você liberar. Funciona com o Sunup aberto, e ele fica na bandeja.')}</p>
       <div class="src-list dialog-body">
         <section class="src-card${on ? ' on' : ''}">
           <header><div class="src-id"><b>Claude Code</b><span class="${on ? 'ok' : ''}">${line}</span></div><div class="src-btns">${btn}</div></header>
@@ -74,7 +74,7 @@ export function claudeDialog() {
           <ul class="claude-log">${c.history.map((h, i) => `<li><button data-open="${i}"${h.before ? ` title="${esc(t('Antes: {text}', { text: h.before }))}"` : ''}><b>${esc(noteName(h.file))}</b><span>${esc(what[h.tool] || h.tool)}: ${esc(h.summary)}</span><em>${esc(ago(new Date(h.at).getTime()))}</em></button></li>`).join('')}</ul>
         </section>` : ''}
       </div>
-      <div class="actions"><span class="src-legal">${t('Os nomes e logos identificam as integrações; o Morrow não tem vínculo com esses apps.')}</span><button class="btn" data-act="close">${t('Fechar')}</button></div>`;
+      <div class="actions"><span class="src-legal">${t('Os nomes e logos identificam as integrações; o Sunup não tem vínculo com esses apps.')}</span><button class="btn" data-act="close">${t('Fechar')}</button></div>`;
   };
   paint();
   const close = overlay(box);

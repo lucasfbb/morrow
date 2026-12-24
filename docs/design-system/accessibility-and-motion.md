@@ -6,43 +6,44 @@ Target: **WCAG 2.2 AA**.
 
 Ratios computed with the WCAG formula. Minimum: 4.5 for regular text, 3 for field borders and icons.
 
-### Morrow dark
+### Sunup dark
 
 | Text | `--bg` | `--side` | `--panel` | `--raised` |
 | :--- | ---: | ---: | ---: | ---: |
-| `--text` | 15.1 | 15.7 | 14.3 | 13.5 |
-| `--muted` | 7.6 | 7.9 | 7.2 | 6.8 |
-| `--faint` | 5.2 | 5.4 | 4.9 | 4.6 |
-| `--accent` | 7.2 | 7.4 | 6.7 | 6.4 |
-| `--danger` | 6.8 | 7.0 | 6.4 | 6.0 |
-| `--success` | 8.4 | 8.8 | 8.0 | 7.5 |
-| `--warning` | 10.2 | 10.6 | 9.6 | 9.1 |
-| `--info` | 8.6 | 8.9 | 8.1 | 7.6 |
+| `--text` | 14.5 | 15.3 | 13.3 | 12.2 |
+| `--muted` | 8.5 | 9.0 | 7.8 | 7.2 |
+| `--faint` | 6.1 | 6.5 | 5.6 | 5.2 |
+| `--accent` | 8.6 | 9.0 | 7.9 | 7.2 |
+| `--danger` | 6.6 | 7.0 | 6.1 | 5.6 |
+| `--success` | 8.0 | 8.5 | 7.4 | 6.8 |
+| `--warning` | 9.7 | 10.2 | 8.9 | 8.2 |
+| `--info` | 9.0 | 9.5 | 8.3 | 7.6 |
 
-### Morrow light
+### Sunup light
 
 | Text | `--bg` | `--side` | `--panel` | `--raised` |
 | :--- | ---: | ---: | ---: | ---: |
-| `--text` | 16.4 | 14.9 | 17.5 | 17.5 |
-| `--muted` | 6.6 | 6.0 | 7.0 | 7.0 |
+| `--text` | 16.2 | 14.8 | 17.0 | 17.0 |
+| `--muted` | 6.5 | 5.9 | 6.8 | 6.8 |
 | `--faint` | 5.0 | 4.6 | 5.3 | 5.3 |
-| `--accent` | 6.0 | 5.5 | 6.4 | 6.4 |
-| `--danger` | 5.2 | 4.7 | 5.6 | 5.6 |
-| `--success` | 5.0 | 4.6 | 5.3 | 5.3 |
-| `--warning` | 5.1 | 4.6 | 5.4 | 5.4 |
-| `--info` | 5.0 | 4.6 | 5.4 | 5.4 |
+| `--accent` | 6.9 | 6.3 | 7.3 | 7.3 |
+| `--danger` | 5.7 | 5.2 | 6.0 | 6.0 |
+| `--success` | 5.3 | 4.8 | 5.6 | 5.6 |
+| `--warning` | 5.6 | 5.1 | 5.9 | 5.9 |
+| `--info` | 5.6 | 5.1 | 5.9 | 5.9 |
 
 ### Other pairs
 
 | Pair | Dark | Light |
 | :--- | ---: | ---: |
-| Primary button text (`--accent-text` on `--accent-solid`) | 5.3 | 6.4 |
-| Red counter (white on `--danger-solid`) | 5.2 | 5.2 |
-| Warning counter (`--on-warning` on `--warning-solid`) | 8.0 | 8.0 |
-| Field border (`--control-border` on `--panel`) | 3.3 | 3.3 |
-| Focus outline (`--focus` on `--bg`) | 7.2 | 6.0 |
+| Primary button text (`--accent-text` on `--accent-solid`) | 6.0 | 6.0 |
+| Primary button on hover (`--accent-text` on `--accent-solid-hover`) | 7.4 | 5.0 |
+| Red counter (white on `--danger-solid`) | 5.4 | 5.4 |
+| Warning counter (`--on-warning` on `--warning-solid`) | 7.8 | 7.8 |
+| Field border (`--control-border` on `--panel`) | 3.9 | 3.2 |
+| Focus outline (`--focus` on `--bg`) | 8.6 | 6.9 |
 
-Don't put text on `--success-solid` or `--info-solid` (3.2:1): use the `-soft` versions with `--success`/`--info` text.
+Don't put white text on orange (2.8:1) or orange text on a light background (2.7:1). Don't put text on `--success-solid` (3.2:1) or `--info-solid` (3.7:1): use the `-soft` versions with `--success`/`--info` text.
 
 Third-party palettes follow each project's official colors; their contrast is whatever the authors defined.
 

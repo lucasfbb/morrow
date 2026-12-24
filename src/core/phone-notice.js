@@ -2,14 +2,17 @@
 // The same status notice, sent to the phone: through ntfy.sh (an app anyone can install) or to an
 // address of the person's own. Pure: builds the request, does not send it.
 
+const { OLD } = require('./old-name');
+
 const NTFY = 'https://ntfy.sh';
 
 // long and random: on ntfy.sh whoever knows the topic reads it
 function newTopic(bytes) {
   const abc = 'abcdefghijklmnopqrstuvwxyz0123456789';
-  return 'morrow-' + [...bytes].map(b => abc[b % abc.length]).join('');
+  return 'sunup-' + [...bytes].map(b => abc[b % abc.length]).join('');
 }
-const validTopic = s => /^morrow-[a-z0-9]{16,64}$/.test(String(s || ''));
+// a topic made with the old name stays: the phone is subscribed to it
+const validTopic = s => new RegExp(`^(sunup|${OLD.topic})-[a-z0-9]{16,64}$`).test(String(s || ''));
 
 // this computer, the home network or a VPN: the only places where plain http is accepted
 function isLocalHost(host) {
@@ -39,14 +42,14 @@ function messages({ where, changes }, { details, many }) {
     return [{
       title: details ? `${where} · ${many(changes.length)}` : many(changes.length),
       body: changes.slice(0, 4).map(c => `${c.key}: ${c.to}`).join('\n'),
-      url: '', tag: 'morrow-status',
+      url: '', tag: 'sunup-status',
     }];
   }
   return changes.map(c => ({
     title: details ? `${where} · ${c.key}: ${c.to}` : `${c.key}: ${c.to}`,
     body: details ? c.title : '',
     url: details ? c.url : '',
-    tag: `morrow-${c.key}`,
+    tag: `sunup-${c.key}`,
   }));
 }
 
@@ -55,7 +58,7 @@ function request(settings, key, msg) {
   const post = (url, headers, body) => ({ url, options: { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) } });
   if (settings.channel === 'ntfy') {
     if (!validTopic(settings.topic)) return null;
-    return post(NTFY, {}, { topic: settings.topic, title: msg.title, message: msg.body || 'Morrow', ...(msg.url ? { click: msg.url } : {}) });
+    return post(NTFY, {}, { topic: settings.topic, title: msg.title, message: msg.body || 'Sunup', ...(msg.url ? { click: msg.url } : {}) });
   }
   if (settings.channel === 'url') {
     const url = cleanUrl(settings.url);
