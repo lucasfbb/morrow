@@ -1,5 +1,5 @@
 'use strict';
-// App menu (Alt shows it); rebuilt when the language changes.
+// App menu (Alt opens it, see window.js); rebuilt when the language changes.
 const { app, Menu } = require('electron');
 const { ctx } = require('./context');
 const { showWindow, command } = require('./window');

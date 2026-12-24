@@ -1,7 +1,7 @@
 'use strict';
 // The app window: creation, position, close-to-tray, the text context menu, and command() to
 // tell the window to do something (open Today, a reminder, the About dialog…).
-const { BrowserWindow, Menu, Notification, nativeTheme, screen, shell } = require('electron');
+const { BrowserWindow, Menu, Notification, ipcMain, nativeTheme, screen, shell } = require('electron');
 const path = require('path');
 const { ctx, ROOT, ICON, SMOKE, START_HIDDEN } = require('./context');
 const { saveConfig, saveConfigNow } = require('./config');
@@ -17,6 +17,33 @@ function visibleBounds(b) {
   return ok ? b : { width: b.width, height: b.height };
 }
 
+// The window has no title bar of its own: the app's top strip drags it, and Windows only draws the
+// three buttons over that strip, with no background. The window sends the color of the symbols and
+// the height of the strip when the theme, the zoom or the size changes (shell/titlebar.js).
+const BAR_HEIGHT = 44; // --toolbar-h
+const windowButtons = (symbolColor, height = BAR_HEIGHT) => ({ color: '#00000000', symbolColor, height });
+
+ipcMain.on('window:buttons', (e, color, height) => {
+  const win = ctx.win;
+  if (!win || win.isDestroyed() || e.sender !== win.webContents) return;
+  if (!/^#[0-9a-f]{6}$/i.test(color) || !(height >= 20 && height <= 80)) return;
+  win.setTitleBarOverlay?.(windowButtons(color, Math.round(height * win.webContents.getZoomFactor())));
+});
+
+// Without a title bar there is no menu bar either: Alt on its own opens the app menu under the strip.
+function altOpensMenu(win) {
+  let alone = false;
+  win.webContents.on('before-input-event', (e, input) => {
+    if (input.isAutoRepeat) return;
+    if (input.type === 'keyDown') { alone = input.key === 'Alt' && !input.control && !input.shift && !input.meta; return; }
+    if (input.type !== 'keyUp' || input.key !== 'Alt' || !alone) return;
+    alone = false;
+    Menu.getApplicationMenu()?.popup({ window: win, x: 8, y: BAR_HEIGHT });
+  });
+  win.webContents.on('before-mouse-event', () => { alone = false; });
+  win.on('blur', () => { alone = false; });
+}
+
 function createWindow() {
   const config = ctx.config;
   const theme = config.theme || 'system';
@@ -29,7 +56,8 @@ function createWindow() {
     title: 'Sunup',
     backgroundColor: config.themeBg || (dark ? '#131726' : '#F8F9FC'),
     icon: ICON,
-    autoHideMenuBar: true,
+    titleBarStyle: 'hidden',
+    titleBarOverlay: windowButtons(dark ? '#DFE3EE' : '#171B2E'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -40,6 +68,9 @@ function createWindow() {
     },
   });
   ctx.win = win;
+  altOpensMenu(win);
+  win.on('enter-full-screen', () => win.webContents.send('window:fullscreen', true));
+  win.on('leave-full-screen', () => win.webContents.send('window:fullscreen', false));
   if (config.maximized) win.maximize();
   win.once('ready-to-show', () => {
     if (SMOKE) { win.setPosition(-4000, 0); win.showInactive(); } // teste: janela real, fora da tela

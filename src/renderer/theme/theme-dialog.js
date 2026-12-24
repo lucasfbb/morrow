@@ -7,6 +7,7 @@ import { save } from '../editor/save.js';
 import { $, api, esc } from '../lib/dom.js';
 import { I, svg } from '../lib/icons.js';
 import { S } from '../lib/state.js';
+import { syncTitleBar } from '../shell/titlebar.js';
 
 // ---------------------------------------------------------------- tema, barra lateral, atalhos
 // ---------- temas (Sunup, e paletas conhecidas como Dracula, One Dark, Catppuccin...) ----------
@@ -21,6 +22,7 @@ export function applyTheme(id, { preview = false } = {}) {
   const vars = themeVars(th);
   if (vars) for (const [k, v] of Object.entries(vars)) { root.style.setProperty(k, v); appliedVars.push(k); }
   root.dataset.palette = th.id;
+  syncTitleBar();
   if (preview) return;
   S.config.theme = th.id;
   const b = $('#btn-theme');
