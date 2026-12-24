@@ -156,6 +156,26 @@ Each client's card on the Today screen has two buttons:
 - **Daily**: puts together that client's "Yesterday, Today and Blockers" from meetings, notes, reminders, issues, PRs and alerts. It works without AI, using rules. With ChatGPT connected, **Write with ChatGPT** turns it into text ready to say on the call or paste into Slack.
 - **Ask**: "what did we agree on about the API deadline?". ChatGPT answers using only that area's notes, minutes and pending items, and tells you which note the answer came from.
 
+#### The button on the screen
+
+A Sunup button that stays on top of every program, so you don't have to stop what you are doing. It starts off: turn it on in **Assistant › Button on the screen**.
+
+<img src="docs/botao.png" alt="The Sunup button, the box to type the request, the receipt of the reminder with Undo and the question of which client" width="100%">
+
+- **Click and type**, or press `Ctrl+Alt+S` from any program: "remind me tomorrow at nine to chase QA", "add to the deploy note that the flag only goes on after the migration", "what do I have today?".
+- **Hold and talk**, and let go to send.
+- ChatGPT understands it and Sunup does it right away: a reminder, a task, a new note, a change to a note or an answer. A card shows what changed and in which client, with **Undo**. If it can't tell which client it is, it asks.
+- It only reads and writes in the areas open to the AI, never deletes a note and disappears when you share your screen.
+
+**Your voice becomes text on your computer.** The sound is not sent to anyone: only the text of the request goes to ChatGPT. The transcription is done by [Whisper](https://github.com/ggml-org/whisper.cpp), in a file that doesn't come with the installer. The first time you hold the button, Sunup offers the download, just once, and suggests the right size for your computer:
+
+| File | For | A short sentence takes |
+| :--- | :--- | :--- |
+| Full, 547 MB | A dedicated graphics card | about 3 seconds |
+| Smaller, 181 MB | Graphics built into the processor | 3 to 6 seconds |
+
+With no usable graphics the voice still works, but takes close to half a minute, and Sunup tells you. The file can be changed or deleted in the Assistant.
+
 #### Connecting ChatGPT
 
 Click **Assistant**, in the sidebar footer, then **Continue with ChatGPT**. The browser opens, you sign in to your account and authorize. Sunup uses **OpenAI's official sign-in for open-source apps** ("Sign in with ChatGPT"): there is no API key, usage comes out of your plan (Plus or Pro) and you can track and limit Sunup's usage in ChatGPT's settings. You can pick the model in the Assistant itself.
@@ -168,7 +188,7 @@ These numbers come from **Codex** installed on your computer (the Codex app or t
 
 #### Privacy
 
-Each area has to be enabled one by one, and all start disabled: only what belongs to that area goes to ChatGPT, and only when you ask. Check each client's contract (NDA) before turning it on. Sunup is not affiliated with OpenAI.
+Each area has to be enabled one by one, and all start disabled: only what belongs to that area goes to ChatGPT, and only when you ask. The button on the screen follows the same list, to read and to write, and the sound of your voice never leaves the computer. Check each client's contract (NDA) before turning it on. Sunup is not affiliated with OpenAI.
 
 ### 👾 The Office for your Claude Code and Codex sessions
 
@@ -402,7 +422,7 @@ Your notes don't. The app only reads and writes files in the folder you chose, a
 
 The only internet traffic is with the integrations you connect yourself (Granola, Jira, Linear, GitHub, Sentry, Datadog): Sunup fetches your meetings, issues, PRs and alerts from them, directly from your computer, and never sends your notes to them.
 
-The exception is the **Assistant**, if you connect ChatGPT: when you ask for a daily or ask a question in an area you enabled, that area's notes and pending items go to OpenAI to generate the answer. Areas that aren't enabled are never sent.
+The exception is the **Assistant**, if you connect ChatGPT: when you ask for a daily, ask a question or use the button on the screen, your request and whatever is needed from the notes and pending items of the areas you enabled go to OpenAI to generate the answer. The sound of your voice doesn't: it becomes text on your computer. Areas that aren't enabled are never sent.
 
 The same goes for **Claude**, if you connect it: it only reads the areas you share with it, and what it reads goes to Anthropic.
 </details>
