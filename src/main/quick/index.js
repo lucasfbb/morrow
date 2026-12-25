@@ -39,7 +39,7 @@ let hideAfter = 0;
 let hover = false;
 let blurredAt = 0;
 
-function setState(s) { state = s; win.toBall('quick:state', { state, side: win.settings().side }); }
+function setState(s) { state = s; win.toBall('quick:state', { state }); }
 function countdown() {
   clearTimeout(hideTimer);
   if (hideAfter && !hover) hideTimer = setTimeout(dismiss, hideAfter);
@@ -48,8 +48,8 @@ function show(v, { focus = false, hide = 0 } = {}) {
   view = v;
   focusNext = focus;
   hideAfter = hide;
-  win.movePanel();
-  win.toPanel('quick:view', { ...v, anchor: win.getAnchor(), side: win.settings().side, focus });
+  win.movePanel(v.view === 'menu');
+  win.toPanel('quick:view', { ...v, anchor: win.getAnchor(), focus });
   countdown();
 }
 // the window goes away once the page is empty ('cleared'), or the old card would flash next time
@@ -257,7 +257,7 @@ function stop() {
   voice.unload();
 }
 function setOn(on) {
-  ctx.config.quick = { ...win.settings(), on: !!on };
+  win.setSettings({ on: !!on, min: false }); // turned on, it always shows whole
   saveConfigNow();
   if (on) start(); else stop();
   require('../tray').updateTrayMenu();
@@ -266,8 +266,6 @@ function setOn(on) {
 }
 // when the app starts
 function setup() { if ((ctx.config.quick || {}).on) start(); }
-const look = () => ({ theme: ctx.config.theme || 'system', side: win.settings().side });
-function refreshLook() { win.toBall('quick:look', look()); win.toPanel('quick:look', look()); }
 
 win.onPanelBlur(() => {
   if (!view || !['write', 'menu', 'voice', 'setup', 'hello'].includes(view.view)) return;
@@ -278,7 +276,7 @@ win.onPanelBlur(() => {
 // ---------- messages from the two pages ----------
 const on = (what, fn) => ipcMain.on(`quick:${what}`, (e, data) => { if (win.isOurs(e.sender)) fn(data, e); });
 on('ready', (page, e) => {
-  e.sender.send('quick:look', look());
+  e.sender.send('quick:look', win.look());
   if (page === 'ball') setState(state);
   else if (view) show(view);
   else if (!win.settings().seen) show({ view: 'hello', key: keyOk ? status().key : '' });
@@ -292,9 +290,18 @@ on('cleared', () => { if (!view) win.hidePanel(); });
 on('hover', h => { hover = !!h; if (!hover && hideAfter) hideAfter = Math.min(hideAfter, 5000); countdown(); });
 on('close', dismiss);
 on('toggle', toggle);
-on('menu', () => { if (state !== 'rec') show({ view: 'menu' }, { focus: true }); });
+on('menu', () => { if (state !== 'rec') show({ view: 'menu', size: win.settings().size, min: win.settings().min }, { focus: true }); });
+// from the button's corner or from the menu; who is not dragging is told the size
+on('size', (s, e) => {
+  if (!s || !Number.isFinite(s.size)) return;
+  if (view && view.view !== 'menu') dismiss();
+  win.resize(s.size, !!s.done);
+  if (s.done) win.refreshLook(); else if (!win.isBall(e.sender)) win.toBall('quick:look', win.look());
+});
+on('minimize', () => { dismiss(); win.minimize(true); });
+on('restore', () => { if (view && view.view === 'menu') dismiss(); win.minimize(false); });
 on('drag', () => { if (view) dismiss(); win.drag(); });
-on('drop', () => { win.drop(); refreshLook(); });
+on('drop', () => { win.drop(); win.refreshLook(); });
 on('recording', r => {
   const now = !!(r && r.on);
   win.setRecording(now);
@@ -339,4 +346,4 @@ ipcMain.handle('voice:download', (e, id) => { voice.download(String(id)); return
 ipcMain.handle('voice:cancel', () => { voice.cancelDownload(); return status(); });
 ipcMain.handle('voice:remove', async () => { await voice.removeModel(); return status(); });
 
-module.exports = { setup, setOn, stop, isOn: win.isOpen, refreshLook, reload: win.reload };
+module.exports = { setup, setOn, stop, isOn: win.isOpen, refreshLook: win.refreshLook, reload: win.reload };

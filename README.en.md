@@ -165,6 +165,7 @@ A Sunup button that stays on top of every program, so you don't have to stop wha
 - **Click and type**, or press `Ctrl+Alt+S` from any program: "remind me tomorrow at nine to chase QA", "add to the deploy note that the flag only goes on after the migration", "what do I have today?".
 - **Hold and talk**, and let go to send.
 - ChatGPT understands it and Sunup does it right away: a reminder, a task, a new note, a change to a note or an answer. A card shows what changed and in which client, with **Undo**. If it can't tell which client it is, it asks.
+- **Your way:** drag it anywhere on the screen and pull its corner to change the size. Right-click it to **Minimize**: it becomes a thin mark on the edge, and a click on the mark brings it back.
 - It only reads and writes in the areas open to the AI, never deletes a note and disappears when you share your screen.
 
 **Your voice becomes text on your computer.** The sound is not sent to anyone: only the text of the request goes to ChatGPT. The transcription is done by [Whisper](https://github.com/ggml-org/whisper.cpp), in a file that doesn't come with the installer. The first time you hold the button, Sunup offers the download, just once, and suggests the right size for your computer:

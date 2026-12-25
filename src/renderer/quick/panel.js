@@ -4,6 +4,7 @@ import { t, tn } from '../../core/i18n/index.js';
 import { svg } from '../lib/icons.js';
 import { quick } from './common.js';
 import { downloadError, voiceSlow } from '../assistant/voice-text.js';
+import { SIZE } from '../../core/quick-place.js';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const ICON = {
@@ -88,9 +89,12 @@ const VIEWS = {
       <div class="q-row">${files.join('')}</div>
       <div class="q-foot"><span>${small ? t('Este é o tamanho certo para este computador. A completa acerta mais, mas é lenta sem uma placa de vídeo dedicada.') : t('A menor é para computadores mais simples e erra um pouco mais.')} ${t('É o Whisper, da OpenAI (licença MIT), baixado do Hugging Face.')}</span></div>`;
   },
-  menu: () => `<div class="q-menu"><button data-act="app">${t('Abrir o Sunup')}</button><button data-act="assistant">${t('Configurar o botão')}</button><button data-act="hide">${t('Esconder o botão')}</button></div>
-    <div class="q-foot"><span>${t('Para ele voltar: ícone do Sunup perto do relógio, “Botão na tela”.')}</span></div>`,
-  hello: v => `${say(t('Este é o botão do Sunup'), t('Clique para escrever. Segure para falar e solte para enviar. Arraste para onde quiser.'))}
+  menu: v => `${v.min ? '' : `<label class="q-size"><span>${t('Tamanho')}</span><input type="range" min="${SIZE.min}" max="${SIZE.max}" step="2" value="${v.size}"></label>`}
+    <div class="q-menu">${v.min ? `<button data-act="restore">${t('Trazer o botão de volta')}</button>` : `<button data-act="minimize">${t('Minimizar')}<small>${t('Vira um risquinho na borda da tela. Clique nele para voltar.')}</small></button>`}
+      <button data-act="hide">${t('Desligar o botão')}<small>${t('Some de vez. Para voltar: ícone do Sunup perto do relógio, “Botão na tela”.')}</small></button>
+      <button data-act="app">${t('Abrir o Sunup')}</button><button data-act="assistant">${t('Configurar o botão')}</button></div>`,
+  hello: v => `${say(t('Este é o botão do Sunup'), t('Clique para escrever. Segure para falar e solte para enviar.'))}
+    <div class="q-text"><p>${t('Arraste para qualquer lugar e puxe o cantinho para mudar o tamanho. O botão direito do mouse minimiza.')}</p></div>
     ${v.key ? `<div class="q-text"><p>${t('De qualquer programa, {key} abre a caixa de texto.', { key: `<kbd>${esc(v.key)}</kbd>` })}</p></div>` : ''}
     <div class="q-row">${btn('seen', t('Entendi'), { main: true })}</div>`,
 };
@@ -153,6 +157,8 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { e.preventDefault(); quick.send(view && ['think', 'listen'].includes(view.view) ? 'cancel' : 'close'); return; }
   if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.target.tagName === 'TEXTAREA') { e.preventDefault(); submit(); }
 });
+card.addEventListener('input', e => { if (e.target.type === 'range') quick.send('size', { size: +e.target.value }); });
+card.addEventListener('change', e => { if (e.target.type === 'range') quick.send('size', { size: +e.target.value, done: true }); });
 card.addEventListener('pointerenter', () => quick.send('hover', true));
 card.addEventListener('pointerleave', () => quick.send('hover', false));
 quick.send('ready', 'panel');

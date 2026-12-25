@@ -31,7 +31,7 @@ export function quickBlock() {
   return `<div class="ai-sec" data-sec="button"><div class="ai-sec-t">${t('Botão na tela')}</div>
     <label class="ai-check"><input type="checkbox" data-quick="on"${state.on ? ' checked' : ''}> ${t('Mostrar o botão do Sunup na tela')}</label>
     <p class="ai-muted">${t('Fica por cima dos outros programas. Clique para escrever, segure para falar: o ChatGPT entende e o Sunup faz na hora, só nas áreas liberadas, e você pode desfazer. Some quando você compartilha a tela.')}</p>
-    ${state.on ? `<p class="ai-muted">${state.keyOk ? t('{key} abre a caixa de texto de qualquer programa.', { key: `<kbd>${esc(state.key)}</kbd>` }) : t('Outro programa já usa {key}, então o atalho ficou desligado.', { key: `<kbd>${esc(state.key)}</kbd>` })}</p>` : ''}
+    ${state.on ? `<p class="ai-muted">${state.keyOk ? t('{key} abre a caixa de texto de qualquer programa.', { key: `<kbd>${esc(state.key)}</kbd>` }) : t('Outro programa já usa {key}, então o atalho ficou desligado.', { key: `<kbd>${esc(state.key)}</kbd>` })} ${t('Arraste para qualquer lugar e puxe o cantinho para mudar o tamanho. O botão direito do mouse minimiza.')}</p>` : ''}
     ${state.on || state.voice.model || state.voice.downloading ? voiceRow(state.voice) : ''}</div>`;
 }
 

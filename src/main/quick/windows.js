@@ -16,13 +16,14 @@ let recording = false;
 let leaving = false; // our own close(), not Alt+F4 on the panel
 let onBlur = null;
 const alive = w => !!w && !w.isDestroyed();
-const settings = () => ({ side: 'right', y: 0.6, display: null, ...(ctx.config.quick || {}) });
-function setSettings(patch) { ctx.config.quick = { ...settings(), ...patch }; saveConfig(); }
+const settings = () => ({ display: null, ...(ctx.config.quick || {}), ...place.placeFrom(ctx.config.quick) });
+function setSettings(patch) { ctx.config.quick = { ...settings(), ...patch, side: undefined }; saveConfig(); } // the side comes from x
+// where it is now: while it listens, a minimized button shows whole
+const spot = () => { const s = settings(); return { ...s, min: s.min && !recording }; };
 
-function area() {
-  const d = screen.getAllDisplays().find(x => x.id === settings().display) || screen.getPrimaryDisplay();
-  return SMOKE ? { ...d.workArea, x: d.workArea.x - 8000 } : d.workArea; // tests: real windows, off the screen
-}
+const OFF = SMOKE ? 8000 : 0; // tests: real windows, off the screen
+const workArea = d => ({ ...d.workArea, x: d.workArea.x - OFF });
+const area = () => workArea(screen.getAllDisplays().find(x => x.id === settings().display) || screen.getPrimaryDisplay());
 
 let ses = null;
 function quickSession() {
@@ -59,12 +60,13 @@ function make(page, options) {
 
 function open() {
   if (alive(ball)) return;
-  ball = make('ball', { ...place.ballBounds(area(), settings()), focusable: false });
-  panel = make('panel', { ...place.panelBounds(area(), ball.getBounds(), settings().side).bounds });
+  recording = false;
+  ball = make('ball', { ...place.ballBounds(area(), spot()), focusable: false });
+  panel = make('panel', { ...place.panelBounds(area(), spot()).bounds });
   leaving = false;
   panel.on('close', e => { if (!ctx.quitting && !leaving) { e.preventDefault(); hidePanel(); } });
   panel.on('blur', () => { if (onBlur) onBlur(); });
-  shape();
+  dock(); // a window without a frame is born a few pixels larger
   ball.once('ready-to-show', () => { if (alive(ball)) ball.showInactive(); });
   screen.on('display-metrics-changed', dock);
   screen.on('display-removed', dock);
@@ -74,68 +76,104 @@ function close() {
   screen.removeListener('display-metrics-changed', dock);
   screen.removeListener('display-removed', dock);
   screen.removeListener('display-added', dock);
-  clearInterval(moving);
+  clearTimeout(shrinking);
+  still();
+  dragging = false;
   leaving = true;
   for (const w of [ball, panel]) if (alive(w)) w.destroy();
   ball = panel = null;
 }
 function reload() { for (const w of [ball, panel]) if (alive(w)) w.webContents.reload(); }
 
-function shape() { if (alive(ball)) ball.setShape([place.ballShape(settings().side, recording)]); }
+// what the two pages need to draw themselves
+function look() {
+  const { side, y, size, min } = spot();
+  return { theme: ctx.config.theme || 'system', side, half: y < 0.5 ? 'top' : 'bottom', size, min };
+}
+function refreshLook() { send(ball, 'quick:look', look()); send(panel, 'quick:look', look()); }
+
+function shape() { if (alive(ball)) ball.setShape([place.ballShape(spot(), recording)]); }
 // closing, the pill gets its 220 ms to shrink before the window does
 let shrinking = null;
 function setRecording(on) {
   clearTimeout(shrinking);
-  recording = on;
-  if (on) shape(); else shrinking = setTimeout(shape, 260);
+  if (on) { recording = true; settle(); } else shrinking = setTimeout(() => { recording = false; settle(); }, 260);
 }
+// the button and its window agree again: place, size and what takes clicks
+function settle() {
+  if (dragging) shape(); else dock();
+  refreshLook();
+}
+function minimize(min) { setSettings({ min }); settle(); }
 
 // ---------- dragging ----------
-let moving = null;
+let moving = null; // following the cursor, or sliding into place
+let dragging = false;
+function still() { clearInterval(moving); moving = null; }
 function move(b) { if (alive(ball)) ball.setBounds({ x: Math.round(b.x), y: Math.round(b.y), width: b.width, height: b.height }); }
-function dock() { if (alive(ball)) { move(place.ballBounds(area(), settings())); shape(); movePanel(); } }
+function dock() {
+  if (!alive(ball) || dragging) return;
+  still();
+  move(place.ballBounds(area(), spot()));
+  shape();
+  movePanel();
+}
 // follows the cursor until drop(); the size is said again every time, or Windows grows it on screens with another scale
 function drag() {
   if (!alive(ball)) return;
-  clearInterval(moving);
+  still();
+  dragging = true;
   const at = screen.getCursorScreenPoint();
   const b = ball.getBounds();
   const grip = { x: at.x - b.x, y: at.y - b.y };
-  const { width, height } = place.ballBounds(area(), settings());
+  const { width, height } = place.ballBounds(area(), spot());
   moving = setInterval(() => {
     const c = screen.getCursorScreenPoint();
     move({ x: c.x - grip.x, y: c.y - grip.y, width, height });
   }, 12);
 }
-// returns the side it went to
+// stays where it was dropped; out of the screen, or over the taskbar, it slides back in
 function drop() {
-  clearInterval(moving);
-  if (!alive(ball)) return settings().side;
+  still();
+  dragging = false;
+  if (!alive(ball)) return;
   const b = ball.getBounds();
-  const d = screen.getDisplayMatching(b);
-  const to = SMOKE ? place.placeOf(area(), b) : place.placeOf(d.workArea, b);
-  setSettings({ ...to, display: SMOKE ? null : d.id });
+  const c = place.center(b);
+  const d = screen.getDisplayNearestPoint({ x: c.x + OFF, y: c.y });
+  setSettings({ ...place.placeOf(workArea(d), b, settings().size), display: d.id });
   shape();
-  slide(b, place.ballBounds(area(), settings()));
-  return to.side;
+  slide(b, place.ballBounds(area(), spot()));
+}
+// the button grows and shrinks around its middle: its window stays put until the size is chosen
+function resize(size, done) {
+  if (!alive(ball) || dragging || spot().min) return;
+  if (moving) dock();
+  const b = ball.getBounds();
+  const next = place.sizeOf(size);
+  setSettings({ ...place.placeOf(area(), b, next), size: next });
+  shape();
+  if (done) slide(b, place.ballBounds(area(), spot()));
 }
 function slide(from, to) {
-  let still = false;
-  try { still = systemPreferences.getAnimationSettings().prefersReducedMotion; } catch { /* not on this system */ }
-  if (still) { move(to); return; }
+  if (from.x === to.x && from.y === to.y) { move(to); return; }
+  let calm = false;
+  try { calm = systemPreferences.getAnimationSettings().prefersReducedMotion; } catch { /* not on this system */ }
+  if (calm) { move(to); return; }
   const t0 = Date.now();
   moving = setInterval(() => {
     const p = Math.min(1, (Date.now() - t0) / 180);
     const e = 1 - (1 - p) ** 3;
     move({ ...to, x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e });
-    if (p === 1) clearInterval(moving);
+    if (p === 1) still();
   }, 15);
 }
 
 // ---------- the panel ----------
-function movePanel() {
+let roomy = false;
+function movePanel(room = roomy) {
   if (!alive(panel) || !alive(ball)) return;
-  const p = place.panelBounds(area(), place.ballBounds(area(), settings()), settings().side);
+  roomy = room;
+  const p = place.panelBounds(area(), spot(), roomy);
   anchor = p.anchor;
   panel.setBounds(p.bounds);
 }
@@ -153,7 +191,7 @@ function hidePanel() { if (alive(panel) && panel.isVisible()) panel.hide(); }
 
 const send = (win, channel, data) => { if (alive(win)) win.webContents.send(channel, data); };
 module.exports = {
-  open, close, reload, dock, drag, drop, movePanel, setCard, showPanel, hidePanel, setRecording, settings, setSettings,
+  open, close, reload, drag, drop, resize, minimize, movePanel, setCard, showPanel, hidePanel, setRecording, settings, setSettings, look, refreshLook,
   onPanelBlur: fn => { onBlur = fn; },
   isOpen: () => alive(ball),
   panelOpen: () => alive(panel) && panel.isVisible(),
@@ -161,5 +199,5 @@ module.exports = {
   toBall: (channel, data) => send(ball, channel, data),
   toPanel: (channel, data) => send(panel, channel, data),
   isOurs: wc => [ball, panel].some(w => alive(w) && w.webContents === wc),
-  windows: () => ({ ball, panel }),
+  isBall: wc => alive(ball) && ball.webContents === wc,
 };
