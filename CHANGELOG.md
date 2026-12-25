@@ -6,6 +6,22 @@ dialog shows the part in the app's language, and apps up to 0.14 show everything
 Portuguese heading on. The notes of each GitHub release come from here. Entries up to 0.14.1 are
 only in Portuguese.
 
+## 0.37.0 · December 25, 2026
+
+### New
+- **The Sunup button, your size and your spot.** Drag it anywhere on the screen and it stays right there, instead of going to the edge. Rest the mouse on it and pull the little corner to make it as small or as big as you like, or right-click it and use the Size slider. <!-- news: button -->
+- **Minimize the button.** Watching a movie? Right-click it and choose Minimize: it becomes a thin, faint mark on the edge of the screen. Click the mark and the button is back, in the same spot and size. Ctrl+Alt+S keeps opening the text box meanwhile. <!-- news: button -->
+
+### Fixes
+- Grabbing the button slowly to move it no longer starts a recording.
+
+### Novidades
+- **O botão do Sunup, do seu tamanho e no seu lugar.** Arraste para qualquer ponto da tela e ele fica ali, em vez de ir para a borda. Passe o mouse nele e puxe o cantinho para deixar do tamanho que quiser, ou clique com o botão direito e use o controle Tamanho.
+- **Minimize o botão.** Vendo um filme? Clique nele com o botão direito e escolha Minimizar: ele vira um risquinho discreto na borda da tela. Clique no risquinho e o botão volta, no mesmo lugar e tamanho. O Ctrl+Alt+S continua abrindo a caixa de texto enquanto isso.
+
+### Correções
+- Pegar o botão devagar para mudar de lugar não começa mais uma gravação.
+
 ## 0.36.0 · December 24, 2026
 
 ### New

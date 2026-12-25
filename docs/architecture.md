@@ -58,7 +58,7 @@ optional dependencies) stays out of `app.asar` (`asarUnpack`).
 | `window.js` | The window, close-to-tray, text context menu, `command()` to the window |
 | `tray.js`, `menu.js` | Tray icon menu, app menu (View → Language, Help) |
 | `settings.js` | Settings IPC, confirm dialogs, native context menus |
-| `quick/` | The floating button. `index.js`: what it is doing (idle, listening, thinking, done, asking, error), what the panel shows, the shortcut, the IPC. `windows.js`: the button's and the panel's windows (on top, never in a screen capture, the button never takes the focus), dragging and docking. `preload.js`: `window.quick`, the bridge of those two pages |
+| `quick/` | The floating button. `index.js`: what it is doing (idle, listening, thinking, done, asking, error), what the panel shows, the shortcut, the IPC. `windows.js`: the button's and the panel's windows (on top, never in a screen capture, the button never takes the focus), dragging, resizing and minimizing. The button's window always has room for the largest button, and `setShape` leaves only what is drawn. `preload.js`: `window.quick`, the bridge of those two pages |
 | `voice/` | Speech to text on this computer. `index.js`: which model is here, downloading, getting ready, transcribing. `download.js`: resumable download checked by SHA-256. `worker.js`: Whisper in a process of its own (`utilityProcess`), closed after 3 idle minutes |
 | `smoke.js` | Local test script (`NOTAS_SMOKE`) |
 | `welcome.js` | First note of a new notes folder |
@@ -76,7 +76,7 @@ optional dependencies) stays out of `app.asar` (`asarUnpack`).
 | `codex-sessions.js` | Reads Codex conversations (`~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl`, or `.jsonl.zst` once compressed) into the same state, so the summary, notes and folder rules are shared |
 | `vault-files.js` | Which files are notes, names, walking the notes folder, reading `areas.json` (main process and MCP server) |
 | `merge.js` | A note changed in the editor and on disk at the same time |
-| `quick-agent.js`, `quick-place.js` | The floating button: what the model is told, the receipt and undoing it; where the button and its panel go on the screen |
+| `quick-agent.js`, `quick-place.js` | The floating button: what the model is told, the receipt and undoing it; where the button, its minimized tab and its panel go on the screen, for any place and size |
 | `voice.js` | The Whisper files one can choose and which suits the computer, the hint with the area names, cleaning the transcript |
 | `updates.js` | Release notes shown in the update dialog, version comparison |
 

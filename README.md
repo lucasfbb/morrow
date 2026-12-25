@@ -163,6 +163,7 @@ Um botão do Sunup que fica por cima de todos os programas, para você não para
 - **Clique e escreva**, ou aperte `Ctrl+Alt+S` de qualquer programa: "me lembra amanhã às nove de cobrar o QA", "anota no deploy que a flag só liga depois da migração", "o que eu tenho para hoje?".
 - **Segure e fale**, e solte para enviar.
 - O ChatGPT entende e o Sunup faz na hora: lembrete, tarefa, nota nova, mudança numa nota ou resposta. Um cartão mostra o que mudou e em qual cliente, com **Desfazer**. Se não der para saber de qual cliente é, ele pergunta.
+- **Do seu jeito:** arraste para qualquer ponto da tela e puxe o cantinho para mudar o tamanho. Clique com o botão direito para **Minimizar**: ele vira um risquinho na borda, e um clique no risquinho traz de volta.
 - Ele só lê e escreve nas áreas liberadas para a IA, nunca apaga uma nota e some quando você compartilha a tela.
 
 **A voz vira texto no seu computador.** O áudio não é enviado para ninguém: só o texto do pedido vai para o ChatGPT. Quem transcreve é o [Whisper](https://github.com/ggml-org/whisper.cpp), num arquivo que não vem no instalador. Na primeira vez que você segura o botão, o Sunup oferece o download, uma vez só, e sugere o tamanho certo para o seu computador:

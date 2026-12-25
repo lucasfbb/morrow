@@ -4,7 +4,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 const SEND = [
   'ready', 'card', 'cleared', 'hover', 'close', // both pages, the panel
-  'toggle', 'menu', 'drag', 'drop', 'recording', 'audio', 'mic-error', // the button
+  'toggle', 'menu', 'drag', 'drop', 'size', 'minimize', 'restore', 'recording', 'audio', 'mic-error', // the button
   'send', 'cancel', 'area', 'undo', 'open', 'mic', 'retry', 'edit', 'write', // the request
   'download', 'cancel-download', 'hide', 'assistant', 'app', 'mic-settings', 'seen',
 ];

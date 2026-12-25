@@ -174,8 +174,8 @@
   --tour-w: 360px;    /* balão do tour de primeiro acesso */
   --news-w: 920px;    /* janela de novidades */
   --news-art-h: 156px;
-  --quick-ball: 52px;     /* botão flutuante (e core/quick-place.js) */
-  --quick-rec-w: 112px;   /* o botão enquanto ouve */
+  --quick-ball: 52px;     /* botão flutuante: 24 a 72, a pessoa escolhe (core/quick-place.js) */
+  --quick-grow: 60px;     /* o que ele cresce enquanto ouve */
   --quick-panel-w: 344px;
 
   /* movimento */
