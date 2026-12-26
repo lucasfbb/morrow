@@ -1047,6 +1047,7 @@ module.exports = {
   "Data de hoje": "Today's date",
   "Divisória": "Divider",
   "Formatação": "Formatting",
+  "Hora atual": "Current time",
   "Inserir": "Insert",
   "Itálico": "Italic",
   "Link": "Link",
