@@ -4,11 +4,13 @@ const { app, ipcMain, dialog, Menu, BrowserWindow } = require('electron');
 const { ctx, QUICK_KEY } = require('./context');
 const { saveConfig, saveConfigNow } = require('./config');
 const { applyLang } = require('./language');
+const { isStore } = require('./store');
 const { loginEnabled, setLogin, updateTrayMenu } = require('./tray');
 const { t, getLang } = require('../core/i18n');
 
 ipcMain.handle('settings:get', () => ({
   packaged: app.isPackaged,
+  store: isStore,
   openAtLogin: loginEnabled(),
   closeToTray: ctx.config.closeToTray !== false,
   lowMemory: !!ctx.config.lowMemory,

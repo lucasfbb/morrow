@@ -5,6 +5,7 @@
 const { app, ipcMain } = require('electron');
 const { ctx, send } = require('./context');
 const { saveConfig } = require('./config');
+const { isStore, openStoreUpdates } = require('./store');
 const { t, getLang } = require('../core/i18n');
 const { releaseNotesText, isNewer } = require('../core/updates');
 
@@ -24,6 +25,7 @@ function sendUpdate(patch) {
 const firstLine = e => String((e && e.message) || e).split('\n')[0].slice(0, 200);
 
 function setupUpdater() {
+  if (isStore) return; // the Microsoft Store updates that version
   const testFeed = process.env.SUNUP_UPDATE_URL;
   if (!app.isPackaged && !testFeed) return;
   try { ({ autoUpdater: updater } = require('electron-updater')); } catch (e) { console.error('updater', e); return; }
@@ -51,6 +53,7 @@ function setupUpdater() {
 
 ipcMain.handle('update:status', () => ({ ...updatePayload(), current: app.getVersion(), enabled: !!updater, auto: ctx.config.autoUpdate !== false }));
 ipcMain.handle('update:check', async () => {
+  if (isStore) { await openStoreUpdates(); return { ok: true, store: true }; }
   if (!updater) return { ok: false, error: t('A atualização automática só funciona no app instalado.') };
   try {
     const r = await updater.checkForUpdates();

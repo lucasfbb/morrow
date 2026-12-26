@@ -58,7 +58,8 @@ export async function deleteReminder(it) {
 export async function reminderSettings() {
   const s = await api.getSettings();
   const a = await api.contextMenu([
-    { id: 'login', label: `${s.openAtLogin ? '✓ ' : '    '}${t('Abrir junto com o Windows (para não perder avisos)')}`, enabled: s.packaged },
+    s.store ? { id: 'login', label: `    ${t('Abrir junto com o Windows (nas configurações do Windows)…')}` }
+      : { id: 'login', label: `${s.openAtLogin ? '✓ ' : '    '}${t('Abrir junto com o Windows (para não perder avisos)')}`, enabled: s.packaged },
     { id: 'tray', label: `${s.closeToTray ? '✓ ' : '    '}${t('Fechar a janela deixa o app no ícone perto do relógio')}` },
     { id: 'brief', label: `${s.brief ? '✓ ' : '    '}${t('Resumo do dia às {time} (notificação de bom dia)', { time: s.briefTime })}` },
     { id: 'lowmem', label: `${s.lowMemory ? '✓ ' : '    '}${t('Usar menos memória (sem aceleração de vídeo)')}` },
@@ -69,5 +70,5 @@ export async function reminderSettings() {
   if (a === 'tray') await api.setSetting('closeToTray', !s.closeToTray);
   if (a === 'brief') await api.setSetting('brief', !s.brief);
   if (a === 'lowmem') { await api.setSetting('lowMemory', !s.lowMemory); return; }
-  if (a === 'login' || a === 'tray' || a === 'brief') toast(t('Pronto'));
+  if ((a === 'login' && !s.store) || a === 'tray' || a === 'brief') toast(t('Pronto'));
 }

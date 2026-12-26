@@ -96,7 +96,10 @@ export function claudeDialog() {
     if (!b) return;
     const act = b.dataset.act;
     if (act === 'close') { close(); return; }
-    if (act === 'copy') { await api.claudeCopyConfig(); toast(t('Configuração copiada')); return; }
+    if (act === 'copy') {
+      try { await api.claudeCopyConfig(); toast(t('Configuração copiada')); } catch (err) { toast(errMsg(err)); }
+      return;
+    }
     if (act === 'disconnect') {
       const ok = await api.confirm(t('Desconectar o {service}?', { service: 'Claude Code' }), t('O Claude deixa de ver e preencher as notas. O que ele já escreveu continua.'), t('Desconectar'));
       if (!ok) return;

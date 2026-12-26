@@ -53,6 +53,7 @@ export async function checkForUpdates({ btn = null, line = null, close = null } 
   else toast(t('Procurando atualizações…'));
   const r = await api.updateCheck().catch(err => ({ ok: false, error: errMsg(err) }));
   if (btn) { btn.disabled = false; btn.textContent = t('Procurar atualizações'); }
+  if (r.store) { say(t('Quem atualiza esta versão é a Microsoft Store. Abrimos a página de atualizações dela.')); return; }
   if (!r.ok) { say(t('Não deu para procurar atualizações: {error}', { error: r.error || t('erro desconhecido.') })); return; }
   if (r.available) {
     try { S.update = await api.updateStatus(); } catch { /* fica o que já se sabe */ }

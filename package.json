@@ -33,6 +33,7 @@
     "start": "node scripts/build.mjs && electron .",
     "icon": "electron scripts/brand-assets.js",
     "dist": "node scripts/build.mjs && electron-builder --win",
+    "dist:store": "node scripts/build.mjs && node scripts/dist-store.mjs",
     "fonts": "node scripts/copy-fonts.mjs"
   },
   "build": {

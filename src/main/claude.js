@@ -12,6 +12,7 @@ const fs = require('fs');
 const { ctx, ROOT, SMOKE } = require('./context');
 const { saveConfigNow } = require('./config');
 const { t } = require('../core/i18n');
+const { isStore } = require('./store');
 const claudeAccess = require('../core/claude-access');
 const { OLD, isOldServer } = require('../core/old-name');
 const { startMcpHttp, mcpHttp } = require('./mcp-http');
@@ -25,6 +26,13 @@ function serverConfig() {
     args: [path.join(ROOT, 'dist', 'mcp.js'), ...(ctx.root ? ['--root', ctx.root] : []), '--data', app.getPath('userData')],
     env: { ELECTRON_RUN_AS_NODE: '1' },
   };
+}
+
+// the same, for another program to start. The Microsoft Store version can't be started by its path (the
+// folder changes on every update), so there only the HTTP server of the running app works.
+function startableConfig() {
+  if (isStore) throw new Error(t('A conexão com o Claude não abriu. Feche o Sunup, abra de novo e tente outra vez.'));
+  return serverConfig();
 }
 
 // ---------- Claude Code ----------
@@ -79,13 +87,13 @@ async function connectCode() {
 async function register() {
   await startMcpHttp();
   const h = httpConfig();
+  const c = h ? null : startableConfig(); // before removing the registration that is there
   if (registered()) await runClaude(['mcp', 'remove', NAME, '-s', 'user']);
   if (h) {
     await runClaude(['mcp', 'add', '--transport', 'http', '-s', 'user', NAME, h.url, '--header', `Authorization: ${h.headers.Authorization}`]);
     return;
   }
   // the HTTP server could not start: the old way, one Sunup process per Claude session
-  const c = serverConfig();
   await runClaude(['mcp', 'add', NAME, '-s', 'user', '-e', 'ELECTRON_RUN_AS_NODE=1', '--', c.command, ...c.args]);
 }
 
@@ -145,6 +153,6 @@ ipcMain.handle('claude:connect', async () => {
 ipcMain.handle('claude:disconnect', async () => {
   try { await runClaude(['mcp', 'remove', NAME, '-s', 'user']); return { ok: true, ...status() }; } catch (err) { return { ok: false, error: String(err.message || err) }; }
 });
-ipcMain.handle('claude:copyConfig', () => { clipboard.writeText(JSON.stringify({ mcpServers: { [NAME]: httpConfig() || serverConfig() } }, null, 2)); });
+ipcMain.handle('claude:copyConfig', () => { clipboard.writeText(JSON.stringify({ mcpServers: { [NAME]: httpConfig() || startableConfig() } }, null, 2)); });
 
 module.exports = { followRoot, syncRegistration };
