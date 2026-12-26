@@ -4,7 +4,7 @@ import { cheapModel } from '../../core/meeting-tasks.js';
 import { loadReminders } from '../reminders/data.js';
 import { areaMark } from '../areas/areas.js';
 import { loadQuick, quickBlock, quickChange, quickClick, watchQuick } from './quick.js';
-import { aiAllowed, aiKey, areaName, renderAiNav, resetText, setAiAllowed, usageRing } from './state.js';
+import { aiAllowed, aiKey, aiReportLink, areaName, renderAiNav, resetText, setAiAllowed, usageRing } from './state.js';
 import { overlay } from '../dialogs/overlay.js';
 import { api, esc, toast } from '../lib/dom.js';
 import { ICO_AI, svg } from '../lib/icons.js';
@@ -72,7 +72,7 @@ export function aiDialog({ at } = {}) {
     box.innerHTML = `<h2>${svg(ICO_AI, 18)} ${t('Assistente')}</h2>
       <p class="g-lead">${t('Escreva a daily de cada cliente e pergunte sobre as notas, atas e pendências de uma área. Sem conectar, o Sunup continua montando a daily por regras.')}</p>
       <div class="dialog-body"><div class="ai-panel">${head}${secs}${a.busy === 'login' ? '' : quickBlock()}</div></div>
-      <div class="actions"><span class="src-legal">${t('Usa o login oficial da OpenAI. O Sunup não tem vínculo com a OpenAI.')}</span><button class="btn" data-ai-act="close">${t('Fechar')}</button></div>`;
+      <div class="actions"><span class="src-legal">${t('Usa o login oficial da OpenAI. O Sunup não tem vínculo com a OpenAI.')} ${t('As respostas são geradas por IA e podem conter erros.')} ${aiReportLink()}</span><button class="btn" data-ai-act="close">${t('Fechar')}</button></div>`;
     box.querySelector('.dialog-body').scrollTop = scrolled;
   };
   paint();

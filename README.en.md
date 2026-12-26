@@ -426,6 +426,8 @@ The only internet traffic is with the integrations you connect yourself (Granola
 The exception is the **Assistant**, if you connect ChatGPT: when you ask for a daily, ask a question or use the button on the screen, your request and whatever is needed from the notes and pending items of the areas you enabled go to OpenAI to generate the answer. The sound of your voice doesn't: it becomes text on your computer. Areas that aren't enabled are never sent.
 
 The same goes for **Claude**, if you connect it: it only reads the areas you share with it, and what it reads goes to Anthropic.
+
+The full list of what leaves the computer, and when, is in [Privacy](PRIVACY.md#english).
 </details>
 
 <details>

@@ -424,6 +424,8 @@ A única conversa com a internet é com as integrações que você mesmo conecta
 A exceção é o **Assistente**, se você conectar o ChatGPT: quando você pede uma daily, faz uma pergunta ou usa o botão na tela, o seu pedido e o que for preciso das notas e pendências das áreas que você liberou vão para a OpenAI para gerar a resposta. O áudio da sua voz não vai: ele vira texto no seu computador. Áreas não liberadas nunca são enviadas.
 
 O mesmo vale para o **Claude**, se você conectar: ele só lê as áreas que você liberar para ele, e o que ele lê vai para a Anthropic.
+
+A lista completa do que sai do computador, e quando, está em [Privacidade](PRIVACY.md).
 </details>
 
 <details>

@@ -6,6 +6,7 @@ const { execFile } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 const { OLD, DATA, moveSettings } = require('../core/old-name');
+const { isStore } = require('./store');
 
 let moved = false;
 
@@ -41,7 +42,7 @@ async function moveLogin() {
 
 // once, on the first start after the update
 function finishMove() {
-  if (!moved || !app.isPackaged || process.platform !== 'win32') return;
+  if (!moved || !app.isPackaged || isStore || process.platform !== 'win32') return;
   moveLogin().catch(e => console.error('login', e));
   // the installer that is ending now may still run from there
   if (process.env.LOCALAPPDATA) setTimeout(() => fs.rm(path.join(process.env.LOCALAPPDATA, OLD.updater), { recursive: true, force: true }, () => {}), 120000).unref();

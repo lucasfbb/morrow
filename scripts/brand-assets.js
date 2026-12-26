@@ -21,6 +21,15 @@ const load = f => {
   return img;
 };
 
+// a smaller drawing in the middle of a transparent image (the tiles of the Microsoft Store package)
+function centered(img, w, h, inner) {
+  const pic = img.resize({ width: inner, height: inner, quality: 'best' }).toBitmap();
+  const all = Buffer.alloc(w * h * 4);
+  const x = Math.round((w - inner) / 2), y = Math.round((h - inner) / 2);
+  for (let r = 0; r < inner; r++) pic.copy(all, ((y + r) * w + x) * 4, r * inner * 4, (r + 1) * inner * 4);
+  return nativeImage.createFromBitmap(all, { width: w, height: h });
+}
+
 app.whenReady().then(() => {
   // logo completo (símbolo + sunup): 2x da altura usada na tela
   const H = 104;
@@ -39,5 +48,23 @@ app.whenReady().then(() => {
   fs.copyFileSync(src('icons', 'app-icon-512.png'), out('build', 'icon.png'));
   fs.copyFileSync(src('icons', 'sunup.ico'), out('build', 'icon.ico'));
   console.log('build/icon.png e build/icon.ico copiados do kit');
+
+  // Microsoft Store package (scripts/dist-store.mjs): the names and sizes Windows asks for
+  const big = load(src('icons', 'app-icon-1024.png'));
+  const appx = (name, w, h, inner) => save(centered(big, w, h, inner), out('build', 'appx', `${name}.png`));
+  for (const [suffix, k] of [['', 1], ['.scale-200', 2]]) {
+    appx(`StoreLogo${suffix}`, 50 * k, 50 * k, 50 * k);
+    appx(`Square44x44Logo${suffix}`, 44 * k, 44 * k, 44 * k);
+    appx(`Square150x150Logo${suffix}`, 150 * k, 150 * k, 96 * k);
+    appx(`Wide310x150Logo${suffix}`, 310 * k, 150 * k, 96 * k);
+  }
+  // taskbar and Start menu, without the colored plate Windows puts behind; the small ones are the kit's simple version
+  for (const s of [16, 24, 32, 48, 256]) {
+    for (const form of ['unplated', 'lightunplated']) {
+      const file = out('build', 'appx', `Square44x44Logo.targetsize-${s}_altform-${form}.png`);
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.copyFileSync(src('icons', `app-icon-${s}.png`), file);
+    }
+  }
   app.quit();
 });

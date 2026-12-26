@@ -83,7 +83,12 @@ export async function aiRun({ instructions, input, onText }) {
   try { return await api.aiAsk(id, { instructions, input }); } finally { aiStreams.delete(id); }
 }
 
-export const aiUsageLine = () => { const m = usageMain(); return `<div class="ai-usage"><span class="ai-badge">${t('Usando o plano do ChatGPT')}</span>${m.pct == null ? '' : `${usageRing(m.pct, 14)}<span class="u-mini">${esc(m.text)}</span>`}<button class="linkish" data-ai-act="usage">${t('Gerenciar uso')}</button></div>`; };
+// an answer that is wrong or inappropriate, reported to the project (the form asks not to paste client data)
+export const aiReportLink = () => `<button class="linkish" data-ai-report>${t('Denunciar uma resposta')}</button>`;
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-ai-report]')) api.openLink('https://github.com/lucasfbb/sunup/issues/new?template=ai_answer.yml');
+});
+export const aiUsageLine = () => { const m = usageMain(); return `<div class="ai-usage"><span class="ai-badge">${t('Usando o plano do ChatGPT')}</span>${m.pct == null ? '' : `${usageRing(m.pct, 14)}<span class="u-mini">${esc(m.text)}</span>`}<button class="linkish" data-ai-act="usage">${t('Gerenciar uso')}</button>${aiReportLink()}</div>`; };
 export function aiErrorHtml(r) {
   if (r.limit) return `<div class="ai-limit"><b>${t('Limite de uso atingido')}</b><p>${t('Confira o limite do seu plano ou deste app nas configurações do ChatGPT.')}</p><button class="btn primary small" data-ai-act="usage">${t('Gerenciar uso')}</button></div>`;
   const reconnect = ['not_connected', 'session_ended', 'subscription_sharing_invalid_user', 'unauthorized', 'plan_disabled'].includes(r.code);

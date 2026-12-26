@@ -1,0 +1,32 @@
+name: Resposta da IA / AI answer
+description: O Assistente respondeu algo errado, ofensivo ou impróprio / The Assistant gave a wrong, offensive or inappropriate answer
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Pode escrever em português ou em inglês. / You can write in Portuguese or English.
+        **Esta página é pública.** Não cole notas, nomes ou dados de clientes: troque por nomes inventados. / **This page is public.** Don't paste notes, names or client data: use made-up names instead.
+  - type: textarea
+    id: answer
+    attributes:
+      label: O que a IA respondeu / What the AI answered
+      description: E por que é um problema. / And why it is a problem.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Onde / Where
+      options:
+        - Perguntar sobre a área / Ask about the area
+        - Daily
+        - Botão na tela / Button on the screen
+        - Tarefas das reuniões / Meeting tasks
+        - Fábrica de skills / Skill factory
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versão do Sunup / Sunup version
+      description: Em Sobre o Sunup / In About Sunup

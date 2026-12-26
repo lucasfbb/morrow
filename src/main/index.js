@@ -9,6 +9,7 @@
 //   integrations.js  Granola, issues/PRs/alerts, ChatGPT    updater.js  updates from GitHub
 //   quick/       the floating button and its panel        voice/     speech to text on this computer
 //   window.js    the window           tray.js / menu.js  tray icon and app menu
+//   store.js     what changes in the Microsoft Store version
 //   settings.js  settings, dialogs, context menus          smoke.js  local test script
 //   old-name.js  the data folder, and what versions with the old name left
 const { app, globalShortcut, session } = require('electron');
@@ -48,7 +49,8 @@ const quick = require('./quick');
 
 setChromiumLocale();
 // Instalado, o atalho do menu Iniciar usa este id e as notificações aparecem com o nome do app.
-app.setAppUserModelId(app.isPackaged ? 'local.sunup.app' : process.execPath);
+// In the Microsoft Store version the package has its own id, and Windows takes no other.
+if (!process.windowsStore) app.setAppUserModelId(app.isPackaged ? 'local.sunup.app' : process.execPath);
 
 if (!app.requestSingleInstanceLock()) {
   app.quit();

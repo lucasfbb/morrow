@@ -49,6 +49,8 @@ Before touching anything visual, read [`DESIGN.md`](DESIGN.md). The minimum:
 - `npm run build` compiles `src/` into `dist/`; `npm start` compiles and opens the app.
 - `npm test` runs everything in `test/`; `npm run check` checks translations and that every name is imported or declared. CI runs build, test and check (job `build`, required on `main`).
 - `npm run dist` builds the installer in `release/`.
+- `npm run dist:store` builds the Microsoft Store package in `release/store/` (docs/microsoft-store.md). Installed from there, `isStore` (`src/main/store.js`) is true: no `electron-updater`, no registry, no starting Sunup by its path. `SUNUP_STORE=1` shows those screens in development.
+- A new place the app sends data to, or a new permission, also goes in `PRIVACY.md`, in both languages.
 - `npm run icon` generates the brand assets; `npm run fonts` copies the fonts.
 - "What's new" is built from `CHANGELOG.md`: every item under `### New` ends with `<!-- news: place -->` (the places are in `src/core/news.js`) or `<!-- news: skip -->`; a test fails without it. A new place also needs its entry in `PLACES` and, ideally, a picture in `src/renderer/shell/news.js`.
 - Releases: every version needs a `CHANGELOG.md` section before the tag, in both languages: `### New` / `### Fixes` in English first, then the same in Portuguese as `### Novidades` / `### Correções` (Portuguese last: the update dialog shows the part in the app's language, and apps up to 0.14 show everything from the first Portuguese heading). `scripts/release-notes.mjs` fails without the section or, from 0.15.2 on, without either part.
