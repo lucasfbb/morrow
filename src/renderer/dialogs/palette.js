@@ -1,6 +1,7 @@
 // quick open (Ctrl+P) and search in all notes (Ctrl+Shift+F)
 import { placeholder } from '@codemirror/view';
 import { t } from '../../core/i18n/index.js';
+import { fold } from '../../core/fold.js';
 import { inArea } from '../areas/areas.js';
 import { overlay } from './overlay.js';
 import { save } from '../editor/save.js';
@@ -96,14 +97,15 @@ export function palette({ placeholder: ph, items, hint }) {
 
 export function highlightMatch(text, q) {
   if (!q) return esc(text);
-  const i = text.toLowerCase().indexOf(q.toLowerCase());
+  const fq = fold(q);
+  const i = fold(text).indexOf(fq);
   if (i < 0) return esc(text);
-  return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
+  return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + fq.length)) + '</mark>' + esc(text.slice(i + fq.length));
 }
 
 export function fuzzy(q, s) {
-  q = q.toLowerCase();
-  s = s.toLowerCase();
+  q = fold(q);
+  s = fold(s);
   const idx = s.indexOf(q);
   if (idx >= 0) return 1000 - idx * 2 - s.length * 0.1;
   let si = 0;
