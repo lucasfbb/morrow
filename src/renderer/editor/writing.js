@@ -10,6 +10,7 @@ import { S } from '../lib/state.js';
 
 const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const pad = n => String(n).padStart(2, '0');
+const hhmm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const isoDay = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
 // inside code (fenced, indented or inline) or the frontmatter, "/" and "[[" are just text
@@ -59,7 +60,7 @@ function inline(open, close = open, placeholder = '') {
   };
 }
 
-function items() {
+export function items() {
   const B = t('Blocos'), F = t('Formatação'), N = t('Inserir');
   const today = new Date();
   return [
@@ -81,6 +82,7 @@ function items() {
     { label: t('Link para nota'), hint: '[[ ]]', keys: 'nota note wiki link interno', section: N, run: (v, from, to) => { inline('[[', ']]')(v, from, to); startCompletion(v); } },
     { label: t('Lembrete'), hint: '(@data)', keys: 'lembrete reminder data alarme', section: N, run: inline('(@', ')', isoDay(today)) },
     { label: t('Data de hoje'), hint: today.toLocaleDateString(locale()), keys: 'data hoje today date', section: N, run: inline(today.toLocaleDateString(locale()), '') },
+    { label: t('Hora atual'), hint: hhmm(today), keys: 'hora agora time now', section: N, run: inline(hhmm(today), '') },
   ];
 }
 
